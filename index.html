@@ -589,6 +589,22 @@
   /* ===== V2 MODAL ===== */
   .v2-modal-overlay{position:fixed; inset:0; background:rgba(27,35,64,.45); z-index:120; display:flex; align-items:center; justify-content:center; padding:24px;}
   .v2-modal-overlay[hidden]{display:none;}
+  .busy-overlay{
+    position:fixed; inset:0; background:rgba(27,35,64,.25); z-index:200;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .busy-overlay[hidden]{display:none;}
+  .busy-card{
+    background:var(--card); border-radius:16px; padding:20px 26px;
+    display:flex; align-items:center; gap:12px; box-shadow:0 18px 44px rgba(27,35,64,.3);
+    font-size:13px; font-weight:600; color:var(--ink);
+  }
+  .busy-spinner{
+    width:20px; height:20px; border-radius:50%; flex:0 0 auto;
+    border:3px solid var(--line); border-top-color:var(--teal);
+    animation:busy-spin .8s linear infinite;
+  }
+  @keyframes busy-spin{ to{ transform:rotate(360deg); } }
   .v2-modal{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 18px; max-width:340px; width:100%; box-shadow:0 18px 44px rgba(27,35,64,.3); max-height:85vh; display:flex; flex-direction:column;}
   .v2-modal-body{font-size:13px; color:var(--ink); line-height:1.6; text-align:center; white-space:pre-line; overflow-y:auto;}
   .v2-modal-actions{display:flex; gap:8px; margin-top:16px;}
@@ -957,6 +973,10 @@
   <img id="attViewerImg" alt="">
 </div>
 
+<div class="busy-overlay" id="busyOverlay" hidden>
+  <div class="busy-card"><span class="busy-spinner" aria-hidden="true"></span><span data-i18n="common.busy">잠시만 기다려 주세요</span></div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -973,6 +993,37 @@ function showScreen(name){
   document.querySelectorAll('section[data-screen]').forEach(s => {
     s.hidden = (s.getAttribute('data-screen') !== name);
   });
+}
+
+/* ===== BUSY OVERLAY =====
+   여러 비동기 동작(로그인 후 로딩, 여행 열기 등)이 겹칠 수 있어 카운터로 관리한다.
+   화면이 빠르게(수백ms 내) 끝나면 깜빡임 없이 지나가도록 표시 자체를 살짝 지연시키고,
+   숨김은 카운터가 0이 될 때 즉시 처리한다. 화면 전체를 덮어(pointer-events 기본값 auto)
+   대기 중 같은 버튼을 또 눌러 중복 요청이 나가는 것도 함께 막는다.
+*/
+let busyDepth = 0;
+let busyShowTimer = null;
+const BUSY_SHOW_DELAY = 400;
+function showBusy(){
+  busyDepth++;
+  if(busyDepth === 1 && !busyShowTimer){
+    busyShowTimer = setTimeout(() => {
+      busyShowTimer = null;
+      if(busyDepth > 0) document.getElementById('busyOverlay').hidden = false;
+    }, BUSY_SHOW_DELAY);
+  }
+}
+function hideBusy(){
+  busyDepth = Math.max(0, busyDepth - 1);
+  if(busyDepth === 0){
+    if(busyShowTimer){ clearTimeout(busyShowTimer); busyShowTimer = null; }
+    document.getElementById('busyOverlay').hidden = true;
+  }
+}
+async function withBusy(promise){
+  showBusy();
+  try{ return await promise; }
+  finally{ hideBusy(); }
 }
 
 function renderMarkdown(md){
@@ -1325,6 +1376,8 @@ const I18N = {
     'alert.tripDeleteConfirm':'이 여행을 삭제할까요?\n되돌릴 수 없습니다.',
     'alert.tripDeleteFail':'여행 삭제에 실패했어요. 잠시 후 다시 시도해주세요.',
     'alert.tripOpenFail':'여행을 여는 데 실패했어요. 잠시 후 다시 시도해주세요.',
+    'alert.tripCreateFail':'여행을 만드는 데 실패했어요. 잠시 후 다시 시도해주세요.',
+    'common.busy':'잠시만 기다려 주세요',
     'alert.loginFail':'로그인에 실패했어요: ','alert.pdfFail':'PDF 생성에 실패했어요. 다시 시도해주세요.',
     'alert.resetConfirm':'정말 초기화할까요? 모든 내용이 삭제됩니다.',
     'collab.join.notFound':'여행을 찾을 수 없습니다.','collab.join.fail':'여행 참여에 실패했습니다.',
@@ -1419,6 +1472,8 @@ const I18N = {
     'alert.tripDeleteConfirm':'Delete this trip?\nThis can’t be undone.',
     'alert.tripDeleteFail':'Couldn’t delete the trip. Please try again.',
     'alert.tripOpenFail':'Couldn’t open the trip. Please try again.',
+    'alert.tripCreateFail':'Couldn’t create the trip. Please try again.',
+    'common.busy':'Please wait a moment',
     'alert.loginFail':'Sign-in failed: ','alert.pdfFail':'Couldn’t create the PDF. Please try again.',
     'alert.resetConfirm':'Reset everything? All content will be deleted.',
     'collab.join.notFound':'Trip not found.','collab.join.fail':'Failed to join the trip.',
@@ -1513,6 +1568,8 @@ const I18N = {
     'alert.tripDeleteConfirm':'この旅行を削除しますか？\n元に戻せません。',
     'alert.tripDeleteFail':'旅行の削除に失敗しました。しばらくしてからもう一度お試しください。',
     'alert.tripOpenFail':'旅行を開けませんでした。しばらくしてからもう一度お試しください。',
+    'alert.tripCreateFail':'旅行を作成できませんでした。しばらくしてからもう一度お試しください。',
+    'common.busy':'少々お待ちください',
     'alert.loginFail':'ログインに失敗しました: ','alert.pdfFail':'PDFの作成に失敗しました。もう一度お試しください。',
     'alert.resetConfirm':'本当にリセットしますか？すべての内容が削除されます。',
     'collab.join.notFound':'旅行が見つかりません。','collab.join.fail':'旅行への参加に失敗しました。',
@@ -1607,6 +1664,8 @@ const I18N = {
     'alert.tripDeleteConfirm':'要删除这次旅行吗？\n此操作无法撤销。',
     'alert.tripDeleteFail':'删除旅行失败。请稍后重试。',
     'alert.tripOpenFail':'打开旅行失败。请稍后重试。',
+    'alert.tripCreateFail':'创建旅行失败。请稍后重试。',
+    'common.busy':'请稍候',
     'alert.loginFail':'登录失败: ','alert.pdfFail':'生成 PDF 失败。请重试。',
     'alert.resetConfirm':'确定要重置吗？所有内容都将被删除。',
     'collab.join.notFound':'找不到该行程。','collab.join.fail':'加入行程失败。',
@@ -1896,8 +1955,8 @@ async function backfillMemberLogOnce(){
     }catch(e){ console.error('멤버 로그 소급 적용 실패(무시)', trip.id, e); }
   }
 }
-async function createTrip(){
-  const st = defaultState();
+async function createTrip(st){
+  st = st || defaultState();
   const meta = deriveTripMeta(st);
   const tripId = tripsCol().doc().id; // 클라이언트에서 미리 ID 발급 — 메타+콘텐츠 두 문서에 같은 ID 사용
   const memberNames = {}; memberNames[currentUser.uid] = currentUser.displayName || '';
@@ -1915,6 +1974,12 @@ async function createTrip(){
     try{ await tripMetaRef(tripId).delete(); await tripContentRef(tripId).delete(); }catch(_){}
     throw e;
   }
+  // 방금 쓴 내용 그대로 마이페이지 목록에도 반영 — 여행을 열고 되돌아왔을 때
+  // listTrips() 전체 재조회 없이도 카드가 곧바로 보이도록(handleNewTrip 이 이 side effect 에 의존한다).
+  trips.push({
+    id: tripId, title: meta.title, startDate: meta.startDate, endDate: meta.endDate,
+    dayCount: meta.dayCount, updatedAt: null, ownerUid: currentUser.uid, members: [currentUser.uid],
+  });
   return tripId;
 }
 
@@ -2173,12 +2238,18 @@ function showLimitModal(){
 async function handleNewTrip(){
   if(trips.filter(tr => tr.ownerUid === currentUser.uid).length >= 5){ showLimitModal(); return; }
   document.getElementById('mpNewBtn').disabled = true;
-  try{
-    const id = await createTrip();
-    await refreshTripList();
-    await openTrip(id);
-  }catch(e){ console.error('새 여행 생성 실패', e); }
-  finally{ document.getElementById('mpNewBtn').disabled = false; }
+  await withBusy((async () => {
+    try{
+      const st = defaultState();
+      const id = await createTrip(st);
+      // 방금 만든 내용을 그대로 여니 재조회(loadTrip) 가 필요 없다 — createTrip 이 이미
+      // 같은 내용을 써놓았고, trips 목록도 side effect 로 갱신해뒀다.
+      openTripWithState(id, st, false);
+      subscribeTripContent(id);
+      subscribeTripMeta(id);
+    }catch(e){ console.error('새 여행 생성 실패', e); alert(t('alert.tripCreateFail')); }
+  })());
+  document.getElementById('mpNewBtn').disabled = false;
 }
 
 function showDeleteModal(tripId){
@@ -2306,17 +2377,7 @@ function stopUnsyncedTicker(){
   if(el) el.textContent = '';
 }
 
-async function openTrip(tripId){
-  const cached = cacheRead();
-  let st, needsPush = false;
-  if(cached && cached.tripId === tripId && cached.dirty){
-    try{ st = JSON.parse(cached.data); needsPush = true; }
-    catch(e){ st = null; }
-  }
-  if(!st){
-    try{ st = await loadTrip(tripId); }
-    catch(e){ console.error('여행 열기 실패', e); alert(t('alert.tripOpenFail')); return; }
-  }
+function openTripWithState(tripId, st, needsPush){
   currentTripId = tripId;
   loadedAttTripId = null;
   state = st;
@@ -2328,6 +2389,19 @@ async function openTrip(tripId){
   setMode(currentMode);
   showScreen('editor');
   showEditorTab('schedule');
+}
+async function openTrip(tripId){
+  const cached = cacheRead();
+  let st, needsPush = false;
+  if(cached && cached.tripId === tripId && cached.dirty){
+    try{ st = JSON.parse(cached.data); needsPush = true; }
+    catch(e){ st = null; }
+  }
+  if(!st){
+    try{ st = await loadTrip(tripId); }
+    catch(e){ console.error('여행 열기 실패', e); alert(t('alert.tripOpenFail')); return; }
+  }
+  openTripWithState(tripId, st, needsPush);
   if(needsPush){
     // 복구된 로컬 상태 전체를 콘텐츠 문서에 반영해야 한다 — dot-path 패치 큐는 비어있으므로
     // (필드별 패치가 아니라 캐시 전체 복구이기 때문) 통째로 큐잉해서 보낸다. subscribeTripContent
@@ -2357,22 +2431,25 @@ function goBackToMypage(){
 async function handleAuthChange(user){
   currentUser = user;
   if(user){
+    showBusy();
     try{
-      await loadProfile();
-      await migrateLegacyTrips().catch(e => console.error('마이그레이션 전체 실패(무시)', e));
-      await refreshTripList();
-      await backfillMemberLogOnce().catch(e => console.error('멤버 로그 소급 적용 전체 실패(무시)', e));
-    }catch(e){
-      console.error('프로필/여행 로드 실패', e);
-      document.getElementById('mpCount').textContent = '– / 5';
-      document.getElementById('mpList').innerHTML =
-        '<div class="mp-load-error">' + t('mypage.loadError') + '<br>' +
-        '<button data-action="retry-load">' + t('common.retry') + '</button></div>';
+      try{
+        await loadProfile();
+        await migrateLegacyTrips().catch(e => console.error('마이그레이션 전체 실패(무시)', e));
+        await refreshTripList();
+        await backfillMemberLogOnce().catch(e => console.error('멤버 로그 소급 적용 전체 실패(무시)', e));
+      }catch(e){
+        console.error('프로필/여행 로드 실패', e);
+        document.getElementById('mpCount').textContent = '– / 5';
+        document.getElementById('mpList').innerHTML =
+          '<div class="mp-load-error">' + t('mypage.loadError') + '<br>' +
+          '<button data-action="retry-load">' + t('common.retry') + '</button></div>';
+        showScreen('mypage');
+        return;
+      }
+      renderMypage();
       showScreen('mypage');
-      return;
-    }
-    renderMypage();
-    showScreen('mypage');
+    }finally{ hideBusy(); }
   } else {
     unsubscribeTripContent(); // 설정 메뉴 로그아웃/세션 만료 등 모든 경로가 여기로 모이는 choke point — 열려 있던 여행의 콘텐츠 리스너 leak 방지
     unsubscribeTripMeta();
@@ -2383,7 +2460,7 @@ async function handleAuthChange(user){
 function loginWithGoogle(){
   initFirebase();
   const provider = new firebase.auth.GoogleAuthProvider();
-  fbAuth.signInWithPopup(provider).catch(e => {
+  return fbAuth.signInWithPopup(provider).catch(e => {
     alert(t('alert.loginFail') + e.message);
   });
 }
@@ -3334,6 +3411,7 @@ function saveExpense(){
     it.expenses.push({ id:uid(), name, amount, currency, note });
   }
   setExpIcon(document.getElementById('exp-icon-' + modalDayId + '-' + modalItemId), it.expenses.length);
+  queuePatch({ ['days.' + modalDayId + '.items.' + modalItemId + '.expenses']: it.expenses });
   document.getElementById('mName').value = '';
   document.getElementById('mAmount').value = '';
   document.getElementById('mNote').value = '';
@@ -3345,6 +3423,7 @@ function deleteExpenseEntry(dayId, itemId, expId){
   const it = d.items.find(i => i.id === itemId); if(!it) return;
   it.expenses = it.expenses.filter(e => e.id !== expId);
   setExpIcon(document.getElementById('exp-icon-' + dayId + '-' + itemId), it.expenses.length);
+  queuePatch({ ['days.' + dayId + '.items.' + itemId + '.expenses']: it.expenses });
   if(modalDayId === dayId && modalItemId === itemId) renderModalEntries();
   renderExpenseTab(); save();
 }
@@ -3653,10 +3732,10 @@ document.addEventListener('click', e => {
   else if(a === 'move-note-down') moveNote(btn.dataset.noteId, 1);
   else if(a === 'note-toggle-mode') toggleNoteMode(btn.dataset.noteId);
   else if(a === 'note-add-item') noteAddItem(btn.dataset.noteId);
-  else if(a === 'open-members') openMembersModal();
-  else if(a === 'leave-trip') leaveTrip();
-  else if(a === 'kick-member') kickMember(btn.dataset.uid, btn.dataset.name);
-  else if(a === 'toggle-lock') toggleTripLock();
+  else if(a === 'open-members') withBusy(openMembersModal());
+  else if(a === 'leave-trip') withBusy(leaveTrip());
+  else if(a === 'kick-member') withBusy(kickMember(btn.dataset.uid, btn.dataset.name));
+  else if(a === 'toggle-lock') withBusy(toggleTripLock());
   else if(a === 'note-del-item') noteDelItem(btn.dataset.noteId, btn.dataset.itemId);
   else if(a === 'note-toggle-done') toggleNoteDoneSection(btn.dataset.noteId);
   else if(a === 'note-check'){ /* checkbox 는 change 이벤트(handleAuxChange)에서 처리 */ }
@@ -3672,15 +3751,15 @@ document.addEventListener('click', e => {
   else if(a === 'delete-traveler') deleteTraveler(btn.dataset.idx);
   else if(a === 'reset') resetAll();
   else if(a === 'set-mode') setMode(btn.dataset.mode);
-  else if(a === 'login') loginWithGoogle();
+  else if(a === 'login'){ if(!btn.disabled){ btn.disabled = true; withBusy(loginWithGoogle()).finally(() => { btn.disabled = false; }); } }
   else if(a === 'new-trip') handleNewTrip();
   else if(a === 'delete-trip') showDeleteModal(btn.dataset.tripId);
   else if(a === 'confirm-delete-trip') confirmDeleteTrip(btn.dataset.tripId);
-  else if(a === 'open-trip') openTrip(btn.dataset.tripId);
+  else if(a === 'open-trip') withBusy(openTrip(btn.dataset.tripId));
   else if(a === 'move-up') moveTrip(btn.dataset.tripId, -1);
   else if(a === 'move-down') moveTrip(btn.dataset.tripId, 1);
   else if(a === 'back-to-mypage') goBackToMypage();
-  else if(a === 'retry-load') handleAuthChange(currentUser);
+  else if(a === 'retry-load') withBusy(handleAuthChange(currentUser));
   else if(a === 'go-settings'){ settingsFrom = currentScreen; forceFlush(); renderSettings(); showScreen('settings'); }
   else if(a === 'settings-back'){
     if(settingsFrom === 'editor'){ showScreen('editor'); }

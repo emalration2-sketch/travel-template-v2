@@ -13,6 +13,31 @@ test('새 여행 만들기 → 편집기로, 목록에 1개', async ({ page }) =
   await expect(page.locator('#mpCount')).toHaveText('1 / 5');
 });
 
+test('새 여행 만들기 → 마이페이지로 돌아가면 재조회 없이도 카드가 바로 보인다(회귀: createTrip 이 로컬 trips 목록도 갱신)', async ({ page }) => {
+  await signedIn(page);
+  await page.locator('#mpNewBtn').click();
+  await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
+  await page.locator('#backToMypage').click();
+  await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  // refreshTripList()/재로그인 없이, createTrip 이 남긴 로컬 side effect 만으로 바로 반영되어야 한다
+  await expect(page.locator('#mpCount')).toHaveText('1 / 5');
+  expect(await page.locator('.mp-card').count()).toBe(1);
+});
+
+test('새 여행 만들기 → loadTrip 재조회 없이 방금 만든 내용 그대로 편집기가 뜬다(회귀: 불필요한 왕복 제거)', async ({ page }) => {
+  await signedIn(page);
+  const calls = await page.evaluate(async () => {
+    let calls = 0;
+    const orig = loadTrip;
+    window.loadTrip = function(...args){ calls++; return orig(...args); };
+    document.getElementById('mpNewBtn').click();
+    await new Promise(r => setTimeout(r, 50));
+    return calls;
+  });
+  await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
+  expect(calls).toBe(0);
+});
+
 test('5개면 모달, 생성 안 됨', async ({ page }) => {
   await signedIn(page);
   await page.evaluate(() => {
