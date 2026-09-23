@@ -63,8 +63,13 @@ service cloud.firestore {
 
         // private 필드를 안 건드리는 수정(이름 변경 등)은 지금처럼 멤버 누구나 가능하고,
         // private 값 자체를 바꾸는 건 업로더만 — 두 조건은 OR 이지 AND 가 아니다.
+        // uploaderUid 자체는 항상 불변(수정 허용 조건과 별개로 AND) — 안 그러면 누구나
+        // "내가 업로더다"라고 uploaderUid 를 먼저 자기 uid 로 바꿔치기한 뒤(이 시점엔 private
+        // 을 안 건드리니 통과) 그다음 요청에서 private 을 토글해 진짜 업로더를 차단하거나
+        // 남의(또는 이 기능 이전 공용) 사진을 가로채 나만보기로 숨길 수 있게 된다.
         allow update: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
+          && request.resource.data.get('uploaderUid', '') == resource.data.get('uploaderUid', '')
           && (
             request.resource.data.get('private', false) == resource.data.get('private', false)
             || request.auth.uid == resource.data.uploaderUid

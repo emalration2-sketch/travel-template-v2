@@ -43,6 +43,9 @@
     }
   }
 
+  const deniedReadPaths = new Set(); // 스텁은 보안 규칙을 전혀 모델링하지 않으므로, 개별 경로의
+  // get() 을 실제 Firestore 의 permission-denied 처럼 거부하도록 테스트가 명시적으로 지정할 수
+  // 있게 하는 훅. window.__test.denyRead(path)/allowRead(path) 로 조작한다.
   const listeners = {}; // { [path]: Set<cb> }
   const errListeners = {}; // { [path]: Set<errCb> } — onSnapshot 의 두 번째(에러) 콜백
   function notify(path) {
@@ -79,6 +82,11 @@
       id: path.split('/').pop(),
       async get() {
         if (offline) throw new Error('offline');
+        if (deniedReadPaths.has(path)) {
+          const e = new Error('permission-denied');
+          e.code = 'permission-denied';
+          throw e;
+        }
         const d = store[path];
         const snapshot = clone(d);
         return { exists: !!d, id: path.split('/').pop(), data: () => snapshot };
@@ -201,6 +209,8 @@
     signIn(user) { pendingUser = user || null; return fakeAuth.signInWithPopup(); },
     signOut() { return fakeAuth.signOut(); },
     setOffline(v) { offline = !!v; },
+    denyRead(path) { deniedReadPaths.add(path); },
+    allowRead(path) { deniedReadPaths.delete(path); },
     seed(path, obj) { store[path] = clone(obj); persist(); },
     seedTrip(tripId, oldFields) {
       store['trips/' + tripId] = clone({

@@ -93,3 +93,51 @@ test('나만보기 사진은 업로더 본인에게는 이미지가, 남에게�
   await expect(page.locator('.att-private-lock')).toHaveCount(1);
   await expect(page.locator('.att-thumb .att-img[src]')).toHaveCount(0);
 });
+
+test('ensureAttachmentsLoaded: 권한 없음(permission-denied)으로 거부된 첨부는 조용히 건너뛰고, 나머지는 정상 로드되며, 재시도 대상으로 남지 않는다', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.__test.signIn());
+  await page.waitForTimeout(50);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate((tid) => openTrip(tid), tripId);
+  await page.locator('#editTabs .tab[data-tab="materials"]').click();
+  await addFakeImage(page, 'visible.png');
+  await addFakeImage(page, 'denied.png');
+  const ids = await page.evaluate(() => state.attachments.map(a => a.id));
+
+  await page.evaluate((deniedId) => {
+    window.__test.denyRead('trips/' + currentTripId + '/att/' + deniedId);
+    loadedAttTripId = null; // 강제로 다시 로드하게 함
+    attachmentsCache = {};
+  }, ids[1]);
+  await page.evaluate(() => ensureAttachmentsLoaded());
+
+  const result = await page.evaluate((allIds) => ({
+    visible: !!attachmentsCache[allIds[0]],
+    denied: !!attachmentsCache[allIds[1]],
+    loadedAttTripId,
+  }), ids);
+  expect(result.visible).toBe(true);
+  expect(result.denied).toBe(false); // 권한 없는 것만 조용히 빠짐
+  expect(result.loadedAttTripId).toBe(tripId); // permission-denied 는 재시도 대상이 아니므로 "로드 완료"로 표시됨
+});
+
+test('ensureAttachmentsLoaded: 진짜 오류(오프라인 등)가 나면 loadedAttTripId 를 세우지 않아 다음에 다시 시도한다', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.__test.signIn());
+  await page.waitForTimeout(50);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate((tid) => openTrip(tid), tripId);
+  await page.locator('#editTabs .tab[data-tab="materials"]').click();
+  await addFakeImage(page, 'x.png');
+
+  await page.evaluate(() => { loadedAttTripId = null; attachmentsCache = {}; window.__test.setOffline(true); });
+  await page.evaluate(() => ensureAttachmentsLoaded());
+  let loaded = await page.evaluate(() => loadedAttTripId);
+  expect(loaded).toBe(null); // 진짜 오류라 재시도 대상으로 남아야 함
+
+  await page.evaluate(() => window.__test.setOffline(false));
+  await page.evaluate(() => ensureAttachmentsLoaded());
+  loaded = await page.evaluate(() => loadedAttTripId);
+  expect(loaded).toBe(tripId); // 다시 시도하면 이번엔 성공
+});

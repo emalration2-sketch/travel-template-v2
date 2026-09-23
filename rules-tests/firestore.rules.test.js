@@ -159,6 +159,40 @@ async function main() {
     await assertSucceeds(owner6.doc('trips/t6/att/a6').set({ name: 'renamed' }, { merge: true }));
   });
 
+  // ---- 회귀: uploaderUid 는 업로더가 아닌 사람이 바꿀 수 없다(2단계 탈취 방지) ----
+  // 리뷰에서 지적된 실제 버그: private 을 안 건드리면 통과되는 걸 이용해 ① 먼저 uploaderUid 를
+  // 공격자 자신으로 바꿔치기(이때는 private 불변이라 통과) → ② 그다음 요청에서 private 을
+  // 토글(이젠 "uploaderUid==내 uid" 라 통과) — 두 단계로 나누면 원래 업로더를 차단하거나
+  // 이 기능 이전의 공용 사진을 가로채 숨길 수 있었다. uploaderUid 불변을 update 전체의
+  // 최상위 AND 조건으로 추가해서 막는다.
+
+  await seed(async (db) => {
+    await db.doc('trips/t8').set({ ownerUid: 'owner8', members: ['owner8', 'u9'], memberNames: {} });
+    await db.doc('trips/t8/att/a8').set({ name: 'old', uploaderUid: 'owner8', private: false, data: 'x' });
+  });
+
+  await test('[회귀] 업로더가 아닌 멤버는 uploaderUid 자체를 바꿔치기할 수 없다(private 은 안 건드려도)', async () => {
+    const u9 = testEnv.authenticatedContext('u9').firestore();
+    await assertFails(u9.doc('trips/t8/att/a8').set({ uploaderUid: 'u9' }, { merge: true }));
+  });
+
+  await test('[회귀] uploaderUid 를 못 바꾸므로, 그 뒤 private 토글도 여전히 막힌다(2단계 탈취 전체 차단)', async () => {
+    // 직전 테스트의 시도가 이미 거부됐어야 하지만, 혹시라도 먼저 성공했다고 가정해도
+    // 그 다음 단계(자신을 업로더로 private 토글)까지 막히는지 독립적으로 재확인한다.
+    const u9 = testEnv.authenticatedContext('u9').firestore();
+    await assertFails(u9.doc('trips/t8/att/a8').set({ uploaderUid: 'u9', private: true }, { merge: true }));
+  });
+
+  await seed(async (db) => {
+    await db.doc('trips/t9').set({ ownerUid: 'owner9', members: ['owner9', 'u10'], memberNames: {} });
+    await db.doc('trips/t9/att/legacy2').set({ name: 'shared-old' }); // uploaderUid 없는 기존(공용) 첨부
+  });
+
+  await test('[회귀] uploaderUid 가 아예 없는 기존 공용 첨부도 아무나 자기 걸로 선점할 수 없다', async () => {
+    const u10 = testEnv.authenticatedContext('u10').firestore();
+    await assertFails(u10.doc('trips/t9/att/legacy2').set({ uploaderUid: 'u10' }, { merge: true }));
+  });
+
   // ---- 삭제: private 여부와 무관하게 멤버 누구나(고아 데이터 정리 가능) ----
 
   await seed(async (db) => {
