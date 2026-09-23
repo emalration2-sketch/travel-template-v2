@@ -612,6 +612,15 @@
   .v2-btn-ghost{border:1px solid var(--line); background:var(--card); color:var(--ink-soft);}
   .v2-btn-solid{border:none; background:var(--fill-strong); color:#fff;}
   .v2-btn-danger{border:none; background:var(--red); color:#fff;}
+  .invite-copy-btn{width:100%; margin-top:12px; padding:10px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;}
+  .member-list{margin-top:8px;}
+  .member-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line);}
+  .member-row:last-child{border-bottom:none;}
+  .member-name{font-size:13px; color:var(--ink); text-align:left;}
+  .member-kick-btn{
+    flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+    border-radius:10px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
+  }
 
   /* ===== V2 SETTINGS ===== */
   .set{padding-top:16px; min-height:100vh;}
@@ -729,6 +738,8 @@
   .att-img-wrap{position:relative; aspect-ratio:1/1; background:var(--fill-strong);}
   .att-thumb .att-img{width:100%; height:100%; object-fit:cover; display:block; cursor:pointer;}
   .att-thumb .att-del{position:absolute; top:4px; right:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .att-thumb .att-private-toggle{position:absolute; top:4px; left:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:13px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .att-private-lock{width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:26px; background:var(--fill-strong);}
   /* 보기모드: 캡션은 이미지 위 은은한 오버레이 라벨 */
   .att-thumb .att-name{position:absolute; left:0; right:0; bottom:0; width:100%; border:none; text-align:center; font-size:9.5px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); background:linear-gradient(transparent,rgba(0,0,0,.78) 60%); padding:16px 5px 4px;}
   .att-thumb .att-name:disabled{-webkit-text-fill-color:#fff; color:#fff; pointer-events:none;}
@@ -1365,6 +1376,7 @@ const I18N = {
     'mat.image.addFail':'이미지를 추가하지 못했어요. 연결 상태를 확인해주세요.',
     'mat.image.deleteConfirm':'이 이미지를 삭제할까요?\n되돌릴 수 없습니다.',
     'mat.image.deleteFail':'삭제하지 못했어요. 연결을 확인해주세요.',
+    'mat.image.makePrivate':'나만보기로 전환','mat.image.makePublic':'나만보기 해제','mat.image.privateHidden':'비공개 사진입니다','mat.image.privateToggleFail':'설정을 바꾸지 못했어요. 연결을 확인해주세요.',
 
     'view.savePdf':'PDF로 저장','view.share':'공유하기','view.autosave':'로그인한 계정에 자동 저장됩니다',
     'view.hint.edit':'✏️ [수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.',
@@ -1384,7 +1396,7 @@ const I18N = {
     'collab.join.noteText':'{name}님이 참여했습니다',
     'collab.members.title':'멤버','collab.members.you':'나','collab.members.kick':'내보내기',
     'collab.members.leave':'여행 나가기','collab.members.leaveConfirm':'이 여행에서 나가시겠어요?',
-    'collab.members.kickConfirm':'이 멤버를 내보낼까요? (초대 링크를 다시 받으면 재참여할 수 있어요)','collab.invite.label':'초대 링크','collab.invite.caveat':'이 링크를 아는 사람은 언제든 참여할 수 있어요.',
+    'collab.members.kickConfirm':'이 멤버를 내보낼까요? (초대 링크를 다시 받으면 재참여할 수 있어요)','collab.invite.copy':'📋 초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 언제든 참여할 수 있어요.',
     'collab.members.kickConfirm2':'정말로 내보내시겠어요?',
     'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'오너가 이 여행을 잠갔어요. 보기만 가능해요.','collab.lock.toggleFail':'잠금 상태 변경에 실패했습니다.','collab.lock.forcedView':'오너가 여행을 잠갔어요 — 보기 모드로 전환됩니다.',
     'collab.members.leaveFail':'여행 나가기에 실패했습니다.','collab.members.kickFail':'멤버 내보내기에 실패했습니다.',
@@ -1461,6 +1473,7 @@ const I18N = {
     'mat.image.addFail':'Couldn’t add the image. Check your connection.',
     'mat.image.deleteConfirm':'Delete this image?\nThis can’t be undone.',
     'mat.image.deleteFail':'Couldn’t delete. Check your connection.',
+    'mat.image.makePrivate':'Make only-me','mat.image.makePublic':'Make visible to others','mat.image.privateHidden':'Private photo','mat.image.privateToggleFail':'Couldn’t change this. Check your connection.',
 
     'view.savePdf':'Save as PDF','view.share':'Share','view.autosave':'Saved automatically to your account',
     'view.hint.edit':'✏️ In Edit mode you can add and change everything.',
@@ -1480,7 +1493,7 @@ const I18N = {
     'collab.join.noteText':'{name} joined the trip',
     'collab.members.title':'Members','collab.members.you':'you','collab.members.kick':'Remove',
     'collab.members.leave':'Leave trip','collab.members.leaveConfirm':'Leave this trip?',
-    'collab.members.kickConfirm':'Remove this member? (They can rejoin if they get the invite link again)','collab.invite.label':'Invite link','collab.invite.caveat':'Anyone with this link can join at any time.',
+    'collab.members.kickConfirm':'Remove this member? (They can rejoin if they get the invite link again)','collab.invite.copy':'📋 Copy invite link','collab.invite.copied':'Copied','collab.invite.caveat':'Anyone with this link can join at any time.',
     'collab.members.kickConfirm2':'Are you sure you want to remove them?',
     'collab.lock.label':'Lock trip','collab.lock.lock':'Lock','collab.lock.unlock':'Unlock','collab.lock.lockedNotice':'The owner locked this trip. View only.','collab.lock.toggleFail':'Failed to change the lock state.','collab.lock.forcedView':'The owner locked the trip — switching to view mode.',
     'collab.members.leaveFail':'Failed to leave the trip.','collab.members.kickFail':'Failed to remove the member.',
@@ -1557,6 +1570,7 @@ const I18N = {
     'mat.image.addFail':'画像を追加できませんでした。接続状態を確認してください。',
     'mat.image.deleteConfirm':'この画像を削除しますか？\n元に戻せません。',
     'mat.image.deleteFail':'削除できませんでした。接続を確認してください。',
+    'mat.image.makePrivate':'自分だけに公開','mat.image.makePublic':'公開を解除','mat.image.privateHidden':'非公開の写真です','mat.image.privateToggleFail':'変更できませんでした。接続を確認してください。',
 
     'view.savePdf':'PDFで保存','view.share':'共有する','view.autosave':'ログイン中のアカウントに自動保存されます',
     'view.hint.edit':'✏️ [編集モード]ではすべての項目を自由に入力・修正できます。',
@@ -1576,7 +1590,7 @@ const I18N = {
     'collab.join.noteText':'{name}さんが参加しました',
     'collab.members.title':'メンバー','collab.members.you':'自分','collab.members.kick':'削除',
     'collab.members.leave':'旅行から抜ける','collab.members.leaveConfirm':'この旅行から抜けますか?',
-    'collab.members.kickConfirm':'このメンバーを削除しますか?(招待リンクを再度受け取れば再参加できます)','collab.invite.label':'招待リンク','collab.invite.caveat':'このリンクを知っている人はいつでも参加できます。',
+    'collab.members.kickConfirm':'このメンバーを削除しますか?(招待リンクを再度受け取れば再参加できます)','collab.invite.copy':'📋 招待リンクをコピー','collab.invite.copied':'コピーしました','collab.invite.caveat':'このリンクを知っている人はいつでも参加できます。',
     'collab.members.kickConfirm2':'本当に削除しますか?',
     'collab.lock.label':'旅行のロック','collab.lock.lock':'ロックする','collab.lock.unlock':'ロック解除','collab.lock.lockedNotice':'オーナーがこの旅行をロックしました。閲覧のみ可能です。','collab.lock.toggleFail':'ロック状態の変更に失敗しました。','collab.lock.forcedView':'オーナーが旅行をロックしました — 閲覧モードに切り替わります。',
     'collab.members.leaveFail':'旅行から抜けるのに失敗しました。','collab.members.kickFail':'メンバーの削除に失敗しました。',
@@ -1653,6 +1667,7 @@ const I18N = {
     'mat.image.addFail':'无法添加图片。请检查网络连接。',
     'mat.image.deleteConfirm':'要删除这张图片吗？\n此操作无法撤销。',
     'mat.image.deleteFail':'删除失败。请检查网络连接。',
+    'mat.image.makePrivate':'设为仅自己可见','mat.image.makePublic':'取消仅自己可见','mat.image.privateHidden':'私密照片','mat.image.privateToggleFail':'更改失败。请检查网络连接。',
 
     'view.savePdf':'保存为 PDF','view.share':'分享','view.autosave':'将自动保存到已登录的账户',
     'view.hint.edit':'✏️ 在[编辑模式]下可以自由输入和修改所有项目。',
@@ -1672,7 +1687,7 @@ const I18N = {
     'collab.join.noteText':'{name}加入了行程',
     'collab.members.title':'成员','collab.members.you':'我','collab.members.kick':'移除',
     'collab.members.leave':'退出行程','collab.members.leaveConfirm':'要退出该行程吗?',
-    'collab.members.kickConfirm':'要移除该成员吗?(对方如果再次获得邀请链接仍可重新加入)','collab.invite.label':'邀请链接','collab.invite.caveat':'知道此链接的任何人都可以随时加入。',
+    'collab.members.kickConfirm':'要移除该成员吗?(对方如果再次获得邀请链接仍可重新加入)','collab.invite.copy':'📋 复制邀请链接','collab.invite.copied':'已复制','collab.invite.caveat':'知道此链接的任何人都可以随时加入。',
     'collab.members.kickConfirm2':'确定要移除吗?',
     'collab.lock.label':'锁定行程','collab.lock.lock':'锁定','collab.lock.unlock':'解除锁定','collab.lock.lockedNotice':'所有者已锁定此行程,仅可查看。','collab.lock.toggleFail':'更改锁定状态失败。','collab.lock.forcedView':'所有者已锁定行程 — 切换为查看模式。',
     'collab.members.leaveFail':'退出行程失败。','collab.members.kickFail':'移除成员失败。',
@@ -2063,8 +2078,8 @@ async function openMembersModal(){
   const rows = meta.members.map(memberUid => {
     const name = (meta.memberNames && meta.memberNames[memberUid]) || memberUid;
     const isSelf = memberUid === currentUser.uid;
-    const kickBtn = (isOwner && !isSelf) ? `<button data-action="kick-member" data-uid="${escapeAttr(memberUid)}" data-name="${escapeAttr(name)}">${t('collab.members.kick')}</button>` : '';
-    return `<div class="member-row"><span>${escapeHTML(name)}${isSelf ? ' (' + t('collab.members.you') + ')' : ''}</span>${kickBtn}</div>`;
+    const kickBtn = (isOwner && !isSelf) ? `<button class="member-kick-btn" data-action="kick-member" data-uid="${escapeAttr(memberUid)}" data-name="${escapeAttr(name)}">${t('collab.members.kick')}</button>` : '';
+    return `<div class="member-row"><span class="member-name">${escapeHTML(name)}${isSelf ? ' (' + t('collab.members.you') + ')' : ''}</span>${kickBtn}</div>`;
   }).join('');
   const leaveBtn = isOwner ? '' : `<button data-action="leave-trip" class="v2-btn-ghost">${t('collab.members.leave')}</button>`;
   const lockRow = isOwner
@@ -2076,13 +2091,19 @@ async function openMembersModal(){
   document.getElementById('v2ModalBody').innerHTML =
     `<div style="font-weight:700;font-size:13px;margin-bottom:8px">${t('collab.members.title')}</div>` +
     `<div class="member-list">${rows}</div>` +
-    `<div style="margin-top:12px;font-size:12px;color:var(--ink-soft)">${t('collab.invite.label')}</div>` +
-    `<input readonly value="${escapeAttr(inviteUrl)}" onclick="this.select()" style="width:100%;margin-top:4px">` +
+    `<button class="v2-btn-ghost invite-copy-btn" data-action="copy-invite" data-invite-url="${escapeAttr(inviteUrl)}">${t('collab.invite.copy')}</button>` +
     `<div style="margin-top:4px;font-size:11px;color:var(--ink-faint)">${t('collab.invite.caveat')}</div>` +
     lockRow;
   document.getElementById('v2ModalActions').innerHTML =
     `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${leaveBtn}`;
   document.getElementById('v2Modal').hidden = false;
+}
+function copyInviteLink(url){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(() => showToast(t('collab.invite.copied'))).catch(() => alert(url));
+  }else{
+    alert(url);
+  }
 }
 async function toggleTripLock(){
   const metaSnap = await tripMetaRef(currentTripId).get();
@@ -2603,11 +2624,24 @@ function showEditorTab(name){
 async function ensureAttachmentsLoaded(){
   if(!currentTripId || loadedAttTripId === currentTripId) return;
   attachmentsCache = {};
-  try{
-    const snap = await tripsCol().doc(currentTripId).collection('att').get();
-    snap.forEach(d => { attachmentsCache[d.id] = (d.data() || {}).data; });
-    loadedAttTripId = currentTripId;
-  }catch(e){ console.error('첨부 로드 실패', e); }
+  const tripId = currentTripId;
+  const ids = (state.attachments || []).map(a => a.id);
+  // att 서브컬렉션을 무필터로 통째로 .get() 하지 않는다 — Firestore 는 무필터 컬렉션 쿼리를
+  // 규칙 조건에 대해 "추상적으로" 한 번만 평가하고 그 뒤로 문서별로 다시 거르지 않으므로,
+  // private 여부와 무관하게 전부 반환해버린다(에뮬레이터로 실제 확인된 함정 —
+  // rules-tests/firestore.rules.test.js 의 "[함정 확인]" 테스트 참고). id별 개별 get() 은
+  // 실제 문서 데이터로 규칙이 평가되므로, 권한 없는 첨부(남의 나만보기 사진)만 정확히 빠진다.
+  let hadRealError = false;
+  await Promise.all(ids.map(async id => {
+    try{
+      const doc = await tripsCol().doc(tripId).collection('att').doc(id).get();
+      if(doc.exists) attachmentsCache[id] = (doc.data() || {}).data;
+    }catch(e){
+      if(e && e.code !== 'permission-denied'){ hadRealError = true; console.error('첨부 로드 실패', id, e); }
+      // permission-denied(남의 나만보기 사진)는 조용히 건너뜀 — 재시도 대상이 아니다.
+    }
+  }));
+  if(!hadRealError) loadedAttTripId = tripId;
   renderMaterials();
 }
 
@@ -2941,12 +2975,21 @@ let loadedAttTripId = null;
 
 function attThumbHTML(a){
   const src = attachmentsCache[a.id];
+  const isMine = !!(currentUser && a.uploaderUid === currentUser.uid);
+  const isPrivate = !!a.private;
+  const hiddenForMe = isPrivate && !isMine && !src;
   const media = src
     ? `<img class="att-img" src="${escapeAttr(src)}" alt="${escapeAttr(a.name || t('mat.image.alt'))}" data-action="att-open" data-att-id="${escapeAttr(a.id)}">`
-    : `<span class="att-img" data-action="att-open" data-att-id="${escapeAttr(a.id)}"></span>`;
+    : hiddenForMe
+      ? `<span class="att-img att-private-lock" aria-label="${t('mat.image.privateHidden')}">🔒</span>`
+      : `<span class="att-img" data-action="att-open" data-att-id="${escapeAttr(a.id)}"></span>`;
+  const privateBtn = isMine
+    ? `<button class="att-private-toggle edit-only" data-action="att-toggle-private" data-att-id="${escapeAttr(a.id)}" aria-label="${isPrivate ? t('mat.image.makePublic') : t('mat.image.makePrivate')}">${isPrivate ? '🔒' : '🔓'}</button>`
+    : '';
   return `<div class="att-thumb" data-att-id="${escapeAttr(a.id)}">
     <div class="att-img-wrap">
       ${media}
+      ${privateBtn}
       <button class="att-del edit-only" data-action="att-delete" data-att-id="${escapeAttr(a.id)}">✕</button>
     </div>
     <input class="att-name" data-scope="att" data-att-id="${escapeAttr(a.id)}" data-field="name"
@@ -3008,7 +3051,7 @@ async function addAttachment(file){
   const name = file.name.replace(/\.[^.]+$/, '');
   try{
     await tripsCol().doc(currentTripId).collection('att').doc(id).set({
-      name, mime: 'image/jpeg', data: out.dataUrl,
+      name, mime: 'image/jpeg', data: out.dataUrl, uploaderUid: currentUser.uid, private: false,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
   }catch(e){
@@ -3016,7 +3059,18 @@ async function addAttachment(file){
     return;
   }
   attachmentsCache[id] = out.dataUrl;
-  atts.push({ id, name });
+  atts.push({ id, name, uploaderUid: currentUser.uid, private: false });
+  queuePatch({ attachments: state.attachments });
+  save();
+  renderMaterials();
+}
+async function toggleAttachmentPrivate(id){
+  const a = (state.attachments || []).find(x => x.id === id);
+  if(!a || a.uploaderUid !== currentUser.uid) return; // 버튼 자체가 업로더에게만 보이지만 방어적으로 재확인
+  const next = !a.private;
+  try{ await tripsCol().doc(currentTripId).collection('att').doc(id).set({ private: next }, { merge: true }); }
+  catch(e){ alert(t('mat.image.privateToggleFail')); return; }
+  a.private = next;
   queuePatch({ attachments: state.attachments });
   save();
   renderMaterials();
@@ -3736,6 +3790,7 @@ document.addEventListener('click', e => {
   else if(a === 'leave-trip') withBusy(leaveTrip());
   else if(a === 'kick-member') withBusy(kickMember(btn.dataset.uid, btn.dataset.name));
   else if(a === 'toggle-lock') withBusy(toggleTripLock());
+  else if(a === 'copy-invite') copyInviteLink(btn.dataset.inviteUrl);
   else if(a === 'note-del-item') noteDelItem(btn.dataset.noteId, btn.dataset.itemId);
   else if(a === 'note-toggle-done') toggleNoteDoneSection(btn.dataset.noteId);
   else if(a === 'note-check'){ /* checkbox 는 change 이벤트(handleAuxChange)에서 처리 */ }
@@ -3744,6 +3799,7 @@ document.addEventListener('click', e => {
   else if(a === 'delete-link') deleteLink(btn.dataset.linkId);
   else if(a === 'att-open') openAttachmentViewer(btn.dataset.attId);
   else if(a === 'att-delete') showAttDeleteModal(btn.dataset.attId);
+  else if(a === 'att-toggle-private') withBusy(toggleAttachmentPrivate(btn.dataset.attId));
   else if(a === 'att-confirm-delete') deleteAttachment(btn.dataset.attId);
   else if(a === 'att-viewer-close') closeAttachmentViewer();
   else if(a === 'add-attachment') document.getElementById('attFileInput').click();

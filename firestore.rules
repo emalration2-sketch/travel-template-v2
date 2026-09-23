@@ -47,7 +47,33 @@ service cloud.firestore {
           && request.auth.uid == get(/databases/$(database)/documents/trips/$(tripId)).data.ownerUid;
       }
       match /att/{attId} {
-        allow read, write: if request.auth != null
+        // "나만보기"(private) — 여권/바우처 등 민감한 개인정보가 담길 수 있어 UI 게이트가 아니라
+        // 여기서 직접 막는다. private 이 없거나 false 인(마이그레이션 전 기존 첨부 포함) 문서는
+        // 지금처럼 멤버 누구나 읽을 수 있고, private=true 인 문서는 업로더 본인만 읽을 수 있다.
+        // 업로더가 트립을 나가면(members 에서 빠지면) 아래 멤버 체크에서부터 걸리므로 본인도
+        // 못 읽게 되고, 남은 멤버는애초에 uploaderUid 와 uid 가 같을 수 없으므로 계속 못 읽는다
+        // — 별도의 "탈퇴 시 정리" 로직 없이 이 조건만으로 요구사항이 충족된다.
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
+          && (request.auth.uid == resource.data.uploaderUid || resource.data.get('private', false) != true);
+
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
+          && request.resource.data.uploaderUid == request.auth.uid;
+
+        // private 필드를 안 건드리는 수정(이름 변경 등)은 지금처럼 멤버 누구나 가능하고,
+        // private 값 자체를 바꾸는 건 업로더만 — 두 조건은 OR 이지 AND 가 아니다.
+        allow update: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
+          && (
+            request.resource.data.get('private', false) == resource.data.get('private', false)
+            || request.auth.uid == resource.data.uploaderUid
+          );
+
+        // 삭제는 private 여부와 무관하게 멤버 누구나 — 내용을 보지 않고도 지울 수 있으므로
+        // 프라이버시 문제가 없고, 업로더가 영구 이탈해 아무도 못 보는 항목이 영원히
+        // 못 지워지는(저장공간만 차지하는) 상황을 막는다.
+        allow delete: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members;
       }
     }

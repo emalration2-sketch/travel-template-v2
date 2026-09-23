@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
+    "test:rules": "firebase emulators:exec --project travel-template-rules-test \"node rules-tests/firestore.rules.test.js\"",
     "serve": "serve -l 5199 ."
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@playwright/test": "^1.49.0",
     "serve": "^14.2.4"
   }
