@@ -129,6 +129,19 @@
         //       value is always delivered before any subsequent (new) one.
         //   (b) freshness: .data() returns the value as of subscribe time,
         //       not whatever store[path] mutates into later.
+        // 읽기 거부된 경로면 실제 Firestore 처럼 첫 스냅샷 대신 에러 콜백이 온다.
+        if (deniedReadPaths.has(path)) {
+          Promise.resolve().then(() => {
+            if (!listeners[path] || !listeners[path].has(cb)) return;
+            const e = new Error('permission-denied');
+            e.code = 'permission-denied';
+            if (errCb) errCb(e);
+          });
+          return () => {
+            if (listeners[path]) listeners[path].delete(cb);
+            if (errCb && errListeners[path]) errListeners[path].delete(errCb);
+          };
+        }
         const initialData = store[path];
         const initialExists = !!initialData;
         const initialId = path.split('/').pop();
@@ -234,7 +247,11 @@
       const set = errListeners[path];
       if (!set || !set.size) return 0;
       const n = set.size;
-      Array.from(set).forEach(cb => cb(new Error(message || 'permission-denied')));
+      Array.from(set).forEach(cb => {
+        const e = new Error(message || 'permission-denied');
+        e.code = message || 'permission-denied'; // 실제 SDK 의 FirebaseError.code 흉내
+        cb(e);
+      });
       return n;
     },
     dump() { return clone(store); },

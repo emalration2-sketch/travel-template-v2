@@ -1215,11 +1215,23 @@ function applyRemoteContentSnapshot(doc){
   state.memberLog = remote.memberLog;
   rebuildAll();
 }
+// 저장본으로 연 여행 id — 서버의 첫 스냅샷이 "그 여행이 아직 있고 내가 볼 수 있다"고
+// 확인해줄 때까지 유지된다. 확인 전에 문서가 없거나 권한이 없으면 저장본이 낡은 것이므로 정리한다.
+let warmOpenTripId = null;
+let warmMetaPendingTripId = null;
 function subscribeTripContent(tripId){
   unsubscribeTripContent();
   tripContentUnsub = tripContentRef(tripId).onSnapshot(
-    snap => { if(snap.exists) applyRemoteContentSnapshot(snap.data()); },
+    snap => {
+      if(snap.exists){
+        if(warmOpenTripId === tripId) warmOpenTripId = null;
+        applyRemoteContentSnapshot(snap.data());
+      }else if(warmOpenTripId === tripId){
+        abandonWarmOpen(tripId);
+      }
+    },
     err => {
+      if(warmOpenTripId === tripId && err && err.code === 'permission-denied'){ abandonWarmOpen(tripId); return; }
       // 실제 Firestore 는 onSnapshot 에러(권한 거부/네트워크 실패) 시 리스너를 영구 종료한다.
       // 자동 복구가 없으므로 최소한 사용자에게 "동기화 안 됨" 신호라도 남긴다.
       console.error('실시간 동기화 연결 끊김', err);
@@ -1236,6 +1248,18 @@ function unsubscribeTripContent(){
 let tripMetaUnsub = null;
 function applyRemoteMetaSnapshot(meta){
   if(!meta) return;
+  // 저장본으로 연 직후 첫 메타 스냅샷에서만 제목/오너를 서버 값으로 맞춘다. 그 이후엔 손대지
+  // 않는다 — 로컬에서 고친 제목이 아직 flush 전일 때 잠금 토글 같은 다른 메타 변경 스냅샷이
+  // 와서 옛 제목으로 덮어쓰는 걸 막기 위해(제목은 원래 실시간 동기화 대상이 아님).
+  if(warmMetaPendingTripId && warmMetaPendingTripId === currentTripId){
+    warmMetaPendingTripId = null;
+    state.ownerUid = meta.ownerUid || state.ownerUid;
+    const titleEl = document.getElementById('inputTitle');
+    if(document.activeElement !== titleEl && (meta.title || '') !== (state.title || '')){
+      state.title = meta.title || '';
+      renderHeader();
+    }
+  }
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
   document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = (locked && !isOwner); });
@@ -1298,6 +1322,42 @@ function cacheWrite(tripId, tripState, dirty){
   }catch(e){}
 }
 function cacheClear(){ try{ localStorage.removeItem(LOCAL_KEY); }catch(e){} }
+
+/* 최근 연 여행 저장본(최대 5개) — 다시 열 때 서버 왕복 없이 즉시 띄우는 용도.
+   위 LOCAL_KEY(편집 중 미동기화 내용 복구용, dirty 플래그 포함)와는 역할이 다르다:
+   여기엔 서버와 동기화가 끝난 시점의 내용만 넣고(flushCloud 성공 / 여행 열기 직후),
+   열 때 보여준 뒤 실시간 구독의 첫 스냅샷이 최신 내용으로 덮는다. */
+const WARM_KEY = 'ttv2-trip-cache';
+const WARM_MAX = 5;
+function warmCacheLoad(){
+  try{
+    const w = JSON.parse(localStorage.getItem(WARM_KEY));
+    if(w && Array.isArray(w.order) && w.trips && typeof w.trips === 'object') return w;
+  }catch(e){}
+  return { order: [], trips: {} };
+}
+function warmCacheSave(w){ try{ localStorage.setItem(WARM_KEY, JSON.stringify(w)); }catch(e){} }
+function warmCacheRead(tripId){
+  const raw = warmCacheLoad().trips[tripId];
+  if(!raw) return null;
+  try{ return JSON.parse(raw); }catch(e){ return null; }
+}
+function warmCacheWrite(tripId, tripState){
+  const w = warmCacheLoad();
+  w.trips[tripId] = JSON.stringify(tripState);
+  w.order = [tripId].concat(w.order.filter(id => id !== tripId));
+  w.order.slice(WARM_MAX).forEach(id => { delete w.trips[id]; });
+  w.order = w.order.slice(0, WARM_MAX);
+  warmCacheSave(w);
+}
+function warmCacheEvict(tripId){
+  const w = warmCacheLoad();
+  if(!w.trips[tripId] && !w.order.includes(tripId)) return;
+  delete w.trips[tripId];
+  w.order = w.order.filter(id => id !== tripId);
+  warmCacheSave(w);
+}
+function warmCacheClearAll(){ try{ localStorage.removeItem(WARM_KEY); }catch(e){} }
 
 const THEME_IDS = ['a','b','c','d','e'];
 function applyTheme(t){
@@ -1389,6 +1449,7 @@ const I18N = {
     'alert.tripDeleteFail':'여행 삭제에 실패했어요. 잠시 후 다시 시도해주세요.',
     'alert.tripOpenFail':'여행을 여는 데 실패했어요. 잠시 후 다시 시도해주세요.',
     'alert.tripCreateFail':'여행을 만드는 데 실패했어요. 잠시 후 다시 시도해주세요.',
+    'alert.tripGone':'이 여행을 더 이상 열 수 없어요. 삭제됐거나 멤버에서 빠졌을 수 있어요.',
     'common.busy':'잠시만 기다려 주세요',
     'alert.loginFail':'로그인에 실패했어요: ','alert.pdfFail':'PDF 생성에 실패했어요. 다시 시도해주세요.',
     'alert.resetConfirm':'정말 초기화할까요? 모든 내용이 삭제됩니다.',
@@ -1486,6 +1547,7 @@ const I18N = {
     'alert.tripDeleteFail':'Couldn’t delete the trip. Please try again.',
     'alert.tripOpenFail':'Couldn’t open the trip. Please try again.',
     'alert.tripCreateFail':'Couldn’t create the trip. Please try again.',
+    'alert.tripGone':'This trip can no longer be opened. It may have been deleted, or you were removed from it.',
     'common.busy':'Please wait a moment',
     'alert.loginFail':'Sign-in failed: ','alert.pdfFail':'Couldn’t create the PDF. Please try again.',
     'alert.resetConfirm':'Reset everything? All content will be deleted.',
@@ -1583,6 +1645,7 @@ const I18N = {
     'alert.tripDeleteFail':'旅行の削除に失敗しました。しばらくしてからもう一度お試しください。',
     'alert.tripOpenFail':'旅行を開けませんでした。しばらくしてからもう一度お試しください。',
     'alert.tripCreateFail':'旅行を作成できませんでした。しばらくしてからもう一度お試しください。',
+    'alert.tripGone':'この旅行はもう開けません。削除されたか、メンバーから外された可能性があります。',
     'common.busy':'少々お待ちください',
     'alert.loginFail':'ログインに失敗しました: ','alert.pdfFail':'PDFの作成に失敗しました。もう一度お試しください。',
     'alert.resetConfirm':'本当にリセットしますか？すべての内容が削除されます。',
@@ -1680,6 +1743,7 @@ const I18N = {
     'alert.tripDeleteFail':'删除旅行失败。请稍后重试。',
     'alert.tripOpenFail':'打开旅行失败。请稍后重试。',
     'alert.tripCreateFail':'创建旅行失败。请稍后重试。',
+    'alert.tripGone':'无法再打开此旅行。它可能已被删除，或您已被移出成员。',
     'common.busy':'请稍候',
     'alert.loginFail':'登录失败: ','alert.pdfFail':'生成 PDF 失败。请重试。',
     'alert.resetConfirm':'确定要重置吗？所有内容都将被删除。',
@@ -1879,9 +1943,9 @@ async function handleJoinRedirect(){
 }
 
 async function loadTrip(tripId){
-  const metaSnap = await tripMetaRef(tripId).get();
+  // 메타·본문을 순차가 아니라 동시에 요청 — 고지연(해외) 환경에서 왕복 하나만큼 빨라진다.
+  const [metaSnap, contentSnap] = await Promise.all([tripMetaRef(tripId).get(), tripContentRef(tripId).get()]);
   if(!metaSnap.exists) throw new Error('trip 없음: ' + tripId);
-  const contentSnap = await tripContentRef(tripId).get();
   if(!contentSnap.exists) throw new Error('trip content 없음: ' + tripId);
   const meta = metaSnap.data();
   const st = contentDocToTripState(contentSnap.data());
@@ -2295,6 +2359,7 @@ async function confirmDeleteTrip(tripId){
   profile.tripOrder = profile.tripOrder.filter(id => id !== tripId);
   const c = cacheRead();
   if(c && c.tripId === tripId) cacheClear();
+  warmCacheEvict(tripId);
   renderMypage();
   try{
     await deleteTrip(tripId);
@@ -2372,6 +2437,7 @@ async function flushCloud(){
     await Promise.all(writes);
     const c = cacheRead();
     if(c && c.tripId === tid) cacheWrite(tid, state, false);
+    if(currentTripId === tid) warmCacheWrite(tid, state);
     stopUnsyncedTicker();       // Task 16(기존)
   }catch(e){
     pendingContentPatch = Object.assign({}, patch, pendingContentPatch); // 실패한 패치를 그 사이 새로 쌓인 패치 아래로 병합(최신이 우선)
@@ -2412,6 +2478,7 @@ function openTripWithState(tripId, st, needsPush){
   if(!Array.isArray(state.notes)) state.notes = [];
   if(!Array.isArray(state.attachments)) state.attachments = [];
   cacheWrite(currentTripId, state, needsPush);
+  if(!needsPush) warmCacheWrite(currentTripId, state); // 미동기화 복구본은 flush 성공 후에 저장본으로 들어간다
   rebuildAll();
   setMode(currentMode);
   showScreen('editor');
@@ -2419,16 +2486,22 @@ function openTripWithState(tripId, st, needsPush){
 }
 async function openTrip(tripId){
   const cached = cacheRead();
-  let st, needsPush = false;
+  let st, needsPush = false, fromWarm = false;
   if(cached && cached.tripId === tripId && cached.dirty){
     try{ st = JSON.parse(cached.data); needsPush = true; }
     catch(e){ st = null; }
+  }
+  if(!st){
+    st = warmCacheRead(tripId);
+    if(st) fromWarm = true;
   }
   if(!st){
     try{ st = await loadTrip(tripId); }
     catch(e){ console.error('여행 열기 실패', e); alert(t('alert.tripOpenFail')); return; }
   }
   openTripWithState(tripId, st, needsPush);
+  warmOpenTripId = fromWarm ? tripId : null;
+  warmMetaPendingTripId = fromWarm ? tripId : null;
   if(needsPush){
     // 복구된 로컬 상태 전체를 콘텐츠 문서에 반영해야 한다 — dot-path 패치 큐는 비어있으므로
     // (필드별 패치가 아니라 캐시 전체 복구이기 때문) 통째로 큐잉해서 보낸다. subscribeTripContent
@@ -2449,10 +2522,31 @@ function goBackToMypage(){
   if(currentTripId){
     const trip = trips.find(x => x.id === currentTripId);
     if(trip) Object.assign(trip, deriveTripMeta(state));
+    warmCacheWrite(currentTripId, state);
   }
   renderMypage();                   // 메모리의 trips 로 바로 렌더
   showScreen('mypage');
   forceFlush().catch(e => console.error('플러시 실패(무시)', e));   // 실제 저장만 백그라운드
+}
+// 저장본으로 열었는데 서버 확인 결과 그 여행이 없어졌거나(삭제) 권한이 없어진(내보내짐) 경우.
+// 낡은 저장본·대기 중 패치를 모두 버리고 마이페이지로 돌려보낸다(flush 하지 않음 — 쓸 곳이 없다).
+function abandonWarmOpen(tripId){
+  warmOpenTripId = null;
+  warmMetaPendingTripId = null;
+  unsubscribeTripContent();
+  unsubscribeTripMeta();
+  clearTimeout(flushTimer); flushTimer = null;
+  pendingContentPatch = {}; pendingContentPatchTripId = null;
+  pendingTravelerAdds.clear(); pendingTravelerRemoves.clear();
+  stopUnsyncedTicker();
+  warmCacheEvict(tripId);
+  const c = cacheRead();
+  if(c && c.tripId === tripId) cacheClear();
+  currentTripId = null;
+  trips = trips.filter(x => x.id !== tripId);
+  renderMypage();
+  showScreen('mypage');
+  alert(t('alert.tripGone'));
 }
 
 async function handleAuthChange(user){
@@ -2480,6 +2574,7 @@ async function handleAuthChange(user){
   } else {
     unsubscribeTripContent(); // 설정 메뉴 로그아웃/세션 만료 등 모든 경로가 여기로 모이는 choke point — 열려 있던 여행의 콘텐츠 리스너 leak 방지
     unsubscribeTripMeta();
+    warmCacheClearAll(); // 동기화 끝난 사본뿐이라 잃을 게 없고, 로그아웃 상태 기기에 남길 이유도 없다
     showScreen('landing');
   }
   await handleJoinRedirect();
@@ -2493,6 +2588,7 @@ function loginWithGoogle(){
 }
 function logoutUser(){
   cacheClear();                 // 공용 기기: 로컬에 남는 여행 전문 캐시 제거
+  warmCacheClearAll();
   if(fbAuth) fbAuth.signOut();
 }
 
