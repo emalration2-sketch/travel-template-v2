@@ -46,6 +46,9 @@
   const deniedReadPaths = new Set(); // 스텁은 보안 규칙을 전혀 모델링하지 않으므로, 개별 경로의
   // get() 을 실제 Firestore 의 permission-denied 처럼 거부하도록 테스트가 명시적으로 지정할 수
   // 있게 하는 훅. window.__test.denyRead(path)/allowRead(path) 로 조작한다.
+  // 실제 SDK 스냅샷의 metadata.fromCache 흉내 — 오프라인/불안정 연결에서 "서버 확인 전 로컬 캐시
+  // 값"이 오는 상황을 테스트가 재현할 수 있게 한다. window.__test.setSnapshotFromCache(v) 로 조작.
+  let snapshotFromCache = false;
   const listeners = {}; // { [path]: Set<cb> }
   const errListeners = {}; // { [path]: Set<errCb> } — onSnapshot 의 두 번째(에러) 콜백
   function notify(path) {
@@ -59,6 +62,7 @@
     const snapshot = clone(data);
     const exists = !!data;
     const id = path.split('/').pop();
+    const fromCache = snapshotFromCache;
     // Real Firestore never delivers a listener callback synchronously
     // within the write call itself — delivery is always asynchronous.
     // Deferring via a microtask here (instead of calling cb(snap)
@@ -71,7 +75,7 @@
       Promise.resolve().then(() => {
         // Skip delivery if the caller unsubscribed before this microtask ran.
         if (!listeners[path] || !listeners[path].has(cb)) return;
-        cb({ exists, id, data: () => snapshot });
+        cb({ exists, id, data: () => snapshot, metadata: { fromCache } });
       });
     });
   }
@@ -146,12 +150,13 @@
         const initialExists = !!initialData;
         const initialId = path.split('/').pop();
         const initialSnapshot = clone(initialData);
+        const initialFromCache = snapshotFromCache;
         Promise.resolve().then(() => {
           // Re-check the listener is still subscribed: if the caller
           // unsubscribed synchronously before this microtask ran, do not
           // fire the stray initial snapshot.
           if (!listeners[path] || !listeners[path].has(cb)) return;
-          cb({ exists: initialExists, id: initialId, data: () => initialSnapshot });
+          cb({ exists: initialExists, id: initialId, data: () => initialSnapshot, metadata: { fromCache: initialFromCache } });
         });
         return () => {
           if (listeners[path]) listeners[path].delete(cb);
@@ -223,6 +228,7 @@
     signOut() { return fakeAuth.signOut(); },
     setOffline(v) { offline = !!v; },
     denyRead(path) { deniedReadPaths.add(path); },
+    setSnapshotFromCache(v) { snapshotFromCache = !!v; },
     allowRead(path) { deniedReadPaths.delete(path); },
     seed(path, obj) { store[path] = clone(obj); persist(); },
     seedTrip(tripId, oldFields) {

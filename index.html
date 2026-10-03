@@ -467,6 +467,10 @@
   body:not(.mode-edit) .chip-add,
   body:not(.mode-edit) .chip button{display:none !important;}
   body.mode-edit .view-only{display:none !important;}
+  /* 저장본으로 연 직후 서버 확인 전: 보기는 바로, 편집 컨트롤만 잠깐 잠금 */
+  body.warm-syncing section[data-screen="editor"] .edit-only,
+  body.warm-syncing section[data-screen="editor"] .chk-box,
+  body.warm-syncing section[data-screen="editor"] .chip button{pointer-events:none; opacity:.45; transition:opacity var(--dur-m) var(--ease);}
   body:not(.mode-edit) input:disabled, body:not(.mode-edit) textarea:disabled{
     opacity:1; -webkit-text-fill-color:var(--ink); color:var(--ink);
     background:transparent; border:none !important; cursor:default; resize:none;
@@ -1215,18 +1219,36 @@ function applyRemoteContentSnapshot(doc){
   state.memberLog = remote.memberLog;
   rebuildAll();
 }
-// 저장본으로 연 여행 id — 서버의 첫 스냅샷이 "그 여행이 아직 있고 내가 볼 수 있다"고
-// 확인해줄 때까지 유지된다. 확인 전에 문서가 없거나 권한이 없으면 저장본이 낡은 것이므로 정리한다.
+// 저장본으로 연 여행 id — 서버(로컬 캐시가 아닌)의 첫 스냅샷이 "그 여행이 아직 있고 내가 볼 수
+// 있다"고 확인해줄 때까지 유지된다. 확인 전에 문서가 없거나 권한이 없으면 저장본이 낡은 것이므로
+// 정리한다. 확인 전(본문·메타 둘 다)에는 편집을 잠근다 — 며칠 묵었을 수도 있는 저장본 위에서
+// 만든 편집(특히 dayOrder 같은 배열 통째 패치, 메타 제목/날짜)이 다른 멤버의 최신 내용을 덮어쓰거나,
+// dirty 캐시로 남아 다음 열기 때 낡은 상태 전체가 서버로 밀려 올라가는 걸 막기 위해.
 let warmOpenTripId = null;
 let warmMetaPendingTripId = null;
+function warmSyncing(){
+  return !!(currentTripId && (warmOpenTripId === currentTripId || warmMetaPendingTripId === currentTripId));
+}
+function refreshWarmSyncUI(){
+  const on = warmSyncing();
+  document.body.classList.toggle('warm-syncing', on);
+  applyModeLock();
+  const el = document.getElementById('syncStatus');
+  if(el && !unsyncedTimer) el.textContent = on ? t('sync.checking') : '';
+}
+function isFromCache(snap){ return !!(snap && snap.metadata && snap.metadata.fromCache); }
 function subscribeTripContent(tripId){
   unsubscribeTripContent();
   tripContentUnsub = tripContentRef(tripId).onSnapshot(
     snap => {
+      // 오프라인/불안정 연결에서 실제 SDK 는 캐시에 문서가 없으면 exists:false, fromCache:true 를
+      // 줄 수 있다 — 이건 "삭제됨"이 아니라 "아직 모름"이므로 서버 응답만 믿는다.
+      const fromCache = isFromCache(snap);
       if(snap.exists){
-        if(warmOpenTripId === tripId) warmOpenTripId = null;
+        if(warmOpenTripId === tripId && !fromCache) warmOpenTripId = null;
         applyRemoteContentSnapshot(snap.data());
-      }else if(warmOpenTripId === tripId){
+        refreshWarmSyncUI();
+      }else if(warmOpenTripId === tripId && !fromCache){
         abandonWarmOpen(tripId);
       }
     },
@@ -1246,12 +1268,13 @@ function unsubscribeTripContent(){
 }
 
 let tripMetaUnsub = null;
-function applyRemoteMetaSnapshot(meta){
+function applyRemoteMetaSnapshot(meta, fromCache){
   if(!meta) return;
-  // 저장본으로 연 직후 첫 메타 스냅샷에서만 제목/오너를 서버 값으로 맞춘다. 그 이후엔 손대지
-  // 않는다 — 로컬에서 고친 제목이 아직 flush 전일 때 잠금 토글 같은 다른 메타 변경 스냅샷이
-  // 와서 옛 제목으로 덮어쓰는 걸 막기 위해(제목은 원래 실시간 동기화 대상이 아님).
-  if(warmMetaPendingTripId && warmMetaPendingTripId === currentTripId){
+  // 저장본으로 연 직후 첫 "서버" 메타 스냅샷에서만 제목/오너를 서버 값으로 맞춘다. 그 이후엔
+  // 손대지 않는다 — 로컬에서 고친 제목이 아직 flush 전일 때 잠금 토글 같은 다른 메타 변경
+  // 스냅샷이 와서 옛 제목으로 덮어쓰는 걸 막기 위해(제목은 원래 실시간 동기화 대상이 아님).
+  // 이 동기화가 끝날 때까지는 편집이 잠겨 있으므로(warmSyncing) 로컬 제목 수정과 겹치지 않는다.
+  if(warmMetaPendingTripId && warmMetaPendingTripId === currentTripId && !fromCache){
     warmMetaPendingTripId = null;
     state.ownerUid = meta.ownerUid || state.ownerUid;
     const titleEl = document.getElementById('inputTitle');
@@ -1271,8 +1294,13 @@ function applyRemoteMetaSnapshot(meta){
 function subscribeTripMeta(tripId){
   unsubscribeTripMeta();
   tripMetaUnsub = tripMetaRef(tripId).onSnapshot(
-    snap => { if(snap.exists) applyRemoteMetaSnapshot(snap.data()); },
-    err => { console.error('메타 실시간 동기화 끊김', err); unsubscribeTripMeta(); }
+    snap => { if(snap.exists){ applyRemoteMetaSnapshot(snap.data(), isFromCache(snap)); refreshWarmSyncUI(); } },
+    err => {
+      console.error('메타 실시간 동기화 끊김', err);
+      unsubscribeTripMeta();
+      // 메타 확인을 영영 못 받게 됐으니 그것 때문에 편집이 계속 잠겨 있지 않게 푼다(본문 확인은 별도).
+      if(warmMetaPendingTripId === tripId){ warmMetaPendingTripId = null; refreshWarmSyncUI(); }
+    }
   );
 }
 function unsubscribeTripMeta(){
@@ -1442,7 +1470,7 @@ const I18N = {
     'view.hint.edit':'✏️ [수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.',
     'view.hint.view':'📖 [보기모드]에서는 조회만 가능합니다.',
 
-    'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인',
+    'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인','sync.checking':'최신 내용 확인 중…',
 
     'alert.tripLimit':'여행계획은 최대 5개까지 저장할 수 있어요.\n멤버십을 변경하여 여행계획을 더 늘려보세요.',
     'alert.tripDeleteConfirm':'이 여행을 삭제할까요?\n되돌릴 수 없습니다.',
@@ -1540,7 +1568,7 @@ const I18N = {
     'view.hint.edit':'✏️ In Edit mode you can add and change everything.',
     'view.hint.view':'📖 View mode is read-only.',
 
-    'sync.notSaved':'Not saved to cloud','sync.offline':'Check your connection',
+    'sync.notSaved':'Not saved to cloud','sync.offline':'Check your connection','sync.checking':'Checking for updates…',
 
     'alert.tripLimit':'You can save up to 5 trips.\nUpgrade your membership to add more.',
     'alert.tripDeleteConfirm':'Delete this trip?\nThis can’t be undone.',
@@ -1638,7 +1666,7 @@ const I18N = {
     'view.hint.edit':'✏️ [編集モード]ではすべての項目を自由に入力・修正できます。',
     'view.hint.view':'📖 [表示モード]では閲覧のみ可能です。',
 
-    'sync.notSaved':'クラウドに保存されていません','sync.offline':'インターネット接続を確認',
+    'sync.notSaved':'クラウドに保存されていません','sync.offline':'インターネット接続を確認','sync.checking':'最新の内容を確認中…',
 
     'alert.tripLimit':'旅行計画は最大5件まで保存できます。\nメンバーシップを変更して旅行計画をさらに増やしてみてください。',
     'alert.tripDeleteConfirm':'この旅行を削除しますか？\n元に戻せません。',
@@ -1736,7 +1764,7 @@ const I18N = {
     'view.hint.edit':'✏️ 在[编辑模式]下可以自由输入和修改所有项目。',
     'view.hint.view':'📖 [查看模式]下仅可浏览。',
 
-    'sync.notSaved':'未保存到云端','sync.offline':'请检查网络连接',
+    'sync.notSaved':'未保存到云端','sync.offline':'请检查网络连接','sync.checking':'正在检查最新内容…',
 
     'alert.tripLimit':'旅行计划最多可保存 5 个。\n升级会员即可添加更多旅行计划。',
     'alert.tripDeleteConfirm':'要删除这次旅行吗？\n此操作无法撤销。',
@@ -2192,6 +2220,9 @@ async function leaveTrip(){
   document.getElementById('v2Modal').hidden = true;
   unsubscribeTripContent();
   unsubscribeTripMeta();
+  warmCacheEvict(currentTripId); // 나간 여행의 전문을 기기에 남기지 않는다
+  const c = cacheRead();
+  if(c && c.tripId === currentTripId) cacheClear();
   currentTripId = null;
   await refreshTripList();
   renderMypage();
@@ -2379,7 +2410,11 @@ let pendingContentPatchTripId = null;
 let pendingTravelerAdds = new Set();
 let pendingTravelerRemoves = new Set();
 
+// 아래 세 큐와 save() 는 저장본 확인 전(warmSyncing)에는 아무것도 남기지 않는다 — UI 에서 편집을
+// 잠그지만, 혹시 새는 경로가 있어도 낡은 저장본 기반 편집이 서버/dirty 캐시로 가지 않게 하는 이중 안전장치.
+// (해당 화면 변경은 곧 도착하는 서버 스냅샷이 덮어쓴다.)
 function queuePatch(patch){
+  if(warmSyncing()) return;
   if(pendingContentPatchTripId && pendingContentPatchTripId !== currentTripId){
     pendingContentPatch = {}; // 다른 여행용으로 남아있던 패치는 폐기(교차 오염 방지)
   }
@@ -2387,16 +2422,18 @@ function queuePatch(patch){
   Object.assign(pendingContentPatch, patch);
 }
 function queueTravelerAdd(name){
+  if(warmSyncing()) return;
   pendingTravelerRemoves.delete(name); // 같은 디바운스 창 안의 반대 연산은 서로 상쇄
   pendingTravelerAdds.add(name);
 }
 function queueTravelerRemove(name){
+  if(warmSyncing()) return;
   pendingTravelerAdds.delete(name);
   pendingTravelerRemoves.add(name);
 }
 
 function save(){                 // 편집기 전역에서 호출하던 이름 유지
-  if(!currentTripId) return;
+  if(!currentTripId || warmSyncing()) return;
   cacheWrite(currentTripId, state, true);
   scheduleFlush();
 }
@@ -2502,6 +2539,7 @@ async function openTrip(tripId){
   openTripWithState(tripId, st, needsPush);
   warmOpenTripId = fromWarm ? tripId : null;
   warmMetaPendingTripId = fromWarm ? tripId : null;
+  refreshWarmSyncUI();
   if(needsPush){
     // 복구된 로컬 상태 전체를 콘텐츠 문서에 반영해야 한다 — dot-path 패치 큐는 비어있으므로
     // (필드별 패치가 아니라 캐시 전체 복구이기 때문) 통째로 큐잉해서 보낸다. subscribeTripContent
@@ -2516,6 +2554,8 @@ async function openTrip(tripId){
 function goBackToMypage(){
   unsubscribeTripContent();
   unsubscribeTripMeta();
+  warmOpenTripId = null; warmMetaPendingTripId = null; // 확인 전에 나가면 다음 열기 때 다시 확인한다
+  document.body.classList.remove('warm-syncing');
   // 즉시 이동 — 네트워크를 기다리지 않는다
   stopUnsyncedTicker();             // 숨겨진 #syncStatus 대상 setInterval 정리
   // 편집한 여행의 메타(제목·날짜·일수)만 로컬에서 갱신 → 목록 전체 재조회(여행 5개 전문 다운로드) 생략
@@ -2543,6 +2583,7 @@ function abandonWarmOpen(tripId){
   const c = cacheRead();
   if(c && c.tripId === tripId) cacheClear();
   currentTripId = null;
+  document.body.classList.remove('warm-syncing');
   trips = trips.filter(x => x.id !== tripId);
   renderMypage();
   showScreen('mypage');
@@ -3584,7 +3625,8 @@ function deleteExpenseEntry(dayId, itemId, expId){
   renderExpenseTab(); save();
 }
 function applyModeLock(){
-  document.querySelectorAll('[data-scope]').forEach(el => { el.disabled = (currentMode === 'view'); });
+  const locked = currentMode === 'view' || warmSyncing();
+  document.querySelectorAll('[data-scope]').forEach(el => { el.disabled = locked; });
 }
 function setMode(mode){
   currentMode = mode;

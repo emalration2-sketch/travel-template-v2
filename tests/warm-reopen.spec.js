@@ -73,6 +73,88 @@ test('저장본으로 열었는데 서버에서 여행이 사라졌으면 저장
   const stillCached = await page.evaluate((id) => !!warmCacheRead(id), tripId);
   expect(stillCached).toBe(false);
   expect(await page.evaluate(() => currentTripId)).toBe(null);
+  expect(await page.evaluate((id) => trips.some(x => x.id === id), tripId)).toBe(false);
+});
+
+test('[회귀] 오프라인에서 캐시가 "문서 없음"(fromCache)으로 응답해도 삭제로 오판하지 않는다 — 저장본은 보이고 편집만 잠긴다', async ({ page }) => {
+  await signedIn(page);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate(async (id) => { await openTrip(id); goBackToMypage(); }, tripId);
+  // 서버 문서가 (스텁 저장소에서) 사라진 것처럼 만들고, 스냅샷은 "로컬 캐시 기준"으로 온다고 설정
+  await page.evaluate(async (id) => {
+    await tripContentRef(id).delete();
+    window.__test.setSnapshotFromCache(true);
+  }, tripId);
+
+  const dialogs = [];
+  page.on('dialog', d => { dialogs.push(d.message()); d.accept(); });
+  await page.evaluate((id) => openTrip(id), tripId);
+  await page.waitForTimeout(100);
+  await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
+  expect(dialogs.length).toBe(0);
+  expect(await page.evaluate((id) => !!warmCacheRead(id), tripId)).toBe(true);
+  await expect(page.locator('body')).toHaveClass(/warm-syncing/);
+});
+
+test('[회귀] 서버 확인 전에는 편집이 잠기고, 저장본 기반 편집이 서버/dirty 캐시로 새지 않는다 → 확인되면 풀린다', async ({ page }) => {
+  await signedIn(page);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate(async (id) => { await openTrip(id); goBackToMypage(); }, tripId);
+  await page.evaluate(() => window.__test.setSnapshotFromCache(true)); // 첫 스냅샷들이 캐시발이라 "아직 미확인"
+
+  await page.evaluate((id) => openTrip(id), tripId);
+  await page.waitForTimeout(50);
+  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await expect(page.locator('#inputTitle')).toBeDisabled();
+  await expect(page.locator('#syncStatus')).toHaveText('최신 내용 확인 중…');
+
+  // UI 를 우회한 편집 시도도 영속화되지 않아야 한다
+  const leaked = await page.evaluate(() => {
+    state.title = '낡은 기반 편집'; queuePatch({ x: 1 }); save();
+    const c = cacheRead();
+    return { patchKeys: Object.keys(pendingContentPatch).length, dirty: !!(c && c.dirty), timer: !!flushTimer };
+  });
+  expect(leaked).toEqual({ patchKeys: 0, dirty: false, timer: false });
+
+  // 서버 응답 도착(본문 + 메타) → 잠금 해제
+  await page.evaluate(async (id) => {
+    window.__test.setSnapshotFromCache(false);
+    await tripContentRef(id).update({ touched: true });
+    await tripMetaRef(id).update({ touched: true });
+  }, tripId);
+  await expect(page.locator('#inputTitle')).toBeEnabled();
+  await expect(page.locator('body')).not.toHaveClass(/warm-syncing/);
+  await expect(page.locator('#syncStatus')).toHaveText('');
+});
+
+test('여행에서 나가면 그 여행의 저장본도 기기에서 지워진다', async ({ page }) => {
+  await signedIn(page);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate((id) => tripMetaRef(id).update({ members: firebase.firestore.FieldValue.arrayUnion('u2'), 'memberNames.u2': '멤버2' }), tripId);
+  await page.evaluate(() => window.__test.signOut());
+  await page.evaluate(() => window.__test.signIn({ uid: 'u2', displayName: '멤버2', email: 'u2@b.com' }));
+  await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  await page.evaluate(async (id) => { await openTrip(id); }, tripId);
+  expect(await page.evaluate((id) => !!warmCacheRead(id), tripId)).toBe(true);
+  page.on('dialog', d => d.accept());
+  await page.evaluate(() => leaveTrip());
+  await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  expect(await page.evaluate((id) => !!warmCacheRead(id), tripId)).toBe(false);
+});
+
+test('미동기화 편집이 남은 dirty 캐시가 있으면 저장본보다 그쪽이 우선한다(편집 복구 경로 유지)', async ({ page }) => {
+  await signedIn(page);
+  const tripId = await page.evaluate(() => createTrip());
+  await page.evaluate(async (id) => { await openTrip(id); goBackToMypage(); await forceFlush(); }, tripId);
+  // 저장본은 옛 제목, dirty 캐시는 새 제목(아직 서버에 안 간 편집)
+  await page.evaluate((id) => {
+    const st = warmCacheRead(id);
+    st.title = '미동기화 편집';
+    cacheWrite(id, st, true);
+  }, tripId);
+  await page.evaluate((id) => openTrip(id), tripId);
+  await expect(page.locator('#inputTitle')).toHaveValue('미동기화 편집');
+  await expect(page.locator('body')).not.toHaveClass(/warm-syncing/);
 });
 
 test('저장본으로 열었는데 권한이 없어졌으면(내보내짐) 같은 방식으로 정리된다', async ({ page }) => {
