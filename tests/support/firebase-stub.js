@@ -10,7 +10,7 @@
   const AUTH_SS_KEY = '__fb_stub_auth__';
   const readAuthSS = () => { try { return JSON.parse(sessionStorage.getItem(AUTH_SS_KEY)) || null; } catch (e) { return null; } };
   const persistAuth = () => { try { if (authUser) sessionStorage.setItem(AUTH_SS_KEY, JSON.stringify(authUser)); else sessionStorage.removeItem(AUTH_SS_KEY); } catch (e) {} };
-  let authUser = readAuthSS(), authCb = null, offline = false, pendingUser = null;
+  let authUser = readAuthSS(), authCb = null, offline = false, pendingUser = null, reauthFails = false;
   const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
   const stamp = () => ({ __ts: Date.now() });
   const rid = () => 'auto_' + Math.random().toString(36).slice(2, 9);
@@ -195,6 +195,7 @@
               .filter((d) => {
                 const v = store[prefix + d.id] && store[prefix + d.id][field];
                 if (op === 'array-contains') return Array.isArray(v) && v.includes(value);
+                if (op === '==') return v === value;
                 throw new Error('firebase-stub: 지원하지 않는 where 연산자: ' + op);
               });
             return { docs, empty: docs.length === 0, forEach: (f) => docs.forEach(f) };
@@ -206,12 +207,27 @@
   const fakeAuth = {
     onAuthStateChanged(cb) { authCb = cb; Promise.resolve().then(() => cb(authUser)); return () => {}; },
     async signInWithPopup() {
-      authUser = pendingUser || { uid: 'u1', displayName: '김진', email: 'emalration2@gmail.com', photoURL: '' };
+      authUser = pendingUser || { uid: 'u1', displayName: '김진', email: 'tester@example.com', photoURL: '' };
       persistAuth();
       if (authCb) authCb(authUser);
       return { user: authUser };
     },
     async signOut() { authUser = null; persistAuth(); if (authCb) authCb(null); },
+    // 계정 삭제용: 실제 SDK 의 auth.currentUser(User) 흉내 — 재인증 팝업과 삭제만 구현.
+    get currentUser() {
+      if (!authUser) return null;
+      const u = Object.assign({}, authUser);
+      u.reauthenticateWithPopup = async () => {
+        if (reauthFails) { const e = new Error('auth/popup-closed-by-user'); e.code = 'auth/popup-closed-by-user'; throw e; }
+        return { user: u };
+      };
+      u.delete = async () => {
+        if (offline) throw new Error('offline');
+        window.__test.deletedAuthUids = (window.__test.deletedAuthUids || []).concat(authUser.uid);
+        authUser = null; persistAuth(); if (authCb) authCb(null);
+      };
+      return u;
+    },
   };
   const fakeDb = { collection: (p) => collRef(p), doc: (p) => docRef(p) };
   window.firebase = { initializeApp() {}, auth: () => fakeAuth, firestore: () => fakeDb };
@@ -227,6 +243,7 @@
     signIn(user) { pendingUser = user || null; return fakeAuth.signInWithPopup(); },
     signOut() { return fakeAuth.signOut(); },
     setOffline(v) { offline = !!v; },
+    setReauthFails(v) { reauthFails = !!v; },
     denyRead(path) { deniedReadPaths.add(path); },
     setSnapshotFromCache(v) { snapshotFromCache = !!v; },
     allowRead(path) { deniedReadPaths.delete(path); },
