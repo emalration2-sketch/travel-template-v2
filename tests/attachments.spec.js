@@ -8,7 +8,7 @@ async function openMaterials(page, attachments = []){
       days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[], attachments: att }),
       title:'X', dayCount:1 });
   }, attachments);
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.locator('#editTabs .tab[data-tab="materials"]').click();
@@ -83,7 +83,7 @@ test('자료모음 첫 진입 시 att 하위 컬렉션 1회 로드', async ({ pa
       attachments:[{id:'a1',name:'탑승권'}] }), title:'X', dayCount:1 });
     window.__test.seed('trips/t1/att/a1', { name:'탑승권', mime:'image/jpeg', data:'data:image/jpeg;base64,AAAA' });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   // 아직 materials 안 열었으면 캐시 비어있음
@@ -159,7 +159,7 @@ test('이름 수정 → att 문서 + state 갱신', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => (window.__test.dump()['trips/t1/att/a1']||{}).name)).toBe('대한항공 탑승권');
 });
 
-test('compressImage — 장변 1400 이하, 700KB 이하', async ({ page }) => {
+test('compressImage — 장변 1280 이하, 500KB 이하', async ({ page }) => {
   await page.goto('/');
   const r = await page.evaluate(async () => {
     // 2000x100 빨간 PNG 를 canvas 로 만들어 File 로
@@ -172,12 +172,12 @@ test('compressImage — 장변 1400 이하, 700KB 이하', async ({ page }) => {
     await new Promise(res => { img.onload = res; });
     return { w: img.naturalWidth, h: img.naturalHeight, bytes: out.bytes, mime: out.dataUrl.slice(5, 15) };
   });
-  expect(r.w).toBeLessThanOrEqual(1400);
-  expect(r.bytes).toBeLessThanOrEqual(700 * 1024);
+  expect(r.w).toBeLessThanOrEqual(1280);
+  expect(r.bytes).toBeLessThanOrEqual(500 * 1024);
   expect(r.mime).toContain('image/jpeg');
 });
 
-test('compressImage — 대형 그라디언트 1600x1600 도 리사이즈 + 700KB 이하', async ({ page }) => {
+test('compressImage — 대형 그라디언트 1600x1600 도 리사이즈 + 500KB 이하', async ({ page }) => {
   await page.goto('/');
   const r = await page.evaluate(async () => {
     const c = document.createElement('canvas'); c.width = 1600; c.height = 1600;
@@ -197,7 +197,7 @@ test('compressImage — 대형 그라디언트 1600x1600 도 리사이즈 + 700K
     await new Promise(res => { img.onload = res; });
     return { w: img.naturalWidth, h: img.naturalHeight, bytes: out.bytes };
   });
-  expect(r.w).toBeLessThanOrEqual(1400);
-  expect(r.h).toBeLessThanOrEqual(1400);
-  expect(r.bytes).toBeLessThanOrEqual(700 * 1024);
+  expect(r.w).toBeLessThanOrEqual(1280);
+  expect(r.h).toBeLessThanOrEqual(1280);
+  expect(r.bytes).toBeLessThanOrEqual(500 * 1024);
 });

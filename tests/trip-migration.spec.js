@@ -29,7 +29,7 @@ test('마이그레이션은 멱등적이다 — 이미 새 구조가 있으면 �
   await page.goto('/');
   await page.evaluate(() => {
     window.__test.seed('users/u1/trips/legacy2', { data: JSON.stringify({ title: '옛날버전', travelers: [], days: [], notes: [], links: [], attachments: [] }), title: '옛날버전' });
-    window.__test.seed('trips/legacy2', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '김진' }, title: '이미마이그레이션됨' });
+    window.__test.seed('trips/legacy2', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '홍길동' }, title: '이미마이그레이션됨' });
     window.__test.seed('trips/legacy2/content/main', { dayOrder: [], days: {}, noteOrder: [], notes: {}, linkOrder: [], links: {}, travelers: [], attachments: [] });
   });
   await page.evaluate(() => window.__test.signIn());
@@ -100,7 +100,7 @@ test('첨부 복사가 일부만 끝난 상태(메타/콘텐츠는 이미 생성
     window.__test.seed('users/u1/trips/legacy5/att/a1', { name: 'a1.png', bytes: 'AAA' });
     window.__test.seed('users/u1/trips/legacy5/att/a2', { name: 'a2.png', bytes: 'BBB' });
     // 새 구조는 이미 생성된 상태(첫 시도에서 성공)
-    window.__test.seed('trips/legacy5', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '김진' }, title: '부분복사' });
+    window.__test.seed('trips/legacy5', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '홍길동' }, title: '부분복사' });
     window.__test.seed('trips/legacy5/content/main', { dayOrder: [], days: {}, noteOrder: [], notes: {}, linkOrder: [], links: {}, travelers: ['나'], attachments: [] });
     // 첨부는 a1만 복사 완료, a2는 아직 옛 위치에만 존재(부분 실패 흉내)
     window.__test.seed('trips/legacy5/att/a1', { name: 'a1.png', bytes: 'AAA' });

@@ -11,7 +11,7 @@ async function openEditor(page){
       title: '오사카', dayCount: 1,
     });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -79,7 +79,7 @@ test('일차 레일이 dayRail 에 렌더 + 스크롤스파이가 레일 노드�
         {id:'d4',date:'2026-03-17',label:'',items:[]},
       ], notes:[], links:[] }), title:'오사카', dayCount:4 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -123,7 +123,7 @@ test('레일 노드 클릭 → 해당 일차가 sticky nav 바로 아래로 정�
         {id:'d4',date:'2026-03-17',label:'',items:mkItems()},
       ], notes:[], links:[] }), title:'오사카', dayCount:4 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -156,7 +156,7 @@ test('마지막 일차도 화면 상단까지 스크롤 가능 (하단 스페이
         {id:'d3',date:'',label:'',items:[{id:'i3',time:'',place:'c',memo:'',expenses:[]}]},
       ], notes:[], links:[] }), title:'오사카', dayCount:3 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -180,7 +180,7 @@ test('레일은 스크롤 중에만 노출(반투명) + 레이아웃 차지 안 
       days:[{id:'d1',date:'',label:'',items:mk()},{id:'d2',date:'',label:'',items:mk()},{id:'d3',date:'',label:'',items:mk()}],
       notes:[], links:[] }), title:'오사카', dayCount:3 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -209,7 +209,7 @@ test('레일은 스크롤 중에만 노출(반투명) + 레이아웃 차지 안 
 
 test('아바타 팝업 안내 문구 삭제됨', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.locator('#mpSettingsRow').click();
   await page.locator('#setAvatarRow').click();

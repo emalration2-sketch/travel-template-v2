@@ -235,7 +235,7 @@ module.exports = defineConfig({
   const fakeAuth = {
     onAuthStateChanged(cb) { authCb = cb; Promise.resolve().then(() => cb(authUser)); return () => {}; },
     async signInWithPopup() {
-      authUser = pendingUser || { uid: 'u1', displayName: '김진', email: 'emalration2@gmail.com', photoURL: '' };
+      authUser = pendingUser || { uid: 'u1', displayName: '홍길동', email: 'tester@example.com', photoURL: '' };
       if (authCb) authCb(authUser);
       return { user: authUser };
     },
@@ -518,7 +518,7 @@ test('로그아웃 상태 → landing', async ({ page }) => {
 
 test('로그인 → mypage, 로그아웃 → landing', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => window.__test.signOut());
   await expect(page.locator('section[data-screen="landing"]')).toBeVisible();
@@ -685,7 +685,7 @@ const { test, expect } = require('./support/fixtures');
 
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -767,7 +767,7 @@ const { test, expect } = require('./support/fixtures');
 
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -879,7 +879,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -961,7 +961,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -970,7 +970,7 @@ test('여행 0개 — 카운트 0/5, 카드 없음', async ({ page }) => {
   await expect(page.locator('#mpCount')).toHaveText('0 / 5');
   expect(await page.locator('.mp-card').count()).toBe(0);
   await expect(page.locator('#mpNewBtn')).toBeVisible();
-  await expect(page.locator('#mpName')).toHaveText('김진');
+  await expect(page.locator('#mpName')).toHaveText('홍길동');
 });
 
 test('여행 2개 — tripOrder 순서대로 카드, 빈 값 처리', async ({ page }) => {
@@ -1118,7 +1118,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -1126,7 +1126,7 @@ test('새 여행 만들기 → 편집기로, 목록에 1개', async ({ page }) =
   await signedIn(page);
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' })); // 재라우팅
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' })); // 재라우팅
   await expect(page.locator('#mpCount')).toHaveText('1 / 5');
 });
 
@@ -1254,7 +1254,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -1404,7 +1404,7 @@ async function openEditor(page){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: ['t1'] });
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title: '초기', travelers:['나'], days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[] }), title: '초기', dayCount: 1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -1557,7 +1557,7 @@ async function signedInWith(page, order){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: order });
     order.forEach(id => window.__test.seed('users/u1/trips/' + id, { title: id.toUpperCase(), dayCount: 1 }));
   }, order);
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
 }
@@ -1658,7 +1658,7 @@ test('dirty 로컬 캐시가 있으면 그 버전으로 열고 클라우드에 �
       dirty: true, localUpdatedAt: Date.now(),
     }));
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('#inputTitle')).toHaveValue('로컬미저장제목');
@@ -1674,7 +1674,7 @@ test('캐시가 다른 여행 것이면 클라우드 버전으로 연다', async
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title: '클라우드', travelers:['나'], days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[] }), title: '클라우드', dayCount: 1 });
     localStorage.setItem('ttv2-current-trip', JSON.stringify({ tripId: 'OTHER', data: JSON.stringify({ title: '엉뚱', days: [] }), dirty: true, localUpdatedAt: Date.now() }));
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('#inputTitle')).toHaveValue('클라우드');
@@ -1748,7 +1748,7 @@ async function setup(page, order){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: order });
     order.forEach(id => window.__test.seed('users/u1/trips/' + id, { title: id.toUpperCase(), dayCount: 1 }));
   }, order);
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
 }
@@ -1835,7 +1835,7 @@ async function openEditor(page){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: ['t1'] });
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title: 'A', travelers:['나'], days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[] }), title: 'A', dayCount: 1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -1924,7 +1924,7 @@ Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>"
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'kim@x.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'kim@x.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -1932,7 +1932,7 @@ test('상단 바 탭 → 설정, 계정 정보 노출', async ({ page }) => {
   await signedIn(page);
   await page.locator('#mpTop').click();
   await expect(page.locator('section[data-screen="settings"]')).toBeVisible();
-  await expect(page.locator('#setName')).toHaveText('김진');
+  await expect(page.locator('#setName')).toHaveText('홍길동');
   await expect(page.locator('#setEmail')).toHaveText('kim@x.com');
   await expect(page.locator('#setLang')).toContainText('준비 중');
   await expect(page.locator('#setTheme')).toContainText('준비 중');
@@ -2124,7 +2124,7 @@ async function setup(page, order){
       title: id.toUpperCase(), dayCount: 1,
     }));
   }, order);
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
 }

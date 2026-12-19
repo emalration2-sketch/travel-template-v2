@@ -12,7 +12,7 @@ test('C1: 비-owner 의 deleteTrip 은 거부되고 콘텐츠/첨부/메타가 �
   await page.goto('/');
   await page.evaluate(() => {
     window.__test.seed('trips/t1', {
-      ownerUid: 'u1', members: ['u1', 'u2'], memberNames: { u1: '김진', u2: '멤버' },
+      ownerUid: 'u1', members: ['u1', 'u2'], memberNames: { u1: '홍길동', u2: '멤버' },
       title: '공유여행', startDate: '', endDate: '', dayCount: 1,
     });
     window.__test.seed('trips/t1/content/main', {
@@ -77,7 +77,7 @@ test('C1: 마이페이지에서 남의 여행 카드에는 ✕ 버튼이 렌더�
       title: '내여행', startDate: '', endDate: '', dayCount: 1,
     });
     window.__test.seed('trips/shared', {
-      ownerUid: 'u1', members: ['u1', 'u2'], memberNames: { u1: '김진', u2: '멤버' },
+      ownerUid: 'u1', members: ['u1', 'u2'], memberNames: { u1: '홍길동', u2: '멤버' },
       title: '남의여행', startDate: '', endDate: '', dayCount: 1,
     });
   });
@@ -209,7 +209,7 @@ test('I4: 메타는 이미 있고 콘텐츠만 없는 중단 상태를 재시도
     });
     // 이전 시도에서 메타 쓰기까지만 성공한 상태 — 콘텐츠 문서는 없다
     window.__test.seed('trips/legacy6', {
-      ownerUid: 'u1', members: ['u1'], memberNames: { u1: '김진' },
+      ownerUid: 'u1', members: ['u1'], memberNames: { u1: '홍길동' },
       title: '중단복구', startDate: '2026-01-01', endDate: '2026-01-01', dayCount: 1,
     });
   });
@@ -261,13 +261,13 @@ test('I6: onSnapshot 에러가 나면 리스너를 정리하고 미동기화 표
 
 test('I8: 내 여행 5개 + 초대로 참여한 1개 → 카운터는 5 / 5, 새 여행 생성은 여전히 차단', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => {
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: ['a', 'b', 'c', 'd', 'e', 'shared'] });
     ['a', 'b', 'c', 'd', 'e'].forEach(id => window.__test.seedTrip(id, { title: id, dayCount: 1 }));
     window.__test.seed('trips/shared', {
-      ownerUid: 'u9', members: ['u9', 'u1'], memberNames: { u9: '남', u1: '김진' },
+      ownerUid: 'u9', members: ['u9', 'u1'], memberNames: { u9: '남', u1: '홍길동' },
       title: '초대받은여행', startDate: '', endDate: '', dayCount: 2,
     });
   });
@@ -286,13 +286,13 @@ test('I8: 내 여행 5개 + 초대로 참여한 1개 → 카운터는 5 / 5, 새
 
 test('I8: 내 여행 4개 + 초대로 참여한 2개면 6번째가 아니라 5번째 내 여행을 만들 수 있다', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => {
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: ['a', 'b', 'c', 'd', 's1', 's2'] });
     ['a', 'b', 'c', 'd'].forEach(id => window.__test.seedTrip(id, { title: id, dayCount: 1 }));
     ['s1', 's2'].forEach(id => window.__test.seed('trips/' + id, {
-      ownerUid: 'u9', members: ['u9', 'u1'], memberNames: { u9: '남', u1: '김진' },
+      ownerUid: 'u9', members: ['u9', 'u1'], memberNames: { u9: '남', u1: '홍길동' },
       title: id, startDate: '', endDate: '', dayCount: 1,
     }));
   });

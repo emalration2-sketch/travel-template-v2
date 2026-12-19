@@ -548,7 +548,7 @@ test('마이그레이션은 멱등적이다 — 이미 새 구조가 있으면 �
   await page.goto('/');
   await page.evaluate(() => {
     window.__test.seed('users/u1/trips/legacy2', { data: JSON.stringify({ title: '옛날버전', travelers: [], days: [], notes: [], links: [], attachments: [] }), title: '옛날버전' });
-    window.__test.seed('trips/legacy2', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '김진' }, title: '이미마이그레이션됨' });
+    window.__test.seed('trips/legacy2', { ownerUid: 'u1', members: ['u1'], memberNames: { u1: '홍길동' }, title: '이미마이그레이션됨' });
     window.__test.seed('trips/legacy2/content/main', { dayOrder: [], days: {}, noteOrder: [], notes: {}, linkOrder: [], links: {}, travelers: [], attachments: [] });
   });
   await page.evaluate(() => window.__test.signIn());
@@ -1530,14 +1530,14 @@ test('멤버 관리 모달에 초대 링크와 멤버 목록(이름)이 뜨고, 
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   const tripId = await page.evaluate(() => createTrip());
-  await page.evaluate((tid) => tripMetaRef(tid).update({ ['memberNames.u1']: '김진' }), tripId);
+  await page.evaluate((tid) => tripMetaRef(tid).update({ ['memberNames.u1']: '홍길동' }), tripId);
   await page.goto('/');
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   await page.evaluate((tid) => openTrip(tid), tripId);
   await page.click('#tripMembersBtn');
   const html = await page.locator('#v2ModalBody').innerHTML();
-  expect(html).toContain('김진');
+  expect(html).toContain('홍길동');
   expect(html).toContain('/?join=' + tripId);
   const kickButtons = await page.locator('#v2ModalBody [data-action="kick-member"]').count();
   expect(kickButtons).toBe(0); // 멤버가 자기 자신뿐이라 kick 대상 없음

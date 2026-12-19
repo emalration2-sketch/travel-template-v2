@@ -14,7 +14,7 @@ async function setup(page){
       title: 'T', dayCount: 1,
     });
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.evaluate(() => setMode('edit'));

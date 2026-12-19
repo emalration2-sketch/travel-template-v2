@@ -31,7 +31,7 @@ async function openTrip1(page, seedAtt = [{id:'a1',name:'IMG_1'}]){
       days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[], attachments: att }), title:'X', dayCount:1 });
     att.forEach(a => window.__test.seed('users/u1/trips/t1/att/'+a.id, { name:a.name, data:'data:image/jpeg;base64,AA' }));
   }, seedAtt);
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -80,7 +80,7 @@ test('동행자 칩: 보기모드 좌우 여백 대칭', async ({ page }) => {
 
 test('마이페이지 카드: user-select none', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => {
     window.__test.seed('users/u1', { avatarId:'default', tripOrder:['t1'] });

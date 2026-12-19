@@ -207,7 +207,7 @@
   const fakeAuth = {
     onAuthStateChanged(cb) { authCb = cb; Promise.resolve().then(() => cb(authUser)); return () => {}; },
     async signInWithPopup() {
-      authUser = pendingUser || { uid: 'u1', displayName: '김진', email: 'tester@example.com', photoURL: '' };
+      authUser = pendingUser || { uid: 'u1', displayName: '홍길동', email: 'tester@example.com', photoURL: '' };
       persistAuth();
       if (authCb) authCb(authUser);
       return { user: authUser };
@@ -250,7 +250,7 @@
     seed(path, obj) { store[path] = clone(obj); persist(); },
     seedTrip(tripId, oldFields) {
       store['trips/' + tripId] = clone({
-        ownerUid: 'u1', members: ['u1'], memberNames: { u1: '김진' },
+        ownerUid: 'u1', members: ['u1'], memberNames: { u1: '홍길동' },
         title: oldFields.title || '', startDate: oldFields.startDate || '', endDate: oldFields.endDate || '', dayCount: oldFields.dayCount || 0,
       });
       if (oldFields.data !== undefined) {

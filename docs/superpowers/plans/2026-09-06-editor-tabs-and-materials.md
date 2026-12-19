@@ -99,7 +99,7 @@ async function openEditor(page){
       title: '오사카', dayCount: 1,
     });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
@@ -131,7 +131,7 @@ test('힌트 문구가 푸터로 이동', async ({ page }) => {
 
 test('아바타 팝업 안내 문구 삭제됨', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.locator('#mpTop').click();
   await page.locator('#setAvatarRow').click();
@@ -384,7 +384,7 @@ test('일차 칩이 dayChips 에 렌더', async ({ page }) => {
         {id:'d2',date:'2026-03-15',label:'',items:[]},
       ], notes:[], links:[] }), title:'오사카', dayCount:2 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   const chips = page.locator('#dayChips .day-chip');
@@ -470,7 +470,7 @@ test('링크가 자료모음 탭 링크 그룹에 렌더', async ({ page }) => {
       links:[{id:'l1',label:'노선도',url:'https://ex.com'},{id:'l2',label:'예약메일',url:'https://ex2.com'}] }),
       title:'X', dayCount:1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.locator('#editTabs .tab[data-tab="materials"]').click();
@@ -487,7 +487,7 @@ test('링크 추가/삭제가 자료모음에서 동작', async ({ page }) => {
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title:'X', travelers:['나'],
       days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[] }), title:'X', dayCount:1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.locator('#editTabs .tab[data-tab="materials"]').click();
@@ -554,7 +554,7 @@ async function openMaterials(page, attachments = []){
       days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[], attachments: att }),
       title:'X', dayCount:1 });
   }, attachments);
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.locator('#editTabs .tab[data-tab="materials"]').click();
@@ -736,7 +736,7 @@ test('자료모음 첫 진입 시 att 하위 컬렉션 1회 로드', async ({ pa
       attachments:[{id:'a1',name:'탑승권'}] }), title:'X', dayCount:1 });
     window.__test.seed('users/u1/trips/t1/att/a1', { name:'탑승권', mime:'image/jpeg', data:'data:image/jpeg;base64,AAAA' });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   // 아직 materials 안 열었으면 캐시 비어있음
@@ -1004,7 +1004,7 @@ test('deleteTrip 이 att 하위 문서도 삭제', async ({ page }) => {
     window.__test.seed('users/u1/trips/t2', { data: JSON.stringify({ title:'B', days:[], notes:[], links:[] }), title:'B', dayCount:0 });
     window.__test.seed('users/u1/trips/t1/att/a1', { name:'x', data:'data:image/jpeg;base64,AA' });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); await deleteTrip('t1'); });
   const dump = await page.evaluate(() => window.__test.dump());
@@ -1062,7 +1062,7 @@ test('exportPDF 캡처 전 4개 뷰 임시 노출, 완료 후 원래 탭 복원'
     window.__test.seed('users/u1', { avatarId:'default', tripOrder:['t1'] });
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title:'X', travelers:['나'], days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[], attachments:[] }), title:'X', dayCount:1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await page.locator('#editTabs .tab[data-tab="expense"]').click();
@@ -1150,7 +1150,7 @@ test('공유 HTML — 링크 포함, 이미지 제외', async ({ page }) => {
       links:[{id:'l1',label:'노선도',url:'https://ex.com'}], attachments:[{id:'a1',name:'탑승권'}] }),
       title:'교토', dayCount:1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   const html = await page.evaluate(() => buildStaticGuideHTML(state));
@@ -1172,7 +1172,7 @@ test('전체 흐름: 여행 열기 → 탭 전환 → 링크·이미지 추가 �
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title:'방콕', travelers:['나'],
       days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[], attachments:[] }), title:'방콕', dayCount:1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'김진', email:'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'홍길동', email:'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('#editView-schedule')).toBeVisible();

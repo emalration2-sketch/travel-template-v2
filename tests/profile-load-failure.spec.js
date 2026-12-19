@@ -9,7 +9,7 @@ test('loadProfile 실패 → 기본 프로필 미저장 + 재시도 UI, 복귀 �
   // auth 콜백이 해석되기 전에 오프라인 → loadProfile 의 .get() 이 reject
   await page.evaluate(() => {
     window.__test.setOffline(true);
-    window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' });
+    window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' });
   });
 
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();

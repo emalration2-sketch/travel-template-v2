@@ -1,7 +1,7 @@
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 

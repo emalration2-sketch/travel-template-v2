@@ -1,7 +1,7 @@
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -9,7 +9,7 @@ test('새 여행 만들기 → 편집기로, 목록에 1개', async ({ page }) =
   await signedIn(page);
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' })); // 재라우팅
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' })); // 재라우팅
   await expect(page.locator('#mpCount')).toHaveText('1 / 5');
 });
 

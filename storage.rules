@@ -1,0 +1,28 @@
+rules_version = '2';
+// Cloud Storage 첨부 규칙 — 초안. 아직 배포하지 않는다(firebase.json 에도 넣지 않음).
+// Blaze 전환 + Storage 버킷 생성 후, 에뮬레이터로 rules-tests 를 추가해 확인하고 배포할 것.
+// 경로: trips/{tripId}/att/{attId}.jpg  (index.html 의 attStoragePath 와 같아야 함)
+// 권한은 Firestore 의 att 규칙과 같게 맞춘다: 멤버만, 나만보기(private)는 업로더만 읽기.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /trips/{tripId}/att/{file} {
+      function attId() { return file.split('[.]')[0]; }
+      function tripDoc() { return firestore.get(/databases/(default)/documents/trips/$(tripId)); }
+      function attDoc() { return firestore.get(/databases/(default)/documents/trips/$(tripId)/att/$(attId())); }
+      function isMember() { return request.auth != null && request.auth.uid in tripDoc().data.members; }
+      function isOwner() { return request.auth != null && tripDoc().data.ownerUid == request.auth.uid; }
+
+      allow read: if isMember()
+        && (attDoc().data.uploaderUid == request.auth.uid || attDoc().data.get('private', false) != true);
+
+      // 업로드가 att 문서보다 먼저라 문서로는 못 거르고, 메타데이터의 업로더를 본인으로 강제한다.
+      allow create: if isMember()
+        && request.resource.metadata.uploaderUid == request.auth.uid
+        && request.resource.contentType == 'image/jpeg'
+        && request.resource.size < 1024 * 1024;
+
+      // 업로더 본인(멤버인 동안) 또는 여행 소유자(여행 통째 삭제)만.
+      allow delete: if (isMember() && resource.metadata.uploaderUid == request.auth.uid) || isOwner();
+    }
+  }
+}

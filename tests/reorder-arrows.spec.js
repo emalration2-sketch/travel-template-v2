@@ -5,7 +5,7 @@ async function setup(page, order){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: order });
     order.forEach(id => window.__test.seed('users/u1/trips/' + id, { title: id.toUpperCase(), dayCount: 1 }));
   }, order);
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
 }

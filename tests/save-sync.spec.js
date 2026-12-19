@@ -5,7 +5,7 @@ async function openEditor(page){
     window.__test.seed('users/u1', { avatarId: 'default', tripOrder: ['t1'] });
     window.__test.seed('users/u1/trips/t1', { data: JSON.stringify({ title: '초기', travelers:['나'], days:[{id:'d1',date:'',label:'',items:[]}], notes:[], links:[] }), title: '초기', dayCount: 1 });
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();

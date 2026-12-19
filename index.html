@@ -6,7 +6,9 @@
 <title>Travel Template</title>
 <meta name="apple-mobile-web-app-title" content="Travel Template">
 <meta name="application-name" content="Travel Template">
-<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F1F6F4">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <link rel="icon" href="icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1305,7 +1307,7 @@ const I18N = {
 
     'settings.back.mytrips':'← 내 여행','settings.back.editor':'← 편집으로','settings.account':'내 계정',
     'settings.avatarRow':'아바타 변경','settings.language':'언어','settings.theme':'컬러 테마','settings.logout':'로그아웃',
-    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료와 활동 기록을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요',
+    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료와 활동 기록을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
     'settings.legal.terms':'이용약관','settings.legal.privacy':'개인정보처리방침',
 
     'avatar.title':'아바타 선택','avatar.reset':'기본(✈)으로',
@@ -1402,7 +1404,7 @@ const I18N = {
 
     'settings.back.mytrips':'← My trips','settings.back.editor':'← Back to editor','settings.account':'My account',
     'settings.avatarRow':'Change avatar','settings.language':'Language','settings.theme':'Color theme','settings.logout':'Sign out',
-    'settings.deleteAccount':'Delete account','account.delete.title':'Delete your account?','account.delete.lead':'The following is deleted right away and can’t be recovered.','account.delete.itemOwned':'{n} trip(s) you created — schedule, notes, expenses and files','account.delete.itemShared':'{n} of them will also disappear for the members you share them with','account.delete.itemJoined':'{n} trip(s) you joined — you leave them, and your uploads and activity log are removed','account.delete.itemProfile':'Avatar, theme and language settings, and your sign-in account','account.delete.tip':'Save any trip you need as a PDF first. You’ll confirm your Google sign-in in the next step.','account.delete.agree':'I understand and want to delete my account','account.delete.go':'Delete account','account.delete.reauthFail':'Sign-in wasn’t confirmed, so nothing was deleted.','account.delete.dataFail':'Some data couldn’t be deleted. Try again later or email hello@pixelroom.co.kr.','account.delete.authFail':'Your trips were deleted but the sign-in account wasn’t. Sign in and tap Delete again, or email hello@pixelroom.co.kr.','account.delete.done':'Your account has been deleted',
+    'settings.deleteAccount':'Delete account','account.delete.title':'Delete your account?','account.delete.lead':'The following is deleted right away and can’t be recovered.','account.delete.itemOwned':'{n} trip(s) you created — schedule, notes, expenses and files','account.delete.itemShared':'{n} of them will also disappear for the members you share them with','account.delete.itemJoined':'{n} trip(s) you joined — you leave them, and your uploads and activity log are removed','account.delete.itemProfile':'Avatar, theme and language settings, and your sign-in account','account.delete.tip':'Save any trip you need as a PDF first. You’ll confirm your Google sign-in in the next step.','account.delete.agree':'I understand and want to delete my account','account.delete.go':'Delete account','account.delete.reauthFail':'Sign-in wasn’t confirmed, so nothing was deleted.','account.delete.dataFail':'Some data couldn’t be deleted. Try again later or email hello@pixelroom.co.kr.','account.delete.authFail':'Your trips were deleted but the sign-in account wasn’t. Sign in and tap Delete again, or email hello@pixelroom.co.kr.','account.delete.done':'Your account has been deleted','account.delete.resume':'Your last account deletion didn’t finish. Continue deleting?','account.delete.resumeGo':'Continue deleting','account.delete.resumeLater':'Don’t delete',
     'settings.legal.terms':'Terms of Service','settings.legal.privacy':'Privacy Policy',
 
     'avatar.title':'Choose avatar','avatar.reset':'Reset to default (✈)',
@@ -1499,7 +1501,7 @@ const I18N = {
 
     'settings.back.mytrips':'← マイ旅行','settings.back.editor':'← 編集に戻る','settings.account':'マイアカウント',
     'settings.avatarRow':'アバターを変更','settings.language':'言語','settings.theme':'カラーテーマ','settings.logout':'ログアウト',
-    'settings.deleteAccount':'アカウント削除','account.delete.title':'アカウントを削除しますか?','account.delete.lead':'以下の情報はすぐに削除され、元に戻せません。','account.delete.itemOwned':'作成した旅行 {n}件 — 日程・メモ・支出・資料すべて','account.delete.itemShared':'そのうち {n}件は共有中のメンバーからも消えます','account.delete.itemJoined':'参加中の旅行 {n}件 — 旅行から抜け、アップロードした資料と活動記録を削除します','account.delete.itemProfile':'アバター・テーマ・言語の設定とログインアカウント','account.delete.tip':'必要な旅行は先にPDFで保存してください。次の手順でGoogleログインをもう一度確認します。','account.delete.agree':'内容を確認し、アカウントを削除します','account.delete.go':'アカウント削除','account.delete.reauthFail':'本人確認が完了しなかったため、削除していません。','account.delete.dataFail':'一部の情報を削除できませんでした。しばらくしてから再試行するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.authFail':'旅行の情報は削除しましたが、ログインアカウントの削除に失敗しました。再ログインしてもう一度削除するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.done':'アカウントを削除しました',
+    'settings.deleteAccount':'アカウント削除','account.delete.title':'アカウントを削除しますか?','account.delete.lead':'以下の情報はすぐに削除され、元に戻せません。','account.delete.itemOwned':'作成した旅行 {n}件 — 日程・メモ・支出・資料すべて','account.delete.itemShared':'そのうち {n}件は共有中のメンバーからも消えます','account.delete.itemJoined':'参加中の旅行 {n}件 — 旅行から抜け、アップロードした資料と活動記録を削除します','account.delete.itemProfile':'アバター・テーマ・言語の設定とログインアカウント','account.delete.tip':'必要な旅行は先にPDFで保存してください。次の手順でGoogleログインをもう一度確認します。','account.delete.agree':'内容を確認し、アカウントを削除します','account.delete.go':'アカウント削除','account.delete.reauthFail':'本人確認が完了しなかったため、削除していません。','account.delete.dataFail':'一部の情報を削除できませんでした。しばらくしてから再試行するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.authFail':'旅行の情報は削除しましたが、ログインアカウントの削除に失敗しました。再ログインしてもう一度削除するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.done':'アカウントを削除しました','account.delete.resume':'前回のアカウント削除が完了していません。続けて削除しますか?','account.delete.resumeGo':'続けて削除','account.delete.resumeLater':'削除しない',
     'settings.legal.terms':'利用規約','settings.legal.privacy':'プライバシーポリシー',
 
     'avatar.title':'アバターを選択','avatar.reset':'デフォルト（✈）に戻す',
@@ -1596,7 +1598,7 @@ const I18N = {
 
     'settings.back.mytrips':'← 我的旅行','settings.back.editor':'← 返回编辑','settings.account':'我的账户',
     'settings.avatarRow':'更换头像','settings.language':'语言','settings.theme':'配色主题','settings.logout':'退出登录',
-    'settings.deleteAccount':'删除账号','account.delete.title':'要删除账号吗?','account.delete.lead':'以下信息将立即删除,且无法恢复。','account.delete.itemOwned':'你创建的 {n} 个行程 — 日程、备注、支出和资料全部删除','account.delete.itemShared':'其中 {n} 个也会从共享成员那里消失','account.delete.itemJoined':'你参与的 {n} 个行程 — 退出行程,并删除你上传的资料和活动记录','account.delete.itemProfile':'头像、主题、语言设置及登录账号','account.delete.tip':'请先把需要的行程保存为 PDF。下一步会再次确认 Google 登录。','account.delete.agree':'我已了解,确认删除账号','account.delete.go':'删除账号','account.delete.reauthFail':'未完成身份确认,未删除任何内容。','account.delete.dataFail':'部分信息未能删除。请稍后重试,或发送邮件至 hello@pixelroom.co.kr。','account.delete.authFail':'行程信息已删除,但登录账号删除失败。请重新登录后再点一次删除,或发送邮件至 hello@pixelroom.co.kr。','account.delete.done':'账号已删除',
+    'settings.deleteAccount':'删除账号','account.delete.title':'要删除账号吗?','account.delete.lead':'以下信息将立即删除,且无法恢复。','account.delete.itemOwned':'你创建的 {n} 个行程 — 日程、备注、支出和资料全部删除','account.delete.itemShared':'其中 {n} 个也会从共享成员那里消失','account.delete.itemJoined':'你参与的 {n} 个行程 — 退出行程,并删除你上传的资料和活动记录','account.delete.itemProfile':'头像、主题、语言设置及登录账号','account.delete.tip':'请先把需要的行程保存为 PDF。下一步会再次确认 Google 登录。','account.delete.agree':'我已了解,确认删除账号','account.delete.go':'删除账号','account.delete.reauthFail':'未完成身份确认,未删除任何内容。','account.delete.dataFail':'部分信息未能删除。请稍后重试,或发送邮件至 hello@pixelroom.co.kr。','account.delete.authFail':'行程信息已删除,但登录账号删除失败。请重新登录后再点一次删除,或发送邮件至 hello@pixelroom.co.kr。','account.delete.done':'账号已删除','account.delete.resume':'上次的账号删除没有完成。要继续删除吗?','account.delete.resumeGo':'继续删除','account.delete.resumeLater':'不删除',
     'settings.legal.terms':'服务条款','settings.legal.privacy':'隐私政策',
 
     'avatar.title':'选择头像','avatar.reset':'恢复默认（✈）',
@@ -1984,11 +1986,46 @@ async function deleteTrip(tripId){
   // 중에만 일어나고 화면에 렌더되지도 저장되지도 않으므로 감수한다.
   try{ await tripContentRef(tripId).delete(); }catch(e){ console.error('콘텐츠 삭제 실패(무시)', e); }
   try{
-    const attSnap = await tripsCol().doc(tripId).collection('att').get();
-    await Promise.all(attSnap.docs.map(d => d.ref.delete()));
+    const attSnap = await attCol(tripId).get();
+    await Promise.all(attSnap.docs.map(d => attRemove(tripId, d.id)));
   }catch(e){ console.error('첨부 정리 실패(무시)', e); }
   await tripMetaRef(tripId).delete();
   await saveProfile({ tripOrder: profile.tripOrder.filter(id => id !== tripId) });
+}
+
+/* ===== 첨부 저장소 어댑터 (Cloud Storage 이전 준비) =====
+   지금은 이미지(dataURL)를 Firestore att 문서의 data 필드에 둔다 — Spark 요금제, 무료 저장 1GiB.
+   Blaze 전환 뒤 Cloud Storage 로 옮길 때는 ① firebase-storage-compat 스크립트 추가 ② storage.rules 배포
+   ③ ATT_BACKEND 를 'storage' 로 바꾸면 새 첨부부터 Storage 에 올라간다(문서에는 storagePath 만 남김).
+   읽기·삭제는 두 형식(data / storagePath)을 모두 처리하므로 옛 첨부와 새 첨부가 섞여 있어도 된다.
+   절차와 남은 일: docs/2026-12-19-store-launch-check.md 13장. */
+const ATT_BACKEND = 'firestore';
+function attCol(tripId){ return tripsCol().doc(tripId).collection('att'); }
+function attStorageReady(){ return typeof firebase !== 'undefined' && typeof firebase.storage === 'function'; }
+function attStoragePath(tripId, id){ return 'trips/' + tripId + '/att/' + id + '.jpg'; }
+async function attWrite(tripId, id, meta, dataUrl){
+  if(ATT_BACKEND === 'storage' && attStorageReady()){
+    const path = attStoragePath(tripId, id);
+    const ref = firebase.storage().ref(path);
+    await ref.putString(dataUrl, 'data_url', { contentType: 'image/jpeg', customMetadata: { uploaderUid: meta.uploaderUid } });
+    try{ await attCol(tripId).doc(id).set(Object.assign({}, meta, { storagePath: path })); }
+    catch(e){ ref.delete().catch(() => {}); throw e; }
+    return;
+  }
+  await attCol(tripId).doc(id).set(Object.assign({}, meta, { data: dataUrl }));
+}
+function attReadData(docData){
+  if(!docData) return Promise.resolve(null);
+  if(docData.data) return Promise.resolve(docData.data);
+  if(docData.storagePath && attStorageReady()) return firebase.storage().ref(docData.storagePath).getDownloadURL();
+  return Promise.resolve(null);
+}
+async function attRemove(tripId, id){
+  if(attStorageReady()){
+    try{ await firebase.storage().ref(attStoragePath(tripId, id)).delete(); }
+    catch(e){ if(!e || e.code !== 'storage/object-not-found') console.error('Storage 첨부 삭제 실패(무시)', id, e); }
+  }
+  await attCol(tripId).doc(id).delete();
 }
 
 /* ===== 계정 삭제 (애플 5.1.1(v)·구글 플레이 계정 삭제 요구) =====
@@ -2003,8 +2040,8 @@ async function deleteTrip(tripId){
 async function leaveTripForAccountDeletion(tripId, myUid){
   // 1) 내가 올린 첨부 — 멤버인 동안에만 규칙을 통과하므로 나가기 전에 지운다.
   //    uploaderUid 필터 쿼리라 남의 나만보기 첨부는 조회되지 않는다.
-  const attSnap = await tripsCol().doc(tripId).collection('att').where('uploaderUid', '==', myUid).get();
-  await Promise.all(attSnap.docs.map(d => d.ref.delete()));
+  const attSnap = await attCol(tripId).where('uploaderUid', '==', myUid).get();
+  await Promise.all(attSnap.docs.map(d => attRemove(tripId, d.id)));
   // 2) 콘텐츠 매니페스트·활동 기록에서 내 항목 제거 (잠긴 여행이면 규칙상 거부 → 무시)
   try{
     const cSnap = await tripContentRef(tripId).get();
@@ -2076,6 +2113,18 @@ function openDeleteAccountModal(){
   const cb = document.getElementById('acctDelAgree');
   cb.addEventListener('change', () => { document.getElementById('acctDelGo').disabled = !cb.checked; });
 }
+const ACCT_DEL_KEY = 'tt.acctDelPending';
+function acctDelMark(uid){ try{ localStorage.setItem(ACCT_DEL_KEY, uid); }catch(e){} }
+function acctDelClear(){ try{ localStorage.removeItem(ACCT_DEL_KEY); }catch(e){} }
+function acctDelPendingFor(uid){ try{ return !!uid && localStorage.getItem(ACCT_DEL_KEY) === uid; }catch(e){ return false; } }
+// 지난번 계정 삭제가 끝나지 않은 채 다시 로그인한 경우 — 이어서 삭제할지 묻는다.
+// 데이터 삭제는 이미 지운 것을 건너뛰므로(없는 문서 삭제는 성공) 처음부터 다시 돌려도 안전하다.
+function maybeResumeAccountDeletion(){
+  if(!currentUser || !acctDelPendingFor(currentUser.uid)) return;
+  v2ModalOpen(t('account.delete.resume'),
+    '<button class="v2-btn-ghost" data-action="cancel-resume-delete">' + t('account.delete.resumeLater') + '</button>' +
+    '<button class="v2-btn-danger" data-action="open-delete-account">' + t('account.delete.resumeGo') + '</button>');
+}
 async function deleteAccount(){
   const agree = document.getElementById('acctDelAgree');
   if(!agree || !agree.checked) return;
@@ -2086,6 +2135,8 @@ async function deleteAccount(){
   // 1) 재인증 — 취소/실패하면 아무것도 지우지 않는다.
   try{ await user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); }
   catch(e){ console.error('재인증 실패', e); alert(t('account.delete.reauthFail')); return; }
+  // 삭제 진행 표시 — 중간에 끊기면(창 닫힘·네트워크) 다음 로그인 때 이어서 삭제하도록 안내한다.
+  acctDelMark(myUid);
   showBusy();
   try{
     unsubscribeTripContent();
@@ -2104,6 +2155,7 @@ async function deleteAccount(){
       if(fbAuth) fbAuth.signOut();
       return;
     }
+    acctDelClear();
     showToast(t('account.delete.done'));
   }finally{ hideBusy(); }
 }
@@ -2603,6 +2655,7 @@ async function handleAuthChange(user){
       }
       renderMypage();
       showScreen('mypage');
+      maybeResumeAccountDeletion();
     }finally{ hideBusy(); }
   } else {
     unsubscribeTripContent(); // 설정 메뉴 로그아웃/세션 만료 등 모든 경로가 여기로 모이는 choke point — 열려 있던 여행의 콘텐츠 리스너 leak 방지
@@ -2769,8 +2822,8 @@ async function ensureAttachmentsLoaded(){
   let hadRealError = false;
   await Promise.all(ids.map(async id => {
     try{
-      const doc = await tripsCol().doc(tripId).collection('att').doc(id).get();
-      if(doc.exists) attachmentsCache[id] = (doc.data() || {}).data;
+      const doc = await attCol(tripId).doc(id).get();
+      if(doc.exists) attachmentsCache[id] = await attReadData(doc.data());
     }catch(e){
       if(e && e.code !== 'permission-denied'){ hadRealError = true; console.error('첨부 로드 실패', id, e); }
       // permission-denied(남의 나만보기 사진)는 조용히 건너뜀 — 재시도 대상이 아니다.
@@ -3154,14 +3207,15 @@ function compressImage(file){
     img.onload = () => {
       URL.revokeObjectURL(objUrl);
       const long = Math.max(img.naturalWidth, img.naturalHeight);
-      const scale = long > 1400 ? 1400 / long : 1;
+      const scale = long > 1280 ? 1280 / long : 1;
       const w = Math.round(img.naturalWidth * scale);
       const h = Math.round(img.naturalHeight * scale);
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       c.getContext('2d').drawImage(img, 0, 0, w, h);
-      const MAX = 700 * 1024;
-      for(const q of [0.7, 0.6, 0.5]){
+      // Firestore 문서 1MiB·무료 저장 1GiB 한도 대비 — Cloud Storage 이전 전까지 장당 500KB 이하로 둔다.
+      const MAX = 500 * 1024;
+      for(const q of [0.7, 0.6, 0.5, 0.4]){
         const dataUrl = c.toDataURL('image/jpeg', q);
         const bytes = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 3 / 4);
         if(bytes <= MAX) return resolve({ dataUrl, bytes });
@@ -3185,10 +3239,10 @@ async function addAttachment(file){
   const id = uid();
   const name = file.name.replace(/\.[^.]+$/, '');
   try{
-    await tripsCol().doc(currentTripId).collection('att').doc(id).set({
-      name, mime: 'image/jpeg', data: out.dataUrl, uploaderUid: currentUser.uid, private: false,
+    await attWrite(currentTripId, id, {
+      name, mime: 'image/jpeg', uploaderUid: currentUser.uid, private: false,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    });
+    }, out.dataUrl);
   }catch(e){
     alert(t('mat.image.addFail'));
     return;
@@ -3203,7 +3257,7 @@ async function toggleAttachmentPrivate(id){
   const a = (state.attachments || []).find(x => x.id === id);
   if(!a || a.uploaderUid !== currentUser.uid) return; // 버튼 자체가 업로더에게만 보이지만 방어적으로 재확인
   const next = !a.private;
-  try{ await tripsCol().doc(currentTripId).collection('att').doc(id).set({ private: next }, { merge: true }); }
+  try{ await attCol(currentTripId).doc(id).set({ private: next }, { merge: true }); }
   catch(e){ alert(t('mat.image.privateToggleFail')); return; }
   a.private = next;
   queuePatch({ attachments: state.attachments });
@@ -3217,7 +3271,7 @@ function showAttDeleteModal(id){
 }
 async function deleteAttachment(id){
   v2ModalClose();
-  try{ await tripsCol().doc(currentTripId).collection('att').doc(id).delete(); }
+  try{ await attRemove(currentTripId, id); }
   catch(e){ alert(t('mat.image.deleteFail')); return; }
   delete attachmentsCache[id];
   state.attachments = (state.attachments || []).filter(a => a.id !== id);
@@ -3227,7 +3281,7 @@ async function deleteAttachment(id){
 }
 async function renameAttachment(id, name){
   // att 하위문서 이름 반영(디바운스 아님). 인메모리 state.attachments 갱신은 호출부(handleFieldChange)가 담당.
-  try{ await tripsCol().doc(currentTripId).collection('att').doc(id).set({ name }, { merge: true }); }
+  try{ await attCol(currentTripId).doc(id).set({ name }, { merge: true }); }
   catch(e){ /* 이름은 state.attachments 에도 있으니 다음 flush 로 복구 */ }
 }
 function renderExpenseTab(){
@@ -3965,6 +4019,7 @@ document.addEventListener('click', e => {
   else if(a === 'v2modal-close') v2ModalClose();
   else if(a === 'logout') logoutUser();
   else if(a === 'open-delete-account') openDeleteAccountModal();
+  else if(a === 'cancel-resume-delete'){ acctDelClear(); v2ModalClose(); }
   else if(a === 'confirm-delete-account') deleteAccount();
   else if(a === 'print-pdf') exportPDF();
   else if(a === 'share') shareGuide();
@@ -4089,6 +4144,12 @@ applyI18n(document);
 rebuildAll();
 setMode(currentMode);
 initFirebase();
+// 설치형 앱(PWA·안드로이드 TWA) 요건 — https 배포에서만 등록(로컬 테스트 서버는 제외).
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.error('서비스 워커 등록 실패(무시)', e));
+  });
+}
 </script>
 </body>
 </html>

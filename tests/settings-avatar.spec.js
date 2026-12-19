@@ -1,7 +1,7 @@
 const { test, expect } = require('./support/fixtures');
 async function signedIn(page){
   await page.goto('/');
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'kim@x.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'kim@x.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 }
 
@@ -9,7 +9,7 @@ test('상단 바 탭 → 설정, 계정 정보 노출', async ({ page }) => {
   await signedIn(page);
   await page.locator('#mpSettingsRow').click();
   await expect(page.locator('section[data-screen="settings"]')).toBeVisible();
-  await expect(page.locator('#setName')).toHaveText('김진');
+  await expect(page.locator('#setName')).toHaveText('홍길동');
   await expect(page.locator('#setEmail')).toHaveText('kim@x.com');
   await expect(page.locator('#setLang')).toContainText('한국어');
   await expect(page.locator('#setTheme')).toContainText('오션');

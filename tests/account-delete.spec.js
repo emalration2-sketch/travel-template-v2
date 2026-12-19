@@ -50,6 +50,7 @@ test('계정 삭제: 내 여행·프로필 삭제, 참여 여행에서는 내 �
   const db = await page.evaluate(() => window.__test.dump());
   const deleted = await page.evaluate(() => window.__test.deletedAuthUids);
   expect(deleted).toEqual(['u1']);
+  expect(await page.evaluate(() => localStorage.getItem('tt.acctDelPending'))).toBeNull();
   // 내가 만든 여행은 통째로
   expect(db['trips/t1']).toBeUndefined();
   expect(db['trips/t1/content/main']).toBeUndefined();
@@ -84,6 +85,7 @@ test('재인증 취소 시 아무것도 지우지 않음', async ({ page }) => {
   expect(db['trips/t1']).toBeTruthy();
   expect(db['users/u1']).toBeTruthy();
   expect(db['trips/t2'].members).toContain('u1');
+  expect(await page.evaluate(() => localStorage.getItem('tt.acctDelPending'))).toBeNull();
 });
 
 test('데이터 삭제 실패(오프라인) 시 인증 계정은 남겨 재시도 가능', async ({ page }) => {
@@ -96,5 +98,34 @@ test('데이터 삭제 실패(오프라인) 시 인증 계정은 남겨 재시�
   await page.locator('#acctDelGo').click();
   await expect.poll(() => msg).toContain('일부 정보를 지우지 못했어요');
   expect(await page.evaluate(() => window.__test.deletedAuthUids)).toBeUndefined();
+  expect(await page.evaluate(() => localStorage.getItem('tt.acctDelPending'))).toBe('u1');
   await expect(page.locator('section[data-screen="settings"]')).toBeVisible();
+});
+
+test('끊긴 계정 삭제: 같은 계정으로 다시 로그인하면 이어서 삭제를 묻는다', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.setItem('tt.acctDelPending', 'u1');
+    window.__test.seed('users/u1', { tripOrder: [] });
+  });
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김', email: 'tester@example.com' }));
+  await expect(page.locator('#v2ModalBody')).toContainText('지난번 계정 삭제가 끝나지 않았어요');
+  await page.locator('#v2ModalActions [data-action="open-delete-account"]').click();
+  await expect(page.locator('#v2ModalBody')).toContainText('계정을 삭제할까요?');
+});
+
+test('끊긴 계정 삭제: 다른 계정이면 묻지 않고, "삭제 안 함"은 표시를 지운다', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.setItem('tt.acctDelPending', 'u9');
+    window.__test.seed('users/u1', { tripOrder: [] });
+  });
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김', email: 'tester@example.com' }));
+  await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  await expect(page.locator('#v2Modal')).toBeHidden();
+  await page.evaluate(() => localStorage.setItem('tt.acctDelPending', 'u1'));
+  await page.evaluate(() => maybeResumeAccountDeletion());
+  await page.locator('#v2ModalActions [data-action="cancel-resume-delete"]').click();
+  await expect(page.locator('#v2Modal')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('tt.acctDelPending'))).toBeNull();
 });

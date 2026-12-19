@@ -5,14 +5,14 @@ test('멤버 관리 모달에 초대 링크(복사 버튼)와 멤버 목록(이�
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   const tripId = await page.evaluate(() => createTrip());
-  await page.evaluate((tid) => tripMetaRef(tid).update({ ['memberNames.u1']: '김진' }), tripId);
+  await page.evaluate((tid) => tripMetaRef(tid).update({ ['memberNames.u1']: '홍길동' }), tripId);
   await page.goto('/');
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   await page.evaluate((tid) => openTrip(tid), tripId);
   await page.click('#tripMembersBtn');
   const html = await page.locator('#v2ModalBody').innerHTML();
-  expect(html).toContain('김진');
+  expect(html).toContain('홍길동');
   expect(html).toContain('/?join=' + tripId); // 복사 버튼의 data-invite-url 속성에 담겨있음
   const kickButtons = await page.locator('#v2ModalBody [data-action="kick-member"]').count();
   expect(kickButtons).toBe(0); // 멤버가 자기 자신뿐이라 kick 대상 없음

@@ -62,7 +62,7 @@ test('exportPDF(실제 html2canvas/jsPDF): 일정 항목이 페이지 경계에�
       title: '많은 일정', dayCount: 1
     });
   });
-  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '김진', email: 'a@b.com' }));
+  await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.evaluate(() => openTrip('t1'));
   await expect(page.locator('.day-card')).toBeVisible();
