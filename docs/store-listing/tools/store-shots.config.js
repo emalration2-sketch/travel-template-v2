@@ -24,7 +24,7 @@ module.exports = defineConfig({
     timeout: 30000,
   },
   projects: [
-    // 구글 플레이 휴대폰: 1080×1920(9:16, 추천 노출 조건). 360px 폭에선 탭 줄 오른쪽이 잘려서 432px로 찍음
+    // 구글 플레이 휴대폰: 1080×1920(9:16, 추천 노출 조건). 432×768 화면을 2.5배로
     { name: 'google-phone-ko', use: { ...phone, viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, lang: 'ko', shotDir: 'google-phone/ko' } },
     { name: 'google-phone-en', use: { ...phone, viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, lang: 'en', shotDir: 'google-phone/en' } },
     // 애플 iPhone 6.9인치: 1320×2868

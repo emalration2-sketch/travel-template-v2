@@ -51,7 +51,7 @@ npx playwright test --config docs/store-listing/tools/store-shots.config.js
 
 - 예시 데이터와 화면 순서: `tools/store-shots.spec.js`. 기기 크기: `tools/store-shots.config.js`.
 - 실제 Firebase에 접속하지 않는다(`tests/support/firebase-stub.js` 사용). Google Fonts는 인터넷에서 불러온다.
-- 구글용은 432×768 화면을 2.5배로 찍는다(1080×1920). 360px 폭에서는 탭 줄 오른쪽이 잘려서 그렇게 했다(README 「앱에서 발견한 것」).
+- 구글용은 432×768 화면을 2.5배로 찍는다(1080×1920, 9:16). 애플용은 440×956 화면을 3배로(1320×2868).
 - 찍은 뒤 크기·알파 확인:
 
 ```bash
