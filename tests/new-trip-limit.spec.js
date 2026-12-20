@@ -48,6 +48,16 @@ test('5개면 모달, 생성 안 됨', async ({ page }) => {
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('#v2Modal')).toBeVisible();
   await expect(page.locator('#v2ModalBody')).toContainText('여행계획은 최대 5개까지 저장할 수 있어요.');
-  await expect(page.locator('#v2ModalBody')).toContainText('멤버십을 변경하여 여행계획을 더 늘려보세요.');
+  // 멤버십·결제는 없으므로 업그레이드를 안내하지 않는다(스토어 심사: 없는 유료 상품 안내 금지)
+  await expect(page.locator('#v2ModalBody')).not.toContainText('멤버십');
   await expect(page.locator('section[data-screen="editor"]')).toBeHidden();
+});
+
+test('여행 한도 안내는 4개 언어 모두 한도만 알리고 멤버십·업그레이드를 말하지 않는다', async ({ page }) => {
+  await page.goto('/');
+  const msgs = await page.evaluate(() => LANGS.map(l => [l, I18N[l]['alert.tripLimit']]));
+  for (const [lang, msg] of msgs) {
+    expect(msg, lang).toContain('5');
+    expect(msg, lang).not.toMatch(/멤버십|membership|upgrade|メンバーシップ|会员|升级/i);
+  }
 });

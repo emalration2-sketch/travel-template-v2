@@ -125,6 +125,7 @@
   body.mode-edit .mode-seg-opt[data-mode="edit"]{ background:var(--mode-edit); color:var(--on-edit); }
   .tabs-scroll{
     display:flex; align-items:center; gap:6px; overflow-x:auto; padding:0 16px 10px;
+    flex-wrap:wrap; row-gap:6px; /* 좁은 화면(320·360px)에선 아이콘 묶음이 다음 줄로 */
     scrollbar-width:none;
     max-width:640px; margin:0 auto; justify-content:flex-start;
   }
@@ -137,7 +138,11 @@
     transition:background var(--dur-m) var(--ease), color var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
   }
   .tab.active{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
-  #editorOptBtn{margin-left:auto;}
+  .tab-tools{display:flex; align-items:center; gap:6px; flex:none; margin-left:auto;}
+  @media (max-width:380px){
+    .tabs-scroll{gap:4px; padding:0 12px 10px;}
+    .tab{padding:6px 10px;}
+  }
   .wing-switch{
     flex:none; width:32px; height:18px; border-radius:999px;
     background:var(--paper-2); border:1px solid var(--line); position:relative; cursor:pointer;
@@ -767,7 +772,7 @@
     <ul class="landing-feats">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="landing.feat.schedule">날짜별 일정·장소·메모 정리</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg><span data-i18n="landing.feat.expense">여러 화폐로 항목별 지출 기록</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="landing.feat.share">완성한 계획을 PDF·링크로 공유</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="landing.feat.share">완성한 계획을 PDF·파일로 공유</span></li>
     </ul>
     <div class="landing-cta">
       <button id="landingLoginBtn" class="landing-login" data-action="login" data-i18n="landing.login">Google로 계속하기</button>
@@ -851,9 +856,11 @@
     <button class="tab" data-action="edit-tab" data-tab="notes" data-i18n="tab.notes">메모</button>
     <button class="tab" data-action="edit-tab" data-tab="expense" data-i18n="tab.expense">지출</button>
     <button class="tab" data-action="edit-tab" data-tab="materials" data-i18n="tab.materials">자료모음</button>
+    <div class="tab-tools">
     <button id="tripMembersBtn" class="icon-btn" data-action="open-members" aria-label="멤버">👥</button>
     <button class="icon-btn" id="editorOptBtn" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><svg viewBox="-2 -2 28 28" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="wing-switch" id="wingSwitch" data-action="toggle-winging" role="switch" aria-checked="false" aria-label="즉흥 모드" data-i18n-aria="winging.aria"><div class="knob"></div></div>
+    </div>
   </div>
 </nav>
 
@@ -1291,7 +1298,7 @@ const I18N = {
     'landing.tagline':'여행의 모든 순간을 한 곳에',
     'landing.feat.schedule':'날짜별 일정·장소·메모 정리',
     'landing.feat.expense':'여러 화폐로 항목별 지출 기록',
-    'landing.feat.share':'완성한 계획을 PDF·링크로 공유',
+    'landing.feat.share':'완성한 계획을 PDF·파일로 공유',
     'landing.login':'Google로 계속하기',
     'landing.consent.pre':'계속하면 ','landing.consent.mid':' 및 ','landing.consent.post':'에 동의하게 됩니다.',
     'landing.guideLink':'사용 가이드 보기','settings.guide':'사용 가이드',
@@ -1355,7 +1362,7 @@ const I18N = {
 
     'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인','sync.checking':'최신 내용 확인 중…',
 
-    'alert.tripLimit':'여행계획은 최대 5개까지 저장할 수 있어요.\n멤버십을 변경하여 여행계획을 더 늘려보세요.',
+    'alert.tripLimit':'여행계획은 최대 5개까지 저장할 수 있어요.\n새 여행을 만들려면 쓰지 않는 여행을 지워 주세요.',
     'alert.tripDeleteConfirm':'이 여행을 삭제할까요?\n되돌릴 수 없습니다.',
     'alert.tripDeleteFail':'여행 삭제에 실패했어요. 잠시 후 다시 시도해주세요.',
     'alert.tripOpenFail':'여행을 여는 데 실패했어요. 잠시 후 다시 시도해주세요.',
@@ -1388,7 +1395,7 @@ const I18N = {
     'landing.tagline':'Every moment of your trip, in one place',
     'landing.feat.schedule':'Day-by-day plans, places, and notes',
     'landing.feat.expense':'Track spending by item in any currency',
-    'landing.feat.share':'Share your finished plan as a PDF or link',
+    'landing.feat.share':'Share your finished plan as a PDF or file',
     'landing.login':'Continue with Google',
     'landing.consent.pre':'By continuing, you agree to the ','landing.consent.mid':' and ','landing.consent.post':'.',
     'landing.guideLink':'View the guide','settings.guide':'Guide',
@@ -1452,7 +1459,7 @@ const I18N = {
 
     'sync.notSaved':'Not saved to cloud','sync.offline':'Check your connection','sync.checking':'Checking for updates…',
 
-    'alert.tripLimit':'You can save up to 5 trips.\nUpgrade your membership to add more.',
+    'alert.tripLimit':'You can save up to 5 trips.\nDelete a trip you no longer need to make a new one.',
     'alert.tripDeleteConfirm':'Delete this trip?\nThis can’t be undone.',
     'alert.tripDeleteFail':'Couldn’t delete the trip. Please try again.',
     'alert.tripOpenFail':'Couldn’t open the trip. Please try again.',
@@ -1485,7 +1492,7 @@ const I18N = {
     'landing.tagline':'旅のすべての瞬間を、ひとつの場所に',
     'landing.feat.schedule':'日付ごとに予定・場所・メモを整理',
     'landing.feat.expense':'複数の通貨で項目ごとに支出を記録',
-    'landing.feat.share':'完成した計画をPDFやリンクで共有',
+    'landing.feat.share':'完成した計画をPDFやファイルで共有',
     'landing.login':'Googleで続ける',
     'landing.consent.pre':'続行すると、','landing.consent.mid':'および','landing.consent.post':'に同意したことになります。',
     'landing.guideLink':'使い方ガイドを見る','settings.guide':'使い方ガイド',
@@ -1549,7 +1556,7 @@ const I18N = {
 
     'sync.notSaved':'クラウドに保存されていません','sync.offline':'インターネット接続を確認','sync.checking':'最新の内容を確認中…',
 
-    'alert.tripLimit':'旅行計画は最大5件まで保存できます。\nメンバーシップを変更して旅行計画をさらに増やしてみてください。',
+    'alert.tripLimit':'旅行計画は最大5件まで保存できます。\n新しく作るには、使わない旅行を削除してください。',
     'alert.tripDeleteConfirm':'この旅行を削除しますか？\n元に戻せません。',
     'alert.tripDeleteFail':'旅行の削除に失敗しました。しばらくしてからもう一度お試しください。',
     'alert.tripOpenFail':'旅行を開けませんでした。しばらくしてからもう一度お試しください。',
@@ -1582,7 +1589,7 @@ const I18N = {
     'landing.tagline':'旅行的每一刻，尽在一处',
     'landing.feat.schedule':'按日期整理行程、地点和备注',
     'landing.feat.expense':'用多种货币按项目记录支出',
-    'landing.feat.share':'将完成的计划以 PDF 或链接分享',
+    'landing.feat.share':'将完成的计划以 PDF 或文件分享',
     'landing.login':'使用 Google 继续',
     'landing.consent.pre':'继续即表示您接受','landing.consent.mid':'和','landing.consent.post':'。',
     'landing.guideLink':'查看使用指南','settings.guide':'使用指南',
@@ -1646,7 +1653,7 @@ const I18N = {
 
     'sync.notSaved':'未保存到云端','sync.offline':'请检查网络连接','sync.checking':'正在检查最新内容…',
 
-    'alert.tripLimit':'旅行计划最多可保存 5 个。\n升级会员即可添加更多旅行计划。',
+    'alert.tripLimit':'旅行计划最多可保存 5 个。\n如需新建，请先删除不再需要的旅行计划。',
     'alert.tripDeleteConfirm':'要删除这次旅行吗？\n此操作无法撤销。',
     'alert.tripDeleteFail':'删除旅行失败。请稍后重试。',
     'alert.tripOpenFail':'打开旅行失败。请稍后重试。',

@@ -253,3 +253,30 @@ test('마이페이지 → 설정 → 뒤로 → 마이페이지', async ({ page 
   await page.locator('#setBack').click();
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 });
+
+// 폭 320·360px 휴대폰에서 여행 화면 위쪽 버튼(탭·멤버·설정·즉흥 스위치)이 화면 밖으로 밀려
+// 가로 스크롤 뒤에 숨지 않아야 한다(360px은 안드로이드에서 흔한 폭).
+for (const width of [320, 360]) {
+  for (const lang of ['ko', 'en', 'ja', 'zh']) {
+    test(`좁은 화면 ${width}px(${lang})에서도 위쪽 버튼이 모두 화면 안에 보인다`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await openEditor(page);
+      await page.evaluate((l) => setLang(l, true), lang);
+      const r = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const bar = document.getElementById('editTabs');
+        const ctrls = [...document.querySelectorAll('nav.tabs button, #wingSwitch')]
+          .filter(el => el.offsetParent !== null);
+        return {
+          overflow: bar.scrollWidth - bar.clientWidth,
+          pageOverflow: document.documentElement.scrollWidth - vw,
+          outside: ctrls.filter(el => { const b = el.getBoundingClientRect(); return b.left < 0 || b.right > vw; })
+            .map(el => el.id || el.dataset.tab || el.dataset.mode || el.textContent.trim()),
+        };
+      });
+      expect(r.outside).toEqual([]);
+      expect(r.overflow).toBeLessThanOrEqual(0);
+      expect(r.pageOverflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
