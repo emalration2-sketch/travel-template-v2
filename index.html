@@ -779,7 +779,7 @@
       <a class="landing-guide-link" href="guide/" target="_blank" rel="noopener" data-i18n="landing.guideLink">사용 가이드 보기</a>
       <p class="landing-consent"><span data-i18n="landing.consent.pre">계속하면 </span><a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a><span data-i18n="landing.consent.mid"> 및 </span><a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a><span data-i18n="landing.consent.post">에 동의하게 됩니다.</span></p>
       <div class="landing-foot">
-        <div class="landing-copy">© 2026 Travel Template</div>
+        <div class="landing-copy">v1.0.0 · © 2026 Pixelroom</div>
       </div>
     </div>
   </div>
@@ -831,7 +831,7 @@
       <a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a>
       <span aria-hidden="true">·</span>
       <a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a>
-      <div class="set-legal-copy">© 2026 Travel Template</div>
+      <div class="set-legal-copy">v1.0.0 · © 2026 Pixelroom</div>
     </div>
   </div>
 </section>
@@ -980,6 +980,11 @@
 <script>
 let modalDayId = null, modalItemId = null, editingExpenseId = null;
 let currentTripId = null;
+
+/* 앱 버전과 저작권 줄. 꼴은 코스믹 오브와 같게 `v{버전} · © 2026 Pixelroom`(사용자 12-24).
+   버전을 올릴 땐 여기만 고치면 표지·설정 화면 맨 아래 줄이 같이 바뀐다. */
+const APP_VERSION = '1.0.0';
+document.querySelectorAll('.landing-copy, .set-legal-copy').forEach(el => { el.textContent = `v${APP_VERSION} · © 2026 Pixelroom`; });
 
 /* ===== V2: SCREEN SHELL ===== */
 let currentScreen = 'editor';
