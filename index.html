@@ -532,6 +532,8 @@
   .landing-foot{margin-top:20px; font-size:10.5px; color:rgba(255,255,255,.4);}
   .landing-foot a{color:rgba(255,255,255,.55); text-decoration:underline; margin:0 4px; cursor:pointer;}
   .landing-copy{margin-top:0; font-size:10px; color:rgba(255,255,255,.38);}
+  /* 픽셀룸 로고 M1a(움직이는 로고). 글자·고리는 color를 따른다: 어두운 바탕용 #F1F0FA. 칸 비율 412:256 */
+  .landing-logo{width:72px; aspect-ratio:412/256; margin:0 auto 8px; color:#F1F0FA;}
 
   /* ===== V2 MYPAGE ===== */
   .mp{padding-top:16px; min-height:100vh;}
@@ -779,6 +781,7 @@
       <a class="landing-guide-link" href="guide/" target="_blank" rel="noopener" data-i18n="landing.guideLink">사용 가이드 보기</a>
       <p class="landing-consent"><span data-i18n="landing.consent.pre">계속하면 </span><a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a><span data-i18n="landing.consent.mid"> 및 </span><a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a><span data-i18n="landing.consent.post">에 동의하게 됩니다.</span></p>
       <div class="landing-foot">
+        <div class="landing-logo"></div>
         <div class="landing-copy">© 2026 Travel Template</div>
       </div>
     </div>
@@ -972,6 +975,7 @@
   <div class="busy-card"><span class="busy-spinner" aria-hidden="true"></span><span data-i18n="common.busy">잠시만 기다려 주세요</span></div>
 </div>
 
+<script src="pixelroom-logo.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -983,11 +987,25 @@ let currentTripId = null;
 
 /* ===== V2: SCREEN SHELL ===== */
 let currentScreen = 'editor';
+/* 픽셀룸 로고 M1a: 첫 화면에 있는 동안만 달아 두고(픽셀이 6초에 한 바퀴), 떠나면 치운다.
+   pixelroom-logo.js 는 pixelroom 저장소 logo/ 에서 복사한 것 — 여기서 고치지 말고 원본을 다시 복사한다.
+   스크립트를 못 받았으면 로고 없이 지나간다. 동작 줄이기 설정이면 스크립트가 멈춘 로고를 그린다. */
+let landingLogo = null;
+function syncLandingLogo(on){
+  if(on && !landingLogo && window.PixelRoomLogo){
+    const box = document.querySelector('section[data-screen="landing"] .landing-logo');
+    if(box) landingLogo = PixelRoomLogo.mount(box, 'orbit');
+  } else if(!on && landingLogo){
+    landingLogo.destroy();
+    landingLogo = null;
+  }
+}
 function showScreen(name){
   currentScreen = name;
   document.querySelectorAll('section[data-screen]').forEach(s => {
     s.hidden = (s.getAttribute('data-screen') !== name);
   });
+  syncLandingLogo(name === 'landing');
 }
 
 /* ===== BUSY OVERLAY =====

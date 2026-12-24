@@ -2,8 +2,8 @@
    원칙: 새 버전이 바로 보이도록 같은 출처 요청은 "네트워크 먼저", 실패할 때만 캐시.
    Firebase·구글 폰트 등 다른 출처 요청은 건드리지 않는다(로그인·동기화에 끼어들지 않게).
    앱 셸을 바꿔 배포할 때 CACHE 이름의 날짜를 올리면 옛 캐시가 지워진다. */
-const CACHE = 'tt-shell-2026-12-20';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'tt-shell-2026-12-24';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'pixelroom-logo.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
