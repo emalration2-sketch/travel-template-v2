@@ -49,6 +49,10 @@
   // 실제 SDK 스냅샷의 metadata.fromCache 흉내 — 오프라인/불안정 연결에서 "서버 확인 전 로컬 캐시
   // 값"이 오는 상황을 테스트가 재현할 수 있게 한다. window.__test.setSnapshotFromCache(v) 로 조작.
   let snapshotFromCache = false;
+  // 느린 연결 흉내: 정한 경로의 get() 을 ms 만큼 늦춘다. 앱을 "여는" 순간의 로딩을 재현하려면
+  // 새로고침 뒤 첫 읽기부터 늦어야 하므로 sessionStorage 에 둔다. window.__test.setReadDelay(path, ms).
+  const DELAY_SS_KEY = '__fb_stub_delay__';
+  const readDelays = (() => { try { return JSON.parse(sessionStorage.getItem(DELAY_SS_KEY)) || {}; } catch (e) { return {}; } })();
   const listeners = {}; // { [path]: Set<cb> }
   const errListeners = {}; // { [path]: Set<errCb> } — onSnapshot 의 두 번째(에러) 콜백
   function notify(path) {
@@ -85,6 +89,7 @@
       path,
       id: path.split('/').pop(),
       async get() {
+        if (readDelays[path]) await new Promise(r => setTimeout(r, readDelays[path]));
         if (offline) throw new Error('offline');
         if (deniedReadPaths.has(path)) {
           const e = new Error('permission-denied');
@@ -245,6 +250,7 @@
     setOffline(v) { offline = !!v; },
     setReauthFails(v) { reauthFails = !!v; },
     denyRead(path) { deniedReadPaths.add(path); },
+    setReadDelay(path, ms) { readDelays[path] = ms; try { sessionStorage.setItem(DELAY_SS_KEY, JSON.stringify(readDelays)); } catch (e) {} },
     setSnapshotFromCache(v) { snapshotFromCache = !!v; },
     allowRead(path) { deniedReadPaths.delete(path); },
     seed(path, obj) { store[path] = clone(obj); persist(); },

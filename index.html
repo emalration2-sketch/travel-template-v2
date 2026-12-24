@@ -595,6 +595,13 @@
     animation:busy-spin .8s linear infinite;
   }
   @keyframes busy-spin{ to{ transform:rotate(360deg); } }
+  /* 앱을 열 때만: 동그라미 대신 픽셀룸 로딩 로고. 글자·고리는 color를 따른다(밝은 카드 #0B0D24, 어두운 카드 #F1F0FA).
+     칸 비율 412:256, 로고 둘레는 높이의 20% 넘게 비운다. */
+  .busy-logo{display:none; width:140px; aspect-ratio:412/256; color:#0B0D24;}
+  :root[data-theme="d"] .busy-logo{color:#F1F0FA;}
+  .busy-card.with-logo{flex-direction:column; gap:20px; padding:24px 30px 20px;}
+  .busy-card.with-logo .busy-logo{display:block;}
+  .busy-card.with-logo .busy-spinner{display:none;}
   .v2-modal{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 18px; max-width:340px; width:100%; box-shadow:0 18px 44px rgba(27,35,64,.3); max-height:85vh; display:flex; flex-direction:column;}
   .v2-modal-body{font-size:13px; color:var(--ink); line-height:1.6; text-align:center; white-space:pre-line; overflow-y:auto;}
   .v2-modal-actions{display:flex; gap:8px; margin-top:16px;}
@@ -969,9 +976,10 @@
 </div>
 
 <div class="busy-overlay" id="busyOverlay" hidden>
-  <div class="busy-card"><span class="busy-spinner" aria-hidden="true"></span><span data-i18n="common.busy">잠시만 기다려 주세요</span></div>
+  <div class="busy-card"><div class="busy-logo"></div><span class="busy-spinner" aria-hidden="true"></span><span data-i18n="common.busy">잠시만 기다려 주세요</span></div>
 </div>
 
+<script src="pixelroom-logo.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1004,12 +1012,15 @@ function showScreen(name){
 let busyDepth = 0;
 let busyShowTimer = null;
 const BUSY_SHOW_DELAY = 400;
-function showBusy(){
+function showBusy(withLogo = false){
   busyDepth++;
   if(busyDepth === 1 && !busyShowTimer){
     busyShowTimer = setTimeout(() => {
       busyShowTimer = null;
-      if(busyDepth > 0) document.getElementById('busyOverlay').hidden = false;
+      if(busyDepth > 0){
+        document.getElementById('busyOverlay').hidden = false;
+        if(withLogo) openBusyLogo();
+      }
     }, BUSY_SHOW_DELAY);
   }
 }
@@ -1017,8 +1028,30 @@ function hideBusy(){
   busyDepth = Math.max(0, busyDepth - 1);
   if(busyDepth === 0){
     if(busyShowTimer){ clearTimeout(busyShowTimer); busyShowTimer = null; }
-    document.getElementById('busyOverlay').hidden = true;
+    if(busyLogo) closeBusyLogo(); // 로고 한 바퀴를 마저 보여 준 뒤 닫는다
+    else document.getElementById('busyOverlay').hidden = true;
   }
+}
+/* 픽셀룸 로딩 로고: 앱을 열 때의 대기 카드에만 쓴다(사용자 12-25). 한 번에 약 2.6초.
+   pixelroom-logo.js 는 pixelroom 저장소 logo/ 에서 복사한 것 — 여기서 고치지 말고 원본을 다시 복사한다.
+   스크립트를 못 받았으면 동그라미 그대로. 화면 전체를 막는 카드라서, 로고가 멈춰도 BUSY_LOGO_MAX 뒤에는 닫는다. */
+const BUSY_LOGO_MAX = 4000;
+let busyLogo = null, busyLogoClosing = false;
+function openBusyLogo(){
+  if(busyLogo || !window.PixelRoomLogo) return;
+  const card = document.querySelector('#busyOverlay .busy-card');
+  card.classList.add('with-logo');
+  busyLogo = PixelRoomLogo.mount(card.querySelector('.busy-logo'), 'load');
+}
+async function closeBusyLogo(){
+  if(busyLogoClosing) return;
+  busyLogoClosing = true;
+  await Promise.race([busyLogo.finish(), new Promise(r => setTimeout(r, BUSY_LOGO_MAX))]);
+  busyLogo.destroy();
+  busyLogo = null;
+  busyLogoClosing = false;
+  document.querySelector('#busyOverlay .busy-card').classList.remove('with-logo');
+  if(busyDepth === 0) document.getElementById('busyOverlay').hidden = true; // 그새 다른 대기가 시작됐으면 동그라미로 이어 간다
 }
 async function withBusy(promise){
   showBusy();
@@ -2646,10 +2679,13 @@ function abandonWarmOpen(tripId){
   alert(t('alert.tripGone'));
 }
 
+let appOpening = true; // 페이지를 연 뒤 첫 인증 확인인지 — 로딩 로고는 이때만
 async function handleAuthChange(user){
+  const opening = appOpening;
+  appOpening = false;
   currentUser = user;
   if(user){
-    showBusy();
+    showBusy(opening);
     try{
       try{
         await loadProfile();
