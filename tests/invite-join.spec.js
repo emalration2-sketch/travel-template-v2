@@ -1,4 +1,5 @@
 const { test, expect } = require('./support/fixtures');
+const { invitePath } = require('./support/invite');
 
 test('?join=<tripId> 링크로 접속하면 members 에 자기 uid 와 이름이 추가되고 그 여행이 열린다', async ({ page }) => {
   await page.goto('/');
@@ -7,7 +8,7 @@ test('?join=<tripId> 링크로 접속하면 members 에 자기 uid 와 이름이
   const tripId = await page.evaluate(() => createTrip());
   await page.evaluate(() => window.__test.signOut());
   await page.evaluate(() => window.__test.signIn({ uid: 'u2', displayName: '초대받은사람', email: 'u2@example.com' }));
-  await page.goto('/?join=' + tripId);
+  await page.goto(await invitePath(page, tripId));
   await page.waitForTimeout(50);
   const result = await page.evaluate(async (tid) => {
     const metaSnap = await tripMetaRef(tid).get();
@@ -45,7 +46,7 @@ test('이미 멤버인 사람이 자기 여행 조인 링크로 다시 접속하
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   const tripId = await page.evaluate(() => createTrip());
-  await page.goto('/?join=' + tripId);
+  await page.goto(await invitePath(page, tripId));
   await page.waitForTimeout(50);
   const members = await page.evaluate((tid) => tripMetaRef(tid).get().then(s => s.data().members), tripId);
   expect(members).toEqual(['u1']);
@@ -58,7 +59,7 @@ test('처음 참여하는 멤버는 멤버 활동 기록에 참여 항목이 한
   const tripId = await page.evaluate(() => createTrip());
   await page.evaluate(() => window.__test.signOut());
   await page.evaluate(() => window.__test.signIn({ uid: 'u2', displayName: '초대받은사람', email: 'u2@example.com' }));
-  await page.goto('/?join=' + tripId);
+  await page.goto(await invitePath(page, tripId));
   await page.waitForTimeout(50);
   const result = await page.evaluate(async (tid) => {
     const content = (await tripContentRef(tid).get()).data();
@@ -82,12 +83,12 @@ test('이미 멤버인 사람이 다시 조인 링크로 접속해도 멤버 활
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   const tripId = await page.evaluate(() => createTrip());
-  await page.goto('/?join=' + tripId);
+  await page.goto(await invitePath(page, tripId));
   await page.waitForTimeout(50);
   const contentBefore = await page.evaluate((tid) => tripContentRef(tid).get().then(s => s.data()), tripId);
   const countBefore = Object.keys(contentBefore.memberLog || {}).length;
   // 이미 멤버인 u1 이 같은 조인 링크로 다시 접속
-  await page.goto('/?join=' + tripId);
+  await page.goto(await invitePath(page, tripId));
   await page.waitForTimeout(50);
   const contentAfter = await page.evaluate((tid) => tripContentRef(tid).get().then(s => s.data()), tripId);
   const countAfter = Object.keys(contentAfter.memberLog || {}).length;
@@ -101,7 +102,7 @@ test('회귀방지: 실시간 참여(joinTrip) 직후 소급 백필(backfillMemb
   const tripId = await page.evaluate(() => createTrip());
   await page.evaluate(() => window.__test.signOut());
   await page.evaluate(() => window.__test.signIn({ uid: 'u2', displayName: '초대받은사람', email: 'u2@example.com' }));
-  await page.goto('/?join=' + tripId); // u2 가 실시간으로 참여 → memberLog 1건 + joinLogged.u2=true
+  await page.goto(await invitePath(page, tripId)); // u2 가 실시간으로 참여 → memberLog 1건 + joinLogged.u2=true
   await page.waitForTimeout(50);
   await page.evaluate(() => window.__test.signOut());
   await page.evaluate(() => window.__test.signIn()); // 다시 오너(u1)로 로그인

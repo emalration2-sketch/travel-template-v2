@@ -614,6 +614,8 @@
   .member-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line);}
   .member-row:last-child{border-bottom:none;}
   .member-name{font-size:13px; color:var(--ink); text-align:left;}
+  .blocked-list{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+  .blocked-title{font-size:12px; font-weight:700; color:var(--ink-soft); text-align:left;}
   .member-kick-btn{
     flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
     border-radius:10px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
@@ -1181,7 +1183,8 @@ function subscribeTripContent(tripId){
       }
     },
     err => {
-      if(warmOpenTripId === tripId && err && err.code === 'permission-denied'){ abandonWarmOpen(tripId); return; }
+      // 권한 거부 = 여행이 지워졌거나 내가 멤버에서 빠졌다(보던 중 강퇴 포함).
+      if(currentTripId === tripId && err && err.code === 'permission-denied'){ abandonWarmOpen(tripId); return; }
       // 실제 Firestore 는 onSnapshot 에러(권한 거부/네트워크 실패) 시 리스너를 영구 종료한다.
       // 자동 복구가 없으므로 최소한 사용자에게 "동기화 안 됨" 신호라도 남긴다.
       console.error('실시간 동기화 연결 끊김', err);
@@ -1213,7 +1216,7 @@ function applyRemoteMetaSnapshot(meta, fromCache){
   }
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
-  document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = (locked && !isOwner); });
+  document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = !!suspension || (locked && !isOwner); });
   if(locked && !isOwner && currentMode === 'edit'){
     setMode('view');
     showToast(t('collab.lock.forcedView'));
@@ -1270,7 +1273,21 @@ const LOCAL_KEY = 'ttv2-current-trip';
 function cacheRead(){
   try{ return JSON.parse(localStorage.getItem(LOCAL_KEY)); }catch(e){ return null; }
 }
+/* 위 자리는 하나뿐이라, 저장이 덜 된 채로 다른 여행을 열면 앞 여행의 내용이 덮여 사라진다.
+   그때 여기로 옮겨 두었다가 그 여행을 다시 열 때 되살린다. { [tripId]: data(JSON 글자) } */
+const UNSAVED_KEY = 'ttv2-unsaved-trips';
+function unsavedLoad(){ try{ return JSON.parse(localStorage.getItem(UNSAVED_KEY)) || {}; }catch(e){ return {}; } }
+function unsavedKeep(tripId, data){ const u = unsavedLoad(); u[tripId] = data; try{ localStorage.setItem(UNSAVED_KEY, JSON.stringify(u)); }catch(e){} }
+function unsavedDrop(tripId){
+  const u = unsavedLoad();
+  if(!(tripId in u)) return;
+  delete u[tripId];
+  try{ localStorage.setItem(UNSAVED_KEY, JSON.stringify(u)); }catch(e){}
+}
+function unsavedClearAll(){ try{ localStorage.removeItem(UNSAVED_KEY); }catch(e){} }
 function cacheWrite(tripId, tripState, dirty){
+  const prev = cacheRead();
+  if(prev && prev.dirty && prev.tripId && prev.tripId !== tripId) unsavedKeep(prev.tripId, prev.data);
   try{
     localStorage.setItem(LOCAL_KEY, JSON.stringify({
       tripId, data: JSON.stringify(tripState), dirty: !!dirty, localUpdatedAt: Date.now(),
@@ -1353,7 +1370,7 @@ const I18N = {
 
     'settings.back.mytrips':'← 내 여행','settings.back.editor':'← 편집으로','settings.account':'내 계정',
     'settings.avatarRow':'아바타 변경','settings.language':'언어','settings.theme':'컬러 테마','settings.logout':'로그아웃',
-    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료와 활동 기록을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
+    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요. 사고에 대비한 백업에는 최대 14일 남아 있다가 지워져요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료와 활동 기록을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
     'settings.legal.terms':'이용약관','settings.legal.privacy':'개인정보처리방침',
 
     'avatar.title':'아바타 선택','avatar.reset':'기본(✈)으로',
@@ -1414,12 +1431,15 @@ const I18N = {
     'collab.join.noteText':'{name}님이 참여했습니다',
     'collab.members.title':'멤버','collab.members.you':'나','collab.members.kick':'내보내기',
     'collab.members.leave':'여행 나가기','collab.members.leaveConfirm':'이 여행에서 나가시겠어요?',
-    'collab.members.kickConfirm':'이 멤버를 내보낼까요? (초대 링크를 다시 받으면 재참여할 수 있어요)','collab.invite.copy':'📋 초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 언제든 참여할 수 있어요.',
+    'collab.members.kickConfirm':'이 멤버를 내보낼까요? 내보낸 사람은 초대 링크로 다시 들어올 수 없고, 방장만 다시 부를 수 있어요. 지금까지 보낸 초대 링크도 못 쓰게 돼요.','collab.invite.copy':'📋 초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 참여할 수 있어요. 누군가를 내보내면 링크가 바뀌니 새로 복사해 보내 주세요.',
     'collab.members.kickConfirm2':'정말로 내보내시겠어요?',
-    'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'오너가 이 여행을 잠갔어요. 보기만 가능해요.','collab.lock.toggleFail':'잠금 상태 변경에 실패했습니다.','collab.lock.forcedView':'오너가 여행을 잠갔어요 — 보기 모드로 전환됩니다.',
+    'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'방장이 이 여행을 잠갔어요. 보기만 가능해요.','collab.lock.toggleFail':'잠금 상태 변경에 실패했습니다.','collab.lock.forcedView':'방장이 여행을 잠갔어요 — 보기 모드로 전환됩니다.',
     'collab.members.leaveFail':'여행 나가기에 실패했습니다.','collab.members.kickFail':'멤버 내보내기에 실패했습니다.',
     'collab.members.kickNoteText':'{name}님을 내보냈습니다',
     'collab.memberLog.title':'멤버 활동 기록',
+    'collab.join.denied':'이 초대 링크로는 들어갈 수 없어요. 링크가 바뀌었거나 방장이 내보낸 여행이에요. 방장에게 물어봐 주세요.',
+    'collab.blocked.title':'내보낸 사람','collab.blocked.recall':'다시 부르기','collab.blocked.recallConfirm':'{name}님을 다시 부를까요? 바로 이 여행의 멤버로 돌아와요.','collab.blocked.recallFail':'다시 부르지 못했어요. 잠시 뒤 다시 시도해 주세요.','collab.blocked.recallNoteText':'{name}님을 다시 불렀습니다',
+    'account.suspended':'이용이 정지된 계정이에요. 여행을 보거나 나가고 계정을 삭제할 수는 있지만, 새로 만들거나 고칠 수는 없어요. 궁금한 점은 hello@pixelroom.co.kr 로 알려 주세요.','account.suspended.reason':'이유: {reason}',
 
     'share.defaultTitle':'나의 여행','share.notes':'메모','share.links':'참고 링크',
     'share.expense':'지출기록','pdf.filename':'여행 일정','pdf.filenameFallback':'나의여행',
@@ -1450,7 +1470,7 @@ const I18N = {
 
     'settings.back.mytrips':'← My trips','settings.back.editor':'← Back to editor','settings.account':'My account',
     'settings.avatarRow':'Change avatar','settings.language':'Language','settings.theme':'Color theme','settings.logout':'Sign out',
-    'settings.deleteAccount':'Delete account','account.delete.title':'Delete your account?','account.delete.lead':'The following is deleted right away and can’t be recovered.','account.delete.itemOwned':'{n} trip(s) you created — schedule, notes, expenses and files','account.delete.itemShared':'{n} of them will also disappear for the members you share them with','account.delete.itemJoined':'{n} trip(s) you joined — you leave them, and your uploads and activity log are removed','account.delete.itemProfile':'Avatar, theme and language settings, and your sign-in account','account.delete.tip':'Save any trip you need as a PDF first. You’ll confirm your Google sign-in in the next step.','account.delete.agree':'I understand and want to delete my account','account.delete.go':'Delete account','account.delete.reauthFail':'Sign-in wasn’t confirmed, so nothing was deleted.','account.delete.dataFail':'Some data couldn’t be deleted. Try again later or email hello@pixelroom.co.kr.','account.delete.authFail':'Your trips were deleted but the sign-in account wasn’t. Sign in and tap Delete again, or email hello@pixelroom.co.kr.','account.delete.done':'Your account has been deleted','account.delete.resume':'Your last account deletion didn’t finish. Continue deleting?','account.delete.resumeGo':'Continue deleting','account.delete.resumeLater':'Don’t delete',
+    'settings.deleteAccount':'Delete account','account.delete.title':'Delete your account?','account.delete.lead':'The following is deleted right away and can’t be recovered. Safety backups keep a copy for up to 14 days, then it is erased.','account.delete.itemOwned':'{n} trip(s) you created — schedule, notes, expenses and files','account.delete.itemShared':'{n} of them will also disappear for the members you share them with','account.delete.itemJoined':'{n} trip(s) you joined — you leave them, and your uploads and activity log are removed','account.delete.itemProfile':'Avatar, theme and language settings, and your sign-in account','account.delete.tip':'Save any trip you need as a PDF first. You’ll confirm your Google sign-in in the next step.','account.delete.agree':'I understand and want to delete my account','account.delete.go':'Delete account','account.delete.reauthFail':'Sign-in wasn’t confirmed, so nothing was deleted.','account.delete.dataFail':'Some data couldn’t be deleted. Try again later or email hello@pixelroom.co.kr.','account.delete.authFail':'Your trips were deleted but the sign-in account wasn’t. Sign in and tap Delete again, or email hello@pixelroom.co.kr.','account.delete.done':'Your account has been deleted','account.delete.resume':'Your last account deletion didn’t finish. Continue deleting?','account.delete.resumeGo':'Continue deleting','account.delete.resumeLater':'Don’t delete',
     'settings.legal.terms':'Terms of Service','settings.legal.privacy':'Privacy Policy',
 
     'avatar.title':'Choose avatar','avatar.reset':'Reset to default (✈)',
@@ -1511,12 +1531,15 @@ const I18N = {
     'collab.join.noteText':'{name} joined the trip',
     'collab.members.title':'Members','collab.members.you':'you','collab.members.kick':'Remove',
     'collab.members.leave':'Leave trip','collab.members.leaveConfirm':'Leave this trip?',
-    'collab.members.kickConfirm':'Remove this member? (They can rejoin if they get the invite link again)','collab.invite.copy':'📋 Copy invite link','collab.invite.copied':'Copied','collab.invite.caveat':'Anyone with this link can join at any time.',
+    'collab.members.kickConfirm':'Remove this member? They can’t come back with an invite link — only you can bring them back. Invite links you’ve already sent will stop working.','collab.invite.copy':'📋 Copy invite link','collab.invite.copied':'Copied','collab.invite.caveat':'Anyone with this link can join. Removing someone changes the link, so copy and send a new one.',
     'collab.members.kickConfirm2':'Are you sure you want to remove them?',
     'collab.lock.label':'Lock trip','collab.lock.lock':'Lock','collab.lock.unlock':'Unlock','collab.lock.lockedNotice':'The owner locked this trip. View only.','collab.lock.toggleFail':'Failed to change the lock state.','collab.lock.forcedView':'The owner locked the trip — switching to view mode.',
     'collab.members.leaveFail':'Failed to leave the trip.','collab.members.kickFail':'Failed to remove the member.',
     'collab.members.kickNoteText':'{name} was removed from the trip',
     'collab.memberLog.title':'Member activity log',
+    'collab.join.denied':'This invite link doesn’t work. It may have changed, or the owner removed you from the trip. Please ask the owner.',
+    'collab.blocked.title':'Removed people','collab.blocked.recall':'Bring back','collab.blocked.recallConfirm':'Bring {name} back? They become a member of this trip right away.','collab.blocked.recallFail':'Couldn’t bring them back. Please try again later.','collab.blocked.recallNoteText':'{name} was brought back to the trip',
+    'account.suspended':'This account is suspended. You can still view or leave trips and delete your account, but you can’t create or edit. Questions? Email hello@pixelroom.co.kr.','account.suspended.reason':'Reason: {reason}',
 
     'share.defaultTitle':'My Trip','share.notes':'Notes','share.links':'Links',
     'share.expense':'Expenses','pdf.filename':'Itinerary','pdf.filenameFallback':'MyTrip',
@@ -1547,7 +1570,7 @@ const I18N = {
 
     'settings.back.mytrips':'← マイ旅行','settings.back.editor':'← 編集に戻る','settings.account':'マイアカウント',
     'settings.avatarRow':'アバターを変更','settings.language':'言語','settings.theme':'カラーテーマ','settings.logout':'ログアウト',
-    'settings.deleteAccount':'アカウント削除','account.delete.title':'アカウントを削除しますか?','account.delete.lead':'以下の情報はすぐに削除され、元に戻せません。','account.delete.itemOwned':'作成した旅行 {n}件 — 日程・メモ・支出・資料すべて','account.delete.itemShared':'そのうち {n}件は共有中のメンバーからも消えます','account.delete.itemJoined':'参加中の旅行 {n}件 — 旅行から抜け、アップロードした資料と活動記録を削除します','account.delete.itemProfile':'アバター・テーマ・言語の設定とログインアカウント','account.delete.tip':'必要な旅行は先にPDFで保存してください。次の手順でGoogleログインをもう一度確認します。','account.delete.agree':'内容を確認し、アカウントを削除します','account.delete.go':'アカウント削除','account.delete.reauthFail':'本人確認が完了しなかったため、削除していません。','account.delete.dataFail':'一部の情報を削除できませんでした。しばらくしてから再試行するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.authFail':'旅行の情報は削除しましたが、ログインアカウントの削除に失敗しました。再ログインしてもう一度削除するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.done':'アカウントを削除しました','account.delete.resume':'前回のアカウント削除が完了していません。続けて削除しますか?','account.delete.resumeGo':'続けて削除','account.delete.resumeLater':'削除しない',
+    'settings.deleteAccount':'アカウント削除','account.delete.title':'アカウントを削除しますか?','account.delete.lead':'以下の情報はすぐに削除され、元に戻せません。事故に備えたバックアップには最長14日間残り、その後消去されます。','account.delete.itemOwned':'作成した旅行 {n}件 — 日程・メモ・支出・資料すべて','account.delete.itemShared':'そのうち {n}件は共有中のメンバーからも消えます','account.delete.itemJoined':'参加中の旅行 {n}件 — 旅行から抜け、アップロードした資料と活動記録を削除します','account.delete.itemProfile':'アバター・テーマ・言語の設定とログインアカウント','account.delete.tip':'必要な旅行は先にPDFで保存してください。次の手順でGoogleログインをもう一度確認します。','account.delete.agree':'内容を確認し、アカウントを削除します','account.delete.go':'アカウント削除','account.delete.reauthFail':'本人確認が完了しなかったため、削除していません。','account.delete.dataFail':'一部の情報を削除できませんでした。しばらくしてから再試行するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.authFail':'旅行の情報は削除しましたが、ログインアカウントの削除に失敗しました。再ログインしてもう一度削除するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.done':'アカウントを削除しました','account.delete.resume':'前回のアカウント削除が完了していません。続けて削除しますか?','account.delete.resumeGo':'続けて削除','account.delete.resumeLater':'削除しない',
     'settings.legal.terms':'利用規約','settings.legal.privacy':'プライバシーポリシー',
 
     'avatar.title':'アバターを選択','avatar.reset':'デフォルト（✈）に戻す',
@@ -1608,12 +1631,15 @@ const I18N = {
     'collab.join.noteText':'{name}さんが参加しました',
     'collab.members.title':'メンバー','collab.members.you':'自分','collab.members.kick':'削除',
     'collab.members.leave':'旅行から抜ける','collab.members.leaveConfirm':'この旅行から抜けますか?',
-    'collab.members.kickConfirm':'このメンバーを削除しますか?(招待リンクを再度受け取れば再参加できます)','collab.invite.copy':'📋 招待リンクをコピー','collab.invite.copied':'コピーしました','collab.invite.caveat':'このリンクを知っている人はいつでも参加できます。',
+    'collab.members.kickConfirm':'このメンバーを削除しますか? 削除した人は招待リンクでは戻れず、オーナーだけが呼び戻せます。これまでに送った招待リンクも使えなくなります。','collab.invite.copy':'📋 招待リンクをコピー','collab.invite.copied':'コピーしました','collab.invite.caveat':'このリンクを知っている人は参加できます。誰かを削除するとリンクが変わるので、新しくコピーして送ってください。',
     'collab.members.kickConfirm2':'本当に削除しますか?',
     'collab.lock.label':'旅行のロック','collab.lock.lock':'ロックする','collab.lock.unlock':'ロック解除','collab.lock.lockedNotice':'オーナーがこの旅行をロックしました。閲覧のみ可能です。','collab.lock.toggleFail':'ロック状態の変更に失敗しました。','collab.lock.forcedView':'オーナーが旅行をロックしました — 閲覧モードに切り替わります。',
     'collab.members.leaveFail':'旅行から抜けるのに失敗しました。','collab.members.kickFail':'メンバーの削除に失敗しました。',
     'collab.members.kickNoteText':'{name}さんを削除しました',
     'collab.memberLog.title':'メンバー活動記録',
+    'collab.join.denied':'この招待リンクでは参加できません。リンクが変わったか、オーナーに削除された旅行です。オーナーに確認してください。',
+    'collab.blocked.title':'削除した人','collab.blocked.recall':'呼び戻す','collab.blocked.recallConfirm':'{name}さんを呼び戻しますか? すぐにこの旅行のメンバーに戻ります。','collab.blocked.recallFail':'呼び戻せませんでした。しばらくしてからもう一度お試しください。','collab.blocked.recallNoteText':'{name}さんを呼び戻しました',
+    'account.suspended':'このアカウントは利用停止中です。旅行の閲覧・退出とアカウント削除はできますが、新規作成と編集はできません。お問い合わせ: hello@pixelroom.co.kr','account.suspended.reason':'理由: {reason}',
 
     'share.defaultTitle':'私の旅行','share.notes':'メモ','share.links':'参考リンク',
     'share.expense':'支出記録','pdf.filename':'旅行日程','pdf.filenameFallback':'私の旅行',
@@ -1644,7 +1670,7 @@ const I18N = {
 
     'settings.back.mytrips':'← 我的旅行','settings.back.editor':'← 返回编辑','settings.account':'我的账户',
     'settings.avatarRow':'更换头像','settings.language':'语言','settings.theme':'配色主题','settings.logout':'退出登录',
-    'settings.deleteAccount':'删除账号','account.delete.title':'要删除账号吗?','account.delete.lead':'以下信息将立即删除,且无法恢复。','account.delete.itemOwned':'你创建的 {n} 个行程 — 日程、备注、支出和资料全部删除','account.delete.itemShared':'其中 {n} 个也会从共享成员那里消失','account.delete.itemJoined':'你参与的 {n} 个行程 — 退出行程,并删除你上传的资料和活动记录','account.delete.itemProfile':'头像、主题、语言设置及登录账号','account.delete.tip':'请先把需要的行程保存为 PDF。下一步会再次确认 Google 登录。','account.delete.agree':'我已了解,确认删除账号','account.delete.go':'删除账号','account.delete.reauthFail':'未完成身份确认,未删除任何内容。','account.delete.dataFail':'部分信息未能删除。请稍后重试,或发送邮件至 hello@pixelroom.co.kr。','account.delete.authFail':'行程信息已删除,但登录账号删除失败。请重新登录后再点一次删除,或发送邮件至 hello@pixelroom.co.kr。','account.delete.done':'账号已删除','account.delete.resume':'上次的账号删除没有完成。要继续删除吗?','account.delete.resumeGo':'继续删除','account.delete.resumeLater':'不删除',
+    'settings.deleteAccount':'删除账号','account.delete.title':'要删除账号吗?','account.delete.lead':'以下信息将立即删除,且无法恢复。为防意外保留的备份最多保存14天,之后会清除。','account.delete.itemOwned':'你创建的 {n} 个行程 — 日程、备注、支出和资料全部删除','account.delete.itemShared':'其中 {n} 个也会从共享成员那里消失','account.delete.itemJoined':'你参与的 {n} 个行程 — 退出行程,并删除你上传的资料和活动记录','account.delete.itemProfile':'头像、主题、语言设置及登录账号','account.delete.tip':'请先把需要的行程保存为 PDF。下一步会再次确认 Google 登录。','account.delete.agree':'我已了解,确认删除账号','account.delete.go':'删除账号','account.delete.reauthFail':'未完成身份确认,未删除任何内容。','account.delete.dataFail':'部分信息未能删除。请稍后重试,或发送邮件至 hello@pixelroom.co.kr。','account.delete.authFail':'行程信息已删除,但登录账号删除失败。请重新登录后再点一次删除,或发送邮件至 hello@pixelroom.co.kr。','account.delete.done':'账号已删除','account.delete.resume':'上次的账号删除没有完成。要继续删除吗?','account.delete.resumeGo':'继续删除','account.delete.resumeLater':'不删除',
     'settings.legal.terms':'服务条款','settings.legal.privacy':'隐私政策',
 
     'avatar.title':'选择头像','avatar.reset':'恢复默认（✈）',
@@ -1705,12 +1731,15 @@ const I18N = {
     'collab.join.noteText':'{name}加入了行程',
     'collab.members.title':'成员','collab.members.you':'我','collab.members.kick':'移除',
     'collab.members.leave':'退出行程','collab.members.leaveConfirm':'要退出该行程吗?',
-    'collab.members.kickConfirm':'要移除该成员吗?(对方如果再次获得邀请链接仍可重新加入)','collab.invite.copy':'📋 复制邀请链接','collab.invite.copied':'已复制','collab.invite.caveat':'知道此链接的任何人都可以随时加入。',
+    'collab.members.kickConfirm':'要移除该成员吗? 被移除的人无法再通过邀请链接加入,只有所有者可以重新邀请。之前发出的邀请链接也会失效。','collab.invite.copy':'📋 复制邀请链接','collab.invite.copied':'已复制','collab.invite.caveat':'知道此链接的人都可以加入。移除成员后链接会更换,请重新复制并发送。',
     'collab.members.kickConfirm2':'确定要移除吗?',
     'collab.lock.label':'锁定行程','collab.lock.lock':'锁定','collab.lock.unlock':'解除锁定','collab.lock.lockedNotice':'所有者已锁定此行程,仅可查看。','collab.lock.toggleFail':'更改锁定状态失败。','collab.lock.forcedView':'所有者已锁定行程 — 切换为查看模式。',
     'collab.members.leaveFail':'退出行程失败。','collab.members.kickFail':'移除成员失败。',
     'collab.members.kickNoteText':'已将{name}移出行程',
     'collab.memberLog.title':'成员活动记录',
+    'collab.join.denied':'无法通过此邀请链接加入。链接可能已更换,或您已被所有者移出该行程。请联系所有者。',
+    'collab.blocked.title':'已移除的人','collab.blocked.recall':'重新邀请','collab.blocked.recallConfirm':'要重新邀请{name}吗? 对方会立即恢复为该行程的成员。','collab.blocked.recallFail':'重新邀请失败。请稍后再试。','collab.blocked.recallNoteText':'已重新邀请{name}',
+    'account.suspended':'此账号已被停用。您仍可查看或退出行程并删除账号,但无法新建或编辑。如有疑问,请联系 hello@pixelroom.co.kr。','account.suspended.reason':'原因: {reason}',
 
     'share.defaultTitle':'我的旅行','share.notes':'备注','share.links':'参考链接',
     'share.expense':'支出记录','pdf.filename':'旅行行程','pdf.filenameFallback':'我的旅行',
@@ -1804,6 +1833,7 @@ function initFirebase(){
 /* ===== V2: PROFILE STORE ===== */
 let profile = { avatarId: 'default', tripOrder: [], theme: 'a', lang: curLang, wingingDate: '', wingingPicks: [] };
 let profileLoaded = false;
+let ownedTrips = [];       // 서버에 적힌 "내가 만든 여행" id — saveProfile 로는 건드리지 않는다
 function profileDoc(){ return fbDb.collection('users').doc(currentUser.uid); }
 async function loadProfile(){
   profileLoaded = false;
@@ -1817,6 +1847,7 @@ async function loadProfile(){
     wingingDate: typeof d.wingingDate === 'string' ? d.wingingDate : '',
     wingingPicks: Array.isArray(d.wingingPicks) ? d.wingingPicks.slice(0, 2) : [],
   };
+  ownedTrips = Array.isArray(d.ownedTrips) ? d.ownedTrips.slice() : [];
   applyTheme(profile.theme);
   setLang(profile.lang, true);   // silent = no save loop
   profileLoaded = true;
@@ -1831,6 +1862,22 @@ async function saveProfile(patch){
       wingingDate: profile.wingingDate, wingingPicks: profile.wingingPicks },
     { merge: true }
   );
+}
+/* ===== 정지된 계정 =====
+   운영자가 콘솔에서 suspended/{uid} 문서({ reason })를 만들면 보안 규칙이 새로 만들기·참여·수정을 바로 막는다.
+   보기·나가기·계정 삭제는 그대로 된다. 여기서는 이유를 알려 주고 수정 버튼을 잠그기만 한다. */
+let suspension = null;
+async function loadSuspension(){
+  suspension = null;
+  try{
+    const snap = await fbDb.collection('suspended').doc(currentUser.uid).get();
+    if(snap.exists) suspension = snap.data() || {};
+  }catch(e){ console.error('정지 여부 확인 실패(무시)', e); } // 못 읽어도 막는 일은 서버 규칙이 한다
+}
+function showSuspendedModal(){
+  const reason = suspension && typeof suspension.reason === 'string' && suspension.reason.trim();
+  v2ModalOpen(t('account.suspended') + (reason ? '\n\n' + t('account.suspended.reason', { reason }) : ''),
+    '<button class="v2-btn-solid" data-action="v2modal-close">' + t('common.confirm') + '</button>');
 }
 /* ===== V2: TRIP STORE ===== */
 let trips = [];            // 마지막 listTrips() 결과 (메타만)
@@ -1858,14 +1905,20 @@ async function listTrips(){
 }
 async function refreshTripList(){ trips = await listTrips(); return trips; }
 
-async function joinTrip(tripId){
-  const metaSnap = await tripMetaRef(tripId).get();
-  if(!metaSnap.exists){ alert(t('collab.join.notFound')); return; }
-  const meta = metaSnap.data();
-  if(!meta.members.includes(currentUser.uid)){
+async function joinTrip(tripId, code){
+  // 멤버가 아니면 여행 정보를 읽을 수도 없다. 그래서 먼저 읽지 않고, 링크의 코드를 적어 바로 참여를 요청한다.
+  // 코드가 맞는지, 강퇴된 사람인지는 보안 규칙이 정한다(firestore.rules 의 joins).
+  if(!trips.some(tr => tr.id === tripId)){
+    if(suspension){ showSuspendedModal(); return; }
+    if(!code){ alert(t('collab.join.denied')); return; }
     const patch = { members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) };
     patch['memberNames.' + currentUser.uid] = currentUser.displayName || '';
-    await tripMetaRef(tripId).update(patch);
+    patch['joinCodes.' + currentUser.uid] = code;
+    try{ await tripMetaRef(tripId).update(patch); }
+    catch(e){
+      if(e && (e.code === 'permission-denied' || e.code === 'not-found')){ alert(t('collab.join.denied')); return; }
+      throw e;
+    }
     await refreshTripList();
     try{
       // joinLogged 마커를 기록 추가보다 먼저 세운다 — 두 쓰기가 원자적이지 않으므로, 중간에
@@ -1885,19 +1938,19 @@ async function joinTrip(tripId){
 async function handleJoinRedirect(){
   if(!currentUser) return; // 로그인 전이면 쿼리 파라미터를 지우지 않고 둔다 — 로그인 완료 후 handleAuthChange 가 다시 호출할 때 재시도됨
   const params = new URLSearchParams(location.search);
-  const tripId = params.get('join');
+  const tripId = params.get('join'), code = params.get('code');
   if(!tripId) return;
   if(tripId.includes('/')){ history.replaceState(null, '', location.pathname); return; }
   history.replaceState(null, '', location.pathname);
-  try{ await joinTrip(tripId); }
+  try{ await joinTrip(tripId, code); }
   catch(e){ console.error('여행 참여 실패', e); alert(t('collab.join.fail')); }
 }
 
 async function loadTrip(tripId){
   // 메타·본문을 순차가 아니라 동시에 요청 — 고지연(해외) 환경에서 왕복 하나만큼 빨라진다.
   const [metaSnap, contentSnap] = await Promise.all([tripMetaRef(tripId).get(), tripContentRef(tripId).get()]);
-  if(!metaSnap.exists) throw new Error('trip 없음: ' + tripId);
-  if(!contentSnap.exists) throw new Error('trip content 없음: ' + tripId);
+  if(!metaSnap.exists) throw new Error('trip 없음');
+  if(!contentSnap.exists) throw new Error('trip content 없음');
   const meta = metaSnap.data();
   const st = contentDocToTripState(contentSnap.data());
   st.title = meta.title || '';
@@ -1937,18 +1990,20 @@ async function migrateLegacyTrips(){
       }
       // 첨부 복사는 메타/콘텐츠 존재 여부와 무관하게 매번 시도한다 — 이전 시도에서
       // 메타+콘텐츠는 성공했지만 첨부 복사 도중 실패했을 경우, 재시도 시에도 항상 시도해야
-      // 아래 정리 단계에서 옛 첨부가 영구 유실되지 않는다. set() 은 멱등적이라 이미 복사된
-      // 첨부를 다시 복사해도 무해하다.
+      // 아래 정리 단계에서 옛 첨부가 영구 유실되지 않는다. 이미 옮겨진 첨부는 건너뛴다 —
+      // 올린 사람 표시(uploaderUid)는 나중에 바꿀 수 없어서, 덮어쓰면 규칙이 거절할 수 있다.
       const attSnap = await legacyCol.doc(tripId).collection('att').get();
+      const copied = (await tripsCol().doc(tripId).collection('att').get()).docs.map(a => a.id);
       for(const a of attSnap.docs){
-        await tripsCol().doc(tripId).collection('att').doc(a.id).set(a.data());
+        if(copied.includes(a.id)) continue;
+        await tripsCol().doc(tripId).collection('att').doc(a.id).set(Object.assign({}, a.data(), { uploaderUid: currentUser.uid }));
       }
       // 여기 도달 = 새 구조(메타+콘텐츠)가 모두 존재하고 첨부도 모두 복사됨 → 옛 문서 정리
       const attSnap2 = await legacyCol.doc(tripId).collection('att').get();
       await Promise.all(attSnap2.docs.map(a => a.ref.delete()));
       await legacyCol.doc(tripId).delete();
     }catch(e){
-      console.error('여행 마이그레이션 실패(다음 로그인에 재시도)', tripId, e);
+      console.error('여행 마이그레이션 실패(다음 로그인에 재시도)', e);
     }
   }
 }
@@ -1982,26 +2037,45 @@ async function backfillMemberLogOnce(){
         await tripContentRef(trip.id).update(logPatch);
       }
       await tripMetaRef(trip.id).update({ memberLogBackfilled: true });
-    }catch(e){ console.error('멤버 로그 소급 적용 실패(무시)', trip.id, e); }
+    }catch(e){ console.error('멤버 로그 소급 적용 실패(무시)', e); }
   }
+}
+// 초대 링크에 붙는 코드. 여행 id 만으로는 못 들어오고, 이 코드까지 맞아야 보안 규칙이 참여를 받아 준다.
+// 강퇴할 때마다 새로 만들어서 그때까지 돌던 링크를 못 쓰게 한다.
+function newInviteCode(){
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  return Array.from(crypto.getRandomValues(new Uint32Array(20)), n => abc[n % abc.length]).join('');
+}
+// 내가 만든 여행 id 목록(users/{uid}.ownedTrips)을 실제 목록과 맞춘다. 서버가 여행 5개 제한을 이 목록으로 센다.
+// 보통은 만들고 지울 때 같이 바뀌므로 할 일이 없고, 이 기능 전에 만든 여행이 있을 때만 채운다.
+async function syncOwnedTrips(){
+  const mine = trips.filter(tr => tr.ownerUid === currentUser.uid).map(tr => tr.id);
+  if(mine.length === ownedTrips.length && mine.every(id => ownedTrips.includes(id))) return;
+  await profileDoc().set({ ownedTrips: mine }, { merge: true });
+  ownedTrips = mine;
 }
 async function createTrip(st){
   st = st || defaultState();
   const meta = deriveTripMeta(st);
   const tripId = tripsCol().doc().id; // 클라이언트에서 미리 ID 발급 — 메타+콘텐츠 두 문서에 같은 ID 사용
   const memberNames = {}; memberNames[currentUser.uid] = currentUser.displayName || '';
-  // 메타 먼저 커밋한 뒤 콘텐츠를 쓴다(순차) — Promise.all 로 동시에 보내면 보안 규칙의
-  // get(.../trips/tripId) 이 메타 문서가 아직 커밋되기 전에 평가돼 권한 거부가 날 수 있다.
-  await tripMetaRef(tripId).set({
+  // 메타와 "내가 만든 여행" 목록은 한 묶음으로 쓴다 — 규칙이 둘을 같이 보고 5개 제한을 센다.
+  // 콘텐츠는 그다음에 따로 쓴다 — 콘텐츠 규칙의 get(.../trips/tripId) 은 같은 묶음 안의 메타를 못 본다.
+  const batch = fbDb.batch();
+  batch.set(tripMetaRef(tripId), {
     ownerUid: currentUser.uid, members: [currentUser.uid], memberNames,
     title: meta.title, startDate: meta.startDate, endDate: meta.endDate, dayCount: meta.dayCount,
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(), inviteCode: newInviteCode(),
   });
-  await tripContentRef(tripId).set(tripStateToContentDoc(st));
+  batch.set(profileDoc(), { ownedTrips: firebase.firestore.FieldValue.arrayUnion(tripId) }, { merge: true });
+  await batch.commit();
+  ownedTrips = ownedTrips.concat(tripId);
   try{
+    await tripContentRef(tripId).set(tripStateToContentDoc(st));
     await saveProfile({ tripOrder: profile.tripOrder.concat(tripId) });
   }catch(e){
-    try{ await tripMetaRef(tripId).delete(); await tripContentRef(tripId).delete(); }catch(_){}
+    // 콘텐츠 삭제 규칙이 메타를 보므로 콘텐츠 → 메타 → 목록 순서로 되돌린다.
+    try{ await tripContentRef(tripId).delete(); await tripMetaRef(tripId).delete(); await dropOwnedTrip(tripId); }catch(_){}
     throw e;
   }
   // 방금 쓴 내용 그대로 마이페이지 목록에도 반영 — 여행을 열고 되돌아왔을 때
@@ -2013,6 +2087,10 @@ async function createTrip(st){
   return tripId;
 }
 
+async function dropOwnedTrip(tripId){
+  await profileDoc().set({ ownedTrips: firebase.firestore.FieldValue.arrayRemove(tripId) }, { merge: true });
+  ownedTrips = ownedTrips.filter(id => id !== tripId);
+}
 async function deleteTrip(tripId){
   // 소유자 확인을 가장 먼저 — UI 에서 ✕ 버튼을 숨기는 것만으로는 부족하다(방어적 이중화).
   // 아래 정리 순서상 owner 가 아닌 사람이 여기까지 오면 콘텐츠/첨부가 먼저 지워진 뒤
@@ -2036,6 +2114,7 @@ async function deleteTrip(tripId){
     await Promise.all(attSnap.docs.map(d => attRemove(tripId, d.id)));
   }catch(e){ console.error('첨부 정리 실패(무시)', e); }
   await tripMetaRef(tripId).delete();
+  await dropOwnedTrip(tripId); // 여행이 실제로 없어진 뒤에만 규칙이 목록에서 빼게 해 준다
   await saveProfile({ tripOrder: profile.tripOrder.filter(id => id !== tripId) });
 }
 
@@ -2110,6 +2189,7 @@ async function leaveTripForAccountDeletion(tripId, myUid){
   const patch = { members: firebase.firestore.FieldValue.arrayRemove(myUid) };
   patch['memberNames.' + myUid] = firebase.firestore.FieldValue.delete();
   patch['joinLogged.' + myUid] = firebase.firestore.FieldValue.delete();
+  patch['joinCodes.' + myUid] = firebase.firestore.FieldValue.delete();
   await tripMetaRef(tripId).update(patch);
 }
 async function deleteAccountData(myUid){
@@ -2193,6 +2273,7 @@ async function deleteAccount(){
     catch(e){ console.error('계정 데이터 삭제 실패', e); alert(t('account.delete.dataFail')); return; }
     // 3) 기기 정리 + Auth 사용자 삭제 (onAuthStateChanged(null) → 표지 화면)
     cacheClear();
+    unsavedClearAll();
     warmCacheClearAll();
     try{ await user.delete(); }
     catch(e){
@@ -2262,13 +2343,24 @@ async function openMembersModal(){
   if(!metaSnap.exists){ document.getElementById('v2Modal').hidden = true; alert(t('collab.join.notFound')); return; }
   const meta = metaSnap.data();
   const isOwner = meta.ownerUid === currentUser.uid;
-  const inviteUrl = location.origin + location.pathname + '?join=' + currentTripId;
+  if(!meta.inviteCode){
+    // 초대 코드가 생기기 전에 만든 여행 — 처음 이 창을 연 멤버가 만든다. 동시에 만들었으면 먼저 된 쪽을 쓴다.
+    const code = newInviteCode();
+    try{ await tripMetaRef(currentTripId).update({ inviteCode: code }); meta.inviteCode = code; }
+    catch(e){ meta.inviteCode = ((await tripMetaRef(currentTripId).get()).data() || {}).inviteCode; }
+  }
+  const inviteUrl = meta.inviteCode ? location.origin + location.pathname + '?join=' + currentTripId + '&code=' + meta.inviteCode : '';
   const rows = meta.members.map(memberUid => {
     const name = (meta.memberNames && meta.memberNames[memberUid]) || memberUid;
     const isSelf = memberUid === currentUser.uid;
     const kickBtn = (isOwner && !isSelf) ? `<button class="member-kick-btn" data-action="kick-member" data-uid="${escapeAttr(memberUid)}" data-name="${escapeAttr(name)}">${t('collab.members.kick')}</button>` : '';
     return `<div class="member-row"><span class="member-name">${escapeHTML(name)}${isSelf ? ' (' + t('collab.members.you') + ')' : ''}</span>${kickBtn}</div>`;
   }).join('');
+  const blocked = Object.entries((isOwner && meta.blocked) || {});
+  const blockedSection = blocked.length
+    ? `<div class="blocked-list"><div class="blocked-title">${t('collab.blocked.title')}</div>` + blocked.map(([bUid, name]) =>
+        `<div class="member-row"><span class="member-name">${escapeHTML(name || bUid)}</span><button class="member-kick-btn" data-action="recall-member" data-uid="${escapeAttr(bUid)}" data-name="${escapeAttr(name || bUid)}">${t('collab.blocked.recall')}</button></div>`).join('') + '</div>'
+    : '';
   const leaveBtn = isOwner ? '' : `<button data-action="leave-trip" class="v2-btn-ghost">${t('collab.members.leave')}</button>`;
   const lockRow = isOwner
     ? `<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
@@ -2279,9 +2371,11 @@ async function openMembersModal(){
   document.getElementById('v2ModalBody').innerHTML =
     `<div style="font-weight:700;font-size:13px;margin-bottom:8px">${t('collab.members.title')}</div>` +
     `<div class="member-list">${rows}</div>` +
-    `<button class="v2-btn-ghost invite-copy-btn" data-action="copy-invite" data-invite-url="${escapeAttr(inviteUrl)}">${t('collab.invite.copy')}</button>` +
-    `<div style="margin-top:4px;font-size:11px;color:var(--ink-faint)">${t('collab.invite.caveat')}</div>` +
-    lockRow;
+    (inviteUrl
+      ? `<button class="v2-btn-ghost invite-copy-btn" data-action="copy-invite" data-invite-url="${escapeAttr(inviteUrl)}">${t('collab.invite.copy')}</button>` +
+        `<div style="margin-top:4px;font-size:11px;color:var(--ink-faint)">${t('collab.invite.caveat')}</div>`
+      : '') +
+    lockRow + blockedSection;
   document.getElementById('v2ModalActions').innerHTML =
     `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${leaveBtn}`;
   document.getElementById('v2Modal').hidden = false;
@@ -2302,38 +2396,67 @@ async function toggleTripLock(){
 }
 async function leaveTrip(){
   if(!confirm(t('collab.members.leaveConfirm'))) return;
+  // 나가는 순간 실시간 구독은 권한 거부로 끊긴다 — 강퇴로 오해해 안내가 뜨지 않게 먼저 끊는다.
+  unsubscribeTripContent();
+  unsubscribeTripMeta();
   try{
     const patch = { members: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) };
     patch['memberNames.' + currentUser.uid] = firebase.firestore.FieldValue.delete();
+    patch['joinCodes.' + currentUser.uid] = firebase.firestore.FieldValue.delete();
     await tripMetaRef(currentTripId).update(patch);
-  }catch(e){ console.error('여행 나가기 실패', e); alert(t('collab.members.leaveFail')); return; }
+  }catch(e){
+    console.error('여행 나가기 실패', e);
+    subscribeTripContent(currentTripId);
+    subscribeTripMeta(currentTripId);
+    alert(t('collab.members.leaveFail'));
+    return;
+  }
   document.getElementById('v2Modal').hidden = true;
-  unsubscribeTripContent();
-  unsubscribeTripMeta();
   warmCacheEvict(currentTripId); // 나간 여행의 전문을 기기에 남기지 않는다
   const c = cacheRead();
   if(c && c.tripId === currentTripId) cacheClear();
+  unsavedDrop(currentTripId);
   currentTripId = null;
   await refreshTripList();
   renderMypage();
   showScreen('mypage');
 }
+async function addMemberLog(type, targetUid, name){
+  try{
+    const logId = uid();
+    await tripContentRef(currentTripId).update({
+      ['memberLog.' + logId]: { type, uid: targetUid, name: name || '' },
+      memberLogOrder: firebase.firestore.FieldValue.arrayUnion(logId),
+    });
+  }catch(e){ console.error('멤버 기록 추가 실패(무시)', e); }
+}
+// 강퇴 — 내보낸 사람을 blocked 에 적고 초대 코드를 새로 만든다. 셋을 한 번에 쓰지 않으면 보안 규칙이 거절한다.
 async function kickMember(targetUid, targetName){
   if(!confirm(t('collab.members.kickConfirm'))) return;
   if(!confirm(t('collab.members.kickConfirm2'))) return;
+  const gone = firebase.firestore.FieldValue.delete();
   try{
-    const patch = { members: firebase.firestore.FieldValue.arrayRemove(targetUid) };
-    patch['memberNames.' + targetUid] = firebase.firestore.FieldValue.delete();
-    await tripMetaRef(currentTripId).update(patch);
-    try{
-      const logId = uid();
-      await tripContentRef(currentTripId).update({
-        ['memberLog.' + logId]: { type: 'kick', uid: targetUid, name: targetName || '' },
-        memberLogOrder: firebase.firestore.FieldValue.arrayUnion(logId),
-      });
-    }catch(e){ console.error('내보내기 기록 추가 실패(무시)', e); }
+    await tripMetaRef(currentTripId).update({
+      members: firebase.firestore.FieldValue.arrayRemove(targetUid),
+      ['memberNames.' + targetUid]: gone, ['joinLogged.' + targetUid]: gone, ['joinCodes.' + targetUid]: gone,
+      ['blocked.' + targetUid]: targetName || '',
+      inviteCode: newInviteCode(),
+    });
   }catch(e){ console.error('멤버 내보내기 실패', e); alert(t('collab.members.kickFail')); return; }
+  await addMemberLog('kick', targetUid, targetName);
   await openMembersModal(); // 목록 갱신
+}
+// 다시 부르기 — 방장만. 바로 멤버로 돌아온다(새 초대 링크를 보내지 않아도 된다).
+async function recallMember(targetUid, targetName){
+  if(!confirm(t('collab.blocked.recallConfirm', { name: targetName }))) return;
+  try{
+    await tripMetaRef(currentTripId).update({
+      members: firebase.firestore.FieldValue.arrayUnion(targetUid),
+      ['memberNames.' + targetUid]: targetName || '', ['blocked.' + targetUid]: firebase.firestore.FieldValue.delete(),
+    });
+  }catch(e){ console.error('다시 부르기 실패', e); alert(t('collab.blocked.recallFail')); return; }
+  await addMemberLog('recall', targetUid, targetName);
+  await openMembersModal();
 }
 
 const ICON_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -2448,6 +2571,7 @@ function showLimitModal(){
   );
 }
 async function handleNewTrip(){
+  if(suspension){ showSuspendedModal(); return; }
   if(trips.filter(tr => tr.ownerUid === currentUser.uid).length >= 5){ showLimitModal(); return; }
   document.getElementById('mpNewBtn').disabled = true;
   await withBusy((async () => {
@@ -2480,6 +2604,7 @@ async function confirmDeleteTrip(tripId){
   profile.tripOrder = profile.tripOrder.filter(id => id !== tripId);
   const c = cacheRead();
   if(c && c.tripId === tripId) cacheClear();
+  unsavedDrop(tripId);
   warmCacheEvict(tripId);
   renderMypage();
   try{
@@ -2540,9 +2665,8 @@ async function flushCloud(){
   if(pendingContentPatchTripId && pendingContentPatchTripId !== tid){
     // 다른 여행을 열어둔 사이 쌓인 패치 — 지금 여행에 잘못 적용하면 데이터가 뒤섞이므로 폐기.
     // (실제로는 queuePatch 자체가 태그 변경 시점에 먼저 폐기하므로 이 분기는 거의 도달하지
-    // 않는 이중 안전장치다.) 주의: 폐기된 패치는 복구되지 않는다 — 로컬 캐시는 슬롯 하나뿐이라
-    // openTrip 이 새 여행을 열 때 이전 여행의 dirty 캐시를 덮어써버린다. 유실 위험은 낮음
-    // (queuePatch 쪽 폐기가 대부분의 실제 경로를 먼저 막음) 이지만 완전한 안전망은 아니다.
+    // 않는 이중 안전장치다.) 이전 여행의 내용 전체는 새 여행을 열 때 UNSAVED_KEY 로 옮겨져 있어
+    // 그 여행을 다시 열면 되살아난다.
     pendingContentPatch = {};
     pendingContentPatchTripId = null;
   }
@@ -2564,6 +2688,7 @@ async function flushCloud(){
     await Promise.all(writes);
     const c = cacheRead();
     if(c && c.tripId === tid) cacheWrite(tid, state, false);
+    unsavedDrop(tid);           // 다른 여행으로 넘어간 뒤 뒤늦게 저장이 끝난 경우
     if(currentTripId === tid) warmCacheWrite(tid, state);
     stopUnsyncedTicker();       // Task 16(기존)
   }catch(e){
@@ -2614,8 +2739,9 @@ function openTripWithState(tripId, st, needsPush){
 async function openTrip(tripId){
   const cached = cacheRead();
   let st, needsPush = false, fromWarm = false;
-  if(cached && cached.tripId === tripId && cached.dirty){
-    try{ st = JSON.parse(cached.data); needsPush = true; }
+  const unsaved = (cached && cached.tripId === tripId && cached.dirty) ? cached.data : unsavedLoad()[tripId];
+  if(unsaved){
+    try{ st = JSON.parse(unsaved); needsPush = true; }
     catch(e){ st = null; }
   }
   if(!st){
@@ -2627,6 +2753,7 @@ async function openTrip(tripId){
     catch(e){ console.error('여행 열기 실패', e); alert(t('alert.tripOpenFail')); return; }
   }
   openTripWithState(tripId, st, needsPush);
+  unsavedDrop(tripId); // 되살린 내용은 이제 현재 자리(LOCAL_KEY)에 저장 안 됨 표시로 들어 있다
   warmOpenTripId = fromWarm ? tripId : null;
   warmMetaPendingTripId = fromWarm ? tripId : null;
   refreshWarmSyncUI();
@@ -2658,7 +2785,7 @@ function goBackToMypage(){
   showScreen('mypage');
   forceFlush().catch(e => console.error('플러시 실패(무시)', e));   // 실제 저장만 백그라운드
 }
-// 저장본으로 열었는데 서버 확인 결과 그 여행이 없어졌거나(삭제) 권한이 없어진(내보내짐) 경우.
+// 서버 확인 결과 그 여행이 없어졌거나(삭제) 권한이 없어진(내보내짐) 경우.
 // 낡은 저장본·대기 중 패치를 모두 버리고 마이페이지로 돌려보낸다(flush 하지 않음 — 쓸 곳이 없다).
 function abandonWarmOpen(tripId){
   warmOpenTripId = null;
@@ -2672,6 +2799,7 @@ function abandonWarmOpen(tripId){
   warmCacheEvict(tripId);
   const c = cacheRead();
   if(c && c.tripId === tripId) cacheClear();
+  unsavedDrop(tripId);
   currentTripId = null;
   document.body.classList.remove('warm-syncing');
   trips = trips.filter(x => x.id !== tripId);
@@ -2689,9 +2817,10 @@ async function handleAuthChange(user){
     showBusy(opening);
     try{
       try{
-        await loadProfile();
+        await Promise.all([loadProfile(), loadSuspension()]);
         await migrateLegacyTrips().catch(e => console.error('마이그레이션 전체 실패(무시)', e));
         await refreshTripList();
+        await syncOwnedTrips().catch(e => console.error('내 여행 목록 맞추기 실패(무시, 다음 로그인에 재시도)', e));
         await backfillMemberLogOnce().catch(e => console.error('멤버 로그 소급 적용 전체 실패(무시)', e));
       }catch(e){
         console.error('프로필/여행 로드 실패', e);
@@ -2704,6 +2833,7 @@ async function handleAuthChange(user){
       }
       renderMypage();
       showScreen('mypage');
+      if(suspension) showSuspendedModal();
       maybeResumeAccountDeletion();
     }finally{ hideBusy(); }
   } else {
@@ -2718,11 +2848,12 @@ function loginWithGoogle(){
   initFirebase();
   const provider = new firebase.auth.GoogleAuthProvider();
   return fbAuth.signInWithPopup(provider).catch(e => {
-    alert(t('alert.loginFail') + e.message);
+    alert(e && e.code === 'auth/user-disabled' ? t('account.suspended') : t('alert.loginFail') + e.message);
   });
 }
 function logoutUser(){
   cacheClear();                 // 공용 기기: 로컬에 남는 여행 전문 캐시 제거
+  unsavedClearAll();
   warmCacheClearAll();
   if(fbAuth) fbAuth.signOut();
 }
@@ -3096,7 +3227,7 @@ function renderNotes(){
   renderMemberLog();
 }
 function memberLogHTML(entry){
-  const key = entry.type === 'kick' ? 'collab.members.kickNoteText' : 'collab.join.noteText';
+  const key = { kick: 'collab.members.kickNoteText', recall: 'collab.blocked.recallNoteText' }[entry.type] || 'collab.join.noteText';
   const text = t(key, { name: entry.name || entry.uid || '' });
   const isOwner = !!(currentUser && state.ownerUid && currentUser.uid === state.ownerUid);
   const delBtn = isOwner
@@ -3724,6 +3855,7 @@ function applyModeLock(){
   document.querySelectorAll('[data-scope]').forEach(el => { el.disabled = locked; });
 }
 function setMode(mode){
+  if(suspension && mode === 'edit') mode = 'view'; // 정지된 계정은 보기만
   currentMode = mode;
   document.body.classList.remove('mode-edit','mode-view');
   document.body.classList.add('mode-' + mode);
@@ -4028,6 +4160,7 @@ document.addEventListener('click', e => {
   else if(a === 'open-members') withBusy(openMembersModal());
   else if(a === 'leave-trip') withBusy(leaveTrip());
   else if(a === 'kick-member') withBusy(kickMember(btn.dataset.uid, btn.dataset.name));
+  else if(a === 'recall-member') withBusy(recallMember(btn.dataset.uid, btn.dataset.name));
   else if(a === 'toggle-lock') withBusy(toggleTripLock());
   else if(a === 'copy-invite') copyInviteLink(btn.dataset.inviteUrl);
   else if(a === 'note-del-item') noteDelItem(btn.dataset.noteId, btn.dataset.itemId);

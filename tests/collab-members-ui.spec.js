@@ -1,4 +1,5 @@
 const { test, expect } = require('./support/fixtures');
+const { invitePath } = require('./support/invite');
 
 test('멤버 관리 모달에 초대 링크(복사 버튼)와 멤버 목록(이름)이 뜨고, owner 는 자기 자신에게 내보내기 버튼이 없다', async ({ page }) => {
   await page.goto('/');
@@ -246,7 +247,7 @@ test('멤버 활동 기록은 오너에게만 삭제 버튼이 보이고, 삭제
   const tripId = await page.evaluate(() => createTrip());
   await page.evaluate(() => window.__test.signOut());
   await page.evaluate(() => window.__test.signIn({ uid: 'u2', displayName: '멤버2', email: 'u2@example.com' }));
-  await page.goto('/?join=' + tripId); // u2 참여 → memberLog 1건 생성
+  await page.goto(await invitePath(page, tripId)); // u2 참여 → memberLog 1건 생성
   await page.waitForTimeout(50);
 
   // 비오너(u2) 화면에는 삭제 버튼이 없어야 한다

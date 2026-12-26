@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "test:rules": "firebase emulators:exec --project travel-template-rules-test \"node rules-tests/firestore.rules.test.js\"",
+    "test:rules": "firebase emulators:exec --project travel-template-rules-test \"node rules-tests/firestore.rules.test.js && node rules-tests/trips.rules.test.js\"",
     "serve": "serve -l 5199 ."
   },
   "devDependencies": {

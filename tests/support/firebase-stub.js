@@ -43,6 +43,11 @@
     }
   }
 
+  const deniedWritePaths = new Set(); // denyRead 와 같은 뜻의 쓰기판 — update/set 을 permission-denied 로 거부.
+  const checkWrite = (path) => {
+    if (offline) throw new Error('offline');
+    if (deniedWritePaths.has(path)) { const e = new Error('permission-denied'); e.code = 'permission-denied'; throw e; }
+  };
   const deniedReadPaths = new Set(); // 스텁은 보안 규칙을 전혀 모델링하지 않으므로, 개별 경로의
   // get() 을 실제 Firestore 의 permission-denied 처럼 거부하도록 테스트가 명시적으로 지정할 수
   // 있게 하는 훅. window.__test.denyRead(path)/allowRead(path) 로 조작한다.
@@ -101,13 +106,19 @@
         return { exists: !!d, id: path.split('/').pop(), data: () => snapshot };
       },
       async set(v, opts) {
-        if (offline) throw new Error('offline');
-        store[path] = opts && opts.merge ? Object.assign({}, store[path] || {}, clone(v)) : clone(v);
+        checkWrite(path);
+        // 실제 SDK 처럼 최상위 arrayUnion/arrayRemove/delete 표시를 풀어서 넣는다.
+        const next = opts && opts.merge ? Object.assign({}, store[path] || {}) : {};
+        Object.keys(v).forEach((k) => {
+          if (isArrayUnion(v[k]) || isArrayRemove(v[k]) || isDelete(v[k])) setDeep(next, k, v[k]);
+          else next[k] = clone(v[k]);
+        });
+        store[path] = next;
         persist();
         notify(path);
       },
       async update(v) {
-        if (offline) throw new Error('offline');
+        checkWrite(path);
         const target = store[path] || (store[path] = {});
         Object.keys(v).forEach(dotPath => setDeep(target, dotPath, v[dotPath]));
         persist();
@@ -234,7 +245,18 @@
       return u;
     },
   };
-  const fakeDb = { collection: (p) => collRef(p), doc: (p) => docRef(p) };
+  // batch: 실제처럼 하나라도 거부되면 아무것도 쓰지 않는다.
+  const batch = () => {
+    const ops = [];
+    const b = {
+      set(ref, v, opts) { ops.push([ref, () => ref.set(v, opts)]); return b; },
+      update(ref, v) { ops.push([ref, () => ref.update(v)]); return b; },
+      delete(ref) { ops.push([ref, () => ref.delete()]); return b; },
+      async commit() { ops.forEach(([ref]) => checkWrite(ref.path)); for (const [, run] of ops) await run(); },
+    };
+    return b;
+  };
+  const fakeDb = { collection: (p) => collRef(p), doc: (p) => docRef(p), batch };
   window.firebase = { initializeApp() {}, auth: () => fakeAuth, firestore: () => fakeDb };
   window.firebase.auth.GoogleAuthProvider = function () {};
   window.firebase.firestore.FieldValue = {
@@ -253,6 +275,8 @@
     setReadDelay(path, ms) { readDelays[path] = ms; try { sessionStorage.setItem(DELAY_SS_KEY, JSON.stringify(readDelays)); } catch (e) {} },
     setSnapshotFromCache(v) { snapshotFromCache = !!v; },
     allowRead(path) { deniedReadPaths.delete(path); },
+    denyWrite(path) { deniedWritePaths.add(path); },
+    allowWrite(path) { deniedWritePaths.delete(path); },
     seed(path, obj) { store[path] = clone(obj); persist(); },
     seedTrip(tripId, oldFields) {
       store['trips/' + tripId] = clone({

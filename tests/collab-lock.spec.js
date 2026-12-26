@@ -116,5 +116,5 @@ test('openMembersModal: owner 에게는 잠금 토글 버튼과 상태별 라벨
   await page.click('#tripMembersBtn');
   html = await page.locator('#v2ModalBody').innerHTML();
   expect(html).not.toContain('data-action="toggle-lock"');
-  expect(html).toContain('오너가 이 여행을 잠갔어요');
+  expect(html).toContain('방장이 이 여행을 잠갔어요');
 });

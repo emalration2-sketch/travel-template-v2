@@ -241,7 +241,7 @@ test('I6: onSnapshot 에러가 나면 리스너를 정리하고 미동기화 표
     subscribeTripContent(id);
     await new Promise(res => setTimeout(res, 0));   // 초기 스냅샷 소진
     const dayId = state.days[0].id, itemId = state.days[0].items[0].id;
-    const fired = window.__test.triggerSnapshotError('trips/' + id + '/content/main', 'permission-denied');
+    const fired = window.__test.triggerSnapshotError('trips/' + id + '/content/main', 'unavailable'); // 권한 거부는 여행에서 나가는 경우라 kick-block.spec.js 에서 본다
     const statusAfterError = document.getElementById('syncStatus').textContent;
     const unsubCleared = tripContentUnsub === null;
     // 리스너가 끊겼으므로 이후 원격 변경은 state 에 반영되지 않아야 한다

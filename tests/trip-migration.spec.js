@@ -124,7 +124,8 @@ test('첨부 복사가 일부만 끝난 상태(메타/콘텐츠는 이미 생성
   expect(result.a1Exists).toBe(true);
   expect(result.a1Data).toEqual({ name: 'a1.png', bytes: 'AAA' });
   expect(result.a2Exists).toBe(true);
-  expect(result.a2Data).toEqual({ name: 'a2.png', bytes: 'BBB' });
+  // 새로 복사한 첨부에는 올린 사람 표시가 붙는다(보안 규칙이 요구한다). 이미 복사돼 있던 a1 은 건드리지 않는다.
+  expect(result.a2Data).toEqual({ name: 'a2.png', bytes: 'BBB', uploaderUid: 'u1' });
   // 옛 문서/첨부는 모두 정리됨
   expect(result.oldDocExists).toBe(false);
   expect(result.oldA1Exists).toBe(false);
