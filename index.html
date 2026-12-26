@@ -1824,9 +1824,11 @@ function initFirebase(){
   // 로그만 쌓인다). Firebase 가 reCAPTCHA 클래식 등록을 막고 Fraud Defense(reCAPTCHA Enterprise)
   // 로 전환했기 때문에 ReCaptchaEnterpriseProvider 로 감싼다. APP_CHECK_SITE_KEY 는
   // Google Cloud Console > Fraud Defense 에서 발급한 Enterprise 키로 교체.
+  // 두 번째 값 false = 자동 갱신 끔. 토큰을 새로 받을 때마다 reCAPTCHA 횟수(월 무료 한도 뒤 유료)가 세어지므로,
+  // 서버에 실제로 요청할 때만 받는다. 받은 토큰은 기기에 저장돼 유효 시간(콘솔의 TTL) 동안 다시 쓰인다.
   try{
     if(firebase.appCheck && APP_CHECK_SITE_KEY && APP_CHECK_SITE_KEY !== 'YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY'){
-      firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), true);
+      firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), false);
     }
   }catch(e){ console.error('App Check 초기화 실패', e); }
 }

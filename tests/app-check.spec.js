@@ -16,5 +16,5 @@ test('App Check: 실제 Enterprise 사이트 키로 ReCaptchaEnterpriseProvider 
   const calls = await page.evaluate(() => window.__appCheckActivateCalls.map(c => ({ key: c.provider && c.provider.key, auto: c.auto, isProvider: c.provider instanceof window.__fakeAppCheck.ReCaptchaEnterpriseProvider })));
   const siteKey = await page.evaluate(() => APP_CHECK_SITE_KEY);
   expect(siteKey).not.toBe('YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY'); // 플레이스홀더로 되돌아가지 않았는지 회귀 확인
-  expect(calls).toEqual([{ key: siteKey, auto: true, isProvider: true }]);
+  expect(calls).toEqual([{ key: siteKey, auto: false, isProvider: true }]);
 });
