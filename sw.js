@@ -4,7 +4,7 @@
    앱 셸을 바꿔 배포할 때 CACHE 이름의 날짜를 올리면 옛 캐시가 지워진다. */
 const CACHE = 'tt-shell-2026-12-27f';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'pixelroom-logo.js',
-  'sky/words.js', 'sky/cities.js', 'sky/stories.js', 'sky/kuri.js', 'sky/faces.js', 'sky/kuri-talk.js', 'sky/album.js', 'sky/trip.js', 'sky/trip-tabs.js', 'sky/dates.js', 'sky/settle.js', 'sky/trip-windows.js', 'sky/trip.css', 'sky/ad.js', 'sky/daily.js', 'sky/winging.js', 'sky/sky.js', 'sky/sky.css', 'sky/clouds.webp'];
+  'sky/words.js', 'sky/cities.js', 'sky/stories.js', 'sky/kuri.js', 'sky/faces.js', 'sky/kuri-talk.js', 'sky/album.js', 'sky/trip.js', 'sky/trip-tabs.js', 'sky/dates.js', 'sky/settle.js', 'sky/trip-windows.js', 'sky/asks.js', 'sky/trip.css', 'sky/ad.js', 'sky/daily.js', 'sky/winging.js', 'sky/sky.js', 'sky/sky.css', 'sky/clouds.webp'];
 // 도시 하늘과 풍경 그림은 바뀌지 않는다 — 한 번 받은 것은 다시 받지 않는다(그림을 고치면 이 이름의 숫자를 올린다).
 const PICS = 'tt-pics-2';
 

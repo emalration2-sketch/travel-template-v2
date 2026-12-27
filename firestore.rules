@@ -161,6 +161,40 @@ service cloud.firestore {
         allow delete: if request.auth != null
           && request.auth.uid == get(/databases/$(database)/documents/trips/$(tripId)).data.ownerUid;
       }
+      // 일행 질문. asks/who 에는 누가 어느 질문에 언제 답했는지만 있고(글은 없다), 답은 asks/{질문}/by/{uid} 에 따로 둔다.
+      // 내 답을 적은 사람만 같은 질문의 다른 답을 읽을 수 있다. 화면에서만 가리는 것이 아니라 여기서 막는다.
+      function askTrip() { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
+      function inTrip() { return signedIn() && me() in askTrip().members; }
+      match /asks/who {
+        function whoOk() {
+          let d = request.resource.data;
+          let before = resource == null ? {} : resource.data;
+          let q = d.last;
+          let m = d.get(q, {}).diff(before.get(q, {}));
+          let mine = /databases/$(database)/documents/trips/$(tripId)/asks/$(q)/by/$(request.auth.uid);
+          return q is string && q.matches('^[boa][0-9][0-9]$')
+            && d.diff(before).affectedKeys().hasOnly([q, 'last'])
+            && ((m.affectedKeys().hasOnly([me()])
+                  && (me() in d.get(q, {})
+                      ? (notSuspended() && d[q][me()] is string && d[q][me()].matches('^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$') && existsAfter(mine))
+                      : !existsAfter(mine)))
+                // 방장은 내보낸 사람의 답을 치울 수 있다. 더하거나 바꾸지는 못한다.
+                || (me() == askTrip().ownerUid && m.addedKeys().size() == 0 && m.changedKeys().size() == 0));
+        }
+        allow read: if inTrip();
+        allow create, update: if inTrip() && whoOk();
+        allow delete: if signedIn() && me() == askTrip().ownerUid;
+      }
+      match /asks/{q}/by/{uid} {
+        function iAnswered() { return exists(/databases/$(database)/documents/trips/$(tripId)/asks/$(q)/by/$(request.auth.uid)); }
+        allow read: if inTrip() && (iAnswered() || uid == me());
+        allow create, update: if inTrip() && uid == me() && notSuspended()
+          && q.matches('^[boa][0-9][0-9]$')
+          && request.resource.data.keys().hasOnly(['t'])
+          && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 120;
+        allow delete: if inTrip() && (uid == me() || me() == askTrip().ownerUid);
+      }
+
       match /att/{attId} {
         function tripDoc() { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
         // 잠긴 여행에서는 방장만 첨부를 올리고 고친다. 내가 올린 것은 잠겨 있어도 내가 지울 수 있다(계정 삭제에 필요).

@@ -244,14 +244,16 @@ matchMedia('(orientation: portrait)').addEventListener('change', () => { clearTi
 window.addEventListener('load', () => document.fonts.ready.then(() => { if(currentScreen === 'editor'){ growNoteAreas(); fitSchedTail(); } }));   // 글꼴이 늦게 오면 줄 수가 달라진다
 
 let currentEditorTab = 'schedule';
+const tabInView = b => { const box = b.parentElement; box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; };   // 글자를 크게 하면 탭 줄이 옆으로 넘친다
 function showEditorTab(name){
   currentEditorTab = name;
   document.body.dataset.etab = name;
   document.querySelectorAll('[id^="editView-"]').forEach(v => { v.hidden = v.id !== 'editView-' + name; });
-  document.querySelectorAll('#editTabs .tab').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('active', on); if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('#editTabs .tab').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('active', on); if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); if(on) tabInView(b); });
   const past = sheetTop() - barH();
   if(currentScreen === 'editor' && past < 0) window.scrollTo(0, window.scrollY + past);   // 내려가 있었으면 새 칸의 처음부터. 탭 줄은 제자리에 있다
   if(name === 'winging') renderWinging(true);
+  if(name === 'asks'){ ask.more = ask.all = false; renderAsks(); }
   if(name === 'materials') ensureAttachmentsLoaded();
   growNoteAreas();
   fitSchedTail();

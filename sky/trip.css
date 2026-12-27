@@ -100,8 +100,11 @@ body:not(.mode-edit) .chip:not(:nth-last-child(2))::after{content:",";}
 nav.tabs{position:sticky; top:var(--bar-h); z-index:50; background:var(--paper); border-radius:20px 20px 0 0;}
 nav.tabs.stuck{border-radius:0;}
 body:not([data-etab="schedule"]) nav.tabs.stuck, nav.tabs.stuck ~ #editView-schedule .day-rail{box-shadow:0 1px 0 var(--line);}
-#editTabs{display:flex; justify-content:space-between; max-width:640px; margin:0 auto; padding:2px 14px 0;}
+#editTabs{display:flex; justify-content:space-between; max-width:640px; margin:0 auto; padding:2px 14px 0; overflow-x:auto; scrollbar-width:none;}
+#editTabs::-webkit-scrollbar{display:none;}
 .tab{flex:none; min-height:42px; padding:0 8px; border:none; background:none; color:var(--ink-faint); font-size:calc(15.5*var(--u)); white-space:nowrap; cursor:pointer;}
+.tab.dot{position:relative;}
+.tab.dot::after{content:''; position:absolute; top:7px; right:2px; width:6px; height:6px; border-radius:50%; background:var(--teal);}
 .tab.active{color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--teal); text-decoration-thickness:2px; text-underline-offset:7px;}
 @media (min-width:600px){#editTabs{justify-content:flex-start; gap:16px;}}
 @media (max-width:350px){#editTabs{padding:2px 6px 0;} .tab{padding:0 4px; font-size:min(15*var(--u),16px);}}
@@ -126,7 +129,7 @@ body:not([data-etab="schedule"]) nav.tabs.stuck, nav.tabs.stuck ~ #editView-sche
 .mode-seg-opt[data-mode="edit"][aria-pressed="true"]{background:var(--glow); color:var(--on-glow);}
 .mode-seg-opt:disabled{opacity:.5; cursor:default;}
 .sync-status:not(:empty) + .mode-seg{margin-left:4px;}
-body[data-etab="winging"] .mode-seg{visibility:hidden;} /* 즉흥에는 고칠 것이 없다 */
+body:is([data-etab="winging"],[data-etab="asks"]) .mode-seg{visibility:hidden;} /* 즉흥과 질문에는 고칠 것이 없다 */
 
 /* ---------- 일정 ---------- */
 #editView-schedule{overflow-x:clip;}
@@ -346,10 +349,30 @@ body:not(.mode-edit) .att-name:placeholder-shown{display:none;}
 .wing-acts .glow-btn:disabled{background:var(--paper-2); color:var(--ink-soft); cursor:default;}
 .wing-reroll{min-height:44px; padding:0; border:none; background:none; color:var(--teal); font-size:calc(15.5*var(--u)); text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
 
+/* ---------- 일행 질문 ---------- 물음은 크게, 답은 이름 옆에 */
+.ask-body{padding:10px 22px 90px;}
+.ask-body .pane-tip{margin:0 0 4px; font-size:calc(14.5*var(--u)); line-height:1.5;}
+.ask-card{padding:16px 0 15px; border-bottom:1px solid var(--line);}
+.ask-card h3{margin:0 0 8px; font-family:var(--display); font-weight:400; font-size:calc(18.5*var(--u)); line-height:1.45; text-wrap:pretty;}
+.ask-note{margin:0 0 6px; font-size:calc(14*var(--u)); line-height:1.5; color:var(--ink-soft); overflow-wrap:anywhere;}
+.ask-row{display:flex; align-items:center; gap:12px;}
+.ask-row input{flex:1; min-width:0; min-height:46px; padding:6px 0; border:none; border-bottom:1px solid var(--line); border-radius:0; background:none; color:var(--ink); font-size:max(16px,calc(16*var(--u)));}
+.ask-row .glow-btn{flex:none;}
+.ask-card dl{margin:0;}
+.ask-card dl > div{display:flex; gap:14px; padding:3px 0; font-size:calc(16*var(--u)); line-height:1.5;}
+.ask-card dt{flex:none; width:4.6em; color:var(--ink-soft); font-size:calc(14.5*var(--u)); line-height:1.66; overflow-wrap:anywhere;}
+.ask-card dd{flex:1; min-width:0; margin:0; overflow-wrap:anywhere;}
+.ask-card dl + .ask-note, .ask-note + .ask-note{margin:6px 0 0;}
+.ask-fix{min-height:32px; margin:-6px 0; padding:0 4px; border:none; background:none; color:var(--ink-soft); font-size:calc(13.5*var(--u)); text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
+#askMore:not(:empty){padding:14px 0 0;}
+#askMore p, .ask-solo p{margin:0; font-size:calc(14.5*var(--u)); line-height:1.55; color:var(--ink-soft); text-wrap:pretty;}
+.ask-body .line-btn{margin:0; padding-left:0; min-height:44px;}
+.ask-solo .ask-sample{margin:18px 0; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--display); font-size:calc(18.5*var(--u)); line-height:1.45; color:var(--ink);}
+
 /* ---------- 맨 아래 ---------- */
 footer{max-width:640px; margin:0 auto; padding:16px 22px 84px; text-align:center;}
 body.mode-edit footer{padding-bottom:26px;}
-body[data-etab="winging"] footer{display:none;}
+body:is([data-etab="winging"],[data-etab="asks"]) footer{display:none;}
 .foot-btns{gap:10px;}
 .foot-btns button{flex:1; min-height:44px; padding:0 10px; border:none; border-radius:22px; background:none; box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); font-size:calc(15*var(--u)); cursor:pointer;}
 .foot-note{margin-top:9px; font-size:calc(13*var(--u)); line-height:1.5; color:var(--ink-faint);}

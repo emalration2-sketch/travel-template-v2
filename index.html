@@ -415,6 +415,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   <button class="tab" data-action="edit-tab" data-tab="expense" data-i18n="tab.expense">지출</button>
   <button class="tab" data-action="edit-tab" data-tab="materials" data-i18n="tab.materials">자료모음</button>
   <button class="tab" data-action="edit-tab" data-tab="winging" data-i18n="tab.winging">즉흥</button>
+  <button class="tab" data-action="edit-tab" data-tab="asks" data-i18n="tab.asks">질문</button>
 </div></nav>
 
 <div id="editView-schedule">
@@ -477,6 +478,15 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
       <button class="glow-btn" id="wingDone" data-action="wing-done">미션 하나 해냈어요</button>
       <button class="wing-reroll" data-action="reroll-winging" data-i18n="winging.reroll">다시 뽑기</button>
     </div>
+  </section>
+</div>
+
+<div id="editView-asks" hidden>
+  <section class="wrap ask-body">
+    <p class="pane-tip" data-i18n="asks.tip">날마다 질문이 하나씩 와요. 내 답을 적어야 다른 사람의 답이 열려요.</p>
+    <div id="askList"></div>
+    <div id="askMore"></div>
+    <div id="askEnd"></div>
   </section>
 </div>
 
@@ -555,6 +565,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <script src="sky/dates.js"></script>
 <script src="sky/settle.js"></script>
 <script src="sky/trip-windows.js"></script>
+<script src="sky/asks.js"></script>
 <script src="sky/kuri-talk.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -855,6 +866,7 @@ function applyRemoteMetaSnapshot(meta, fromCache){
   if(mine && Array.isArray(meta.members)){   // 열어 둔 사이 누가 들어오거나 나갔을 수 있다
     const was = hostName(); mine.members = meta.members; mine.memberNames = meta.memberNames || {};
     if(hostName() !== was){ renderTravelers(); renderExpenseTab(); }
+    asksWatch();
   }
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
@@ -878,6 +890,7 @@ function subscribeTripMeta(tripId){
 }
 function unsubscribeTripMeta(){
   if(tripMetaUnsub){ tripMetaUnsub(); tripMetaUnsub = null; }
+  asksStop();
 }
 document.addEventListener('focusout', e => {
   const el = e.target;
@@ -1633,7 +1646,7 @@ function applyI18n(root){
 function rerenderCurrentScreen(){
   applyI18n(document);
   langFonts();
-  if(currentScreen === 'editor'){ rebuildAll(); renderTravelers(); if(currentEditorTab === 'winging') displayWingingPicks(); }
+  if(currentScreen === 'editor'){ rebuildAll(); renderTravelers(); if(currentEditorTab === 'winging') displayWingingPicks(); askDot(); if(currentEditorTab === 'asks') renderAsks(true); }
   else if(currentScreen === 'mypage') renderMypage();
   else if(currentScreen === 'settings') renderSettings();
   const v = document.getElementById('setLangVal'); if(v) v.textContent = langName(curLang);
@@ -2001,6 +2014,7 @@ async function deleteTrip(tripId){
     const attSnap = await attCol(tripId).get();
     await Promise.all(attSnap.docs.map(d => attRemove(tripId, d.id)));
   }catch(e){ console.error('첨부 정리 실패(무시)', e); }
+  try{ await asksErase(tripId); }catch(e){ console.error('일행 질문 정리 실패(무시)', e); }
   await tripMetaRef(tripId).delete();
   await dropOwnedTrip(tripId); // 여행이 실제로 없어진 뒤에만 규칙이 목록에서 빼게 해 준다
   await saveProfile({ tripOrder: profile.tripOrder.filter(id => id !== tripId) });
@@ -2055,6 +2069,7 @@ async function leaveTripForAccountDeletion(tripId, myUid){
   //    uploaderUid 필터 쿼리라 남의 나만보기 첨부는 조회되지 않는다.
   const attSnap = await attCol(tripId).where('uploaderUid', '==', myUid).get();
   await Promise.all(attSnap.docs.map(d => attRemove(tripId, d.id)));
+  await asksErase(tripId, myUid); // 일행 질문에 적은 내 답
   // 2) 콘텐츠 매니페스트·활동 기록에서 내 항목 제거 (잠긴 여행이면 규칙상 거부 → 무시)
   try{
     const cSnap = await tripContentRef(tripId).get();
@@ -2282,6 +2297,7 @@ async function leaveTrip(){
   unsubscribeTripContent();
   unsubscribeTripMeta();
   try{
+    await asksErase(currentTripId, currentUser.uid); // 내 답은 멤버인 동안에만 지울 수 있다
     const patch = { members: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) };
     patch['memberNames.' + currentUser.uid] = firebase.firestore.FieldValue.delete();
     patch['joinCodes.' + currentUser.uid] = firebase.firestore.FieldValue.delete();
@@ -2325,6 +2341,7 @@ async function kickMember(targetUid, targetName){
       inviteCode: newInviteCode(),
     });
   }catch(e){ console.error('멤버 내보내기 실패', e); alert(t('collab.members.kickFail')); return; }
+  try{ await asksErase(currentTripId, targetUid); }catch(e){ console.error('내보낸 사람의 답 정리 실패(무시)', e); }
   await addMemberLog('kick', targetUid, targetName);
   await openMembersModal(); // 목록 갱신
 }
@@ -3701,6 +3718,7 @@ document.addEventListener('click', e => {
   if(a === 'write-image'){ if(startEdit()) document.getElementById('attFileInput').click(); return; }
   if(a === 'spend'){ openSpend(); return; }
   if(a === 'open-dates'){ openDates(); return; }
+  if(a.startsWith('ask-')){ askAct(a, btn); return; }
   if(a === 'twin-open'){ withBusy(openTwin(btn.dataset.tripId)); return; }
   if(a === 'twin-save'){ withBusy(saveTwin()); return; }
   if(a === 'open-payers'){ openPayers(); return; }
@@ -3798,6 +3816,7 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.matches('.h-title, .tl-place') && !e.isComposing){ e.preventDefault(); e.target.blur(); }   // 길면 줄이 바뀌지만 한 줄로 적는 칸
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.mp-card[data-action]')){ e.preventDefault(); e.target.click(); }
   if(e.key === 'Enter' && e.target.id === 'newTravelerInput'){ e.preventDefault(); addTraveler(); }
+  if(e.key === 'Enter' && !e.isComposing && e.target.closest && e.target.closest('.ask-row')){ e.preventDefault(); withBusy(sendAsk(e.target.closest('.ask-card').dataset.q)); }
   if(e.key === 'Enter' && e.target.id === 'peopleInput' && !e.isComposing){ e.preventDefault(); addPerson(e.target.value); }
   if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); dailyFill(e.target.value); }
   if(e.key === 'Enter' && e.target.id === 'askText' && !e.isComposing){ e.preventDefault(); askFill(); }
