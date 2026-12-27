@@ -9,6 +9,7 @@ async function setup(page, order){
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.locator('#homeNav [data-tab="trips"]').click();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
+  await page.click('#tidyBtn');
 }
 
 test('가운데 항목 ▲ → 위로', async ({ page }) => {

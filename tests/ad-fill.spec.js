@@ -26,14 +26,6 @@ test('쉬어 간 날을 누르고 광고를 끝까지 보면 그날의 창이 �
   expect(d['users/u1/daily/2026'].days['12-24'].t).toBe('첫눈');
 });
 
-test('닫힌 창을 누르면 바로 그 창의 풍경이 열린다', async ({ page }) => {
-  await open(page);
-  await page.click('#gotGrid > :nth-child(58)');
-  await watch(page);
-  await expect(page.locator('#gotGrid > :nth-child(58)')).toHaveClass(/open/);
-  await expect.poll(async () => (await dump(page))['users/u1/daily/bag'].got).toEqual([4, 57]);
-});
-
 test('광고를 끝까지 안 보고 닫으면 아무것도 받지 않는다', async ({ page }) => {
   await open(page);
   await page.click('.port[data-day="2026-12-25"]');
@@ -47,9 +39,11 @@ test('광고를 끝까지 안 보고 닫으면 아무것도 받지 않는다', a
 });
 
 test('하루에 세 번까지만 열 수 있고, 다음 날 다시 된다', async ({ page }) => {
-  await open(page);
-  for (const n of [11, 12, 13]) { await page.click(`#gotGrid > :nth-child(${n})`); await watch(page); await page.click('[data-action="v2modal-close"]'); }
-  await page.click('#gotGrid > :nth-child(14)');
+  await open(page, { ...SEED, 'users/u1/daily/bag': { got: [4], start: '2026-12-22' } });
+  for (const d of ['22', '23', '25']) { await page.click(`.port[data-day="2026-12-${d}"]`); await watch(page); await page.click('[data-action="v2modal-close"]'); }
+  await expect(page.locator('.miss-row')).toContainText('내일');
+  await expect(page.locator('.miss-row button')).toHaveCount(0);
+  await page.click('.port[data-day="2026-12-26"]');
   await expect(page.locator('[data-action="ad-go"]')).toHaveCount(0);
   await expect(page.locator('#v2ModalBody')).toContainText('내일');
   await page.clock.setFixedTime(new Date('2026-12-28T12:00:00+09:00'));
@@ -58,7 +52,7 @@ test('하루에 세 번까지만 열 수 있고, 다음 날 다시 된다', asyn
 
 test('광고라는 표시가 보이고, 받을 것을 먼저 알려 준다', async ({ page }) => {
   await open(page);
-  await page.click('#gotGrid > :nth-child(58)');
+  await page.click('.port[data-day="2026-12-25"]');
   await expect(page.locator('#v2ModalBody')).toContainText('광고를 끝까지 보면');
   await expect(page.locator('#v2ModalBody')).toContainText('오늘 3번');
   await expect(page.locator('#v2ModalBody .kuri-mini')).toBeVisible();
@@ -99,7 +93,7 @@ test('구글에 틀 광고가 없으면 우리 광고로 대신한다', async ({
 for (const [w, h] of [[320, 568], [390, 844]]) for (const lang of ['ko', 'en', 'ja', 'zh']) test(`${w}px ${lang}: 광고 화면이 화면 밖으로 넘치지 않는다`, async ({ page }) => {
   await page.setViewportSize({ width: w, height: h });
   await open(page); await page.evaluate(l => setLang(l), lang);
-  await page.click('#gotGrid > :nth-child(58)');
+  await page.click('.port[data-day="2026-12-25"]');
   await page.click('[data-action="ad-go"]'); await page.clock.runFor(5200);
   const b = await page.locator('[data-action="ad-done"]').boundingBox();
   expect(b.y + b.height).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(44);

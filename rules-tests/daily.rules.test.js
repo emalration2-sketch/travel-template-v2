@@ -63,6 +63,9 @@ async function main() {
     await assertSucceeds(bag.set({ got: [3], start: '2026-12-27' }, M));
     await assertSucceeds(bag.set({ placed: { t1: { d1: 3 } } }, M));
     await assertSucceeds(bag.set({ hide: true, wing: '2026-12-27' }, M));
+    await assertSucceeds(bag.set({ pack: { t1: 9 } }, M));
+    await assertFails(bag.set({ pack: 'x' }, M));
+    await assertFails(bag.set({ pack: Object.fromEntries(Array.from({ length: 201 }, (_, i) => ['t' + i, 1])) }, M));
     await assertFails(bag.set({ got: Array.from({ length: 200 }, (_, i) => i) }, M));
     await assertFails(bag.set({ hide: 'yes' }, M));
     await assertFails(bag.set({ note: 'x' }, M));

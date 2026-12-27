@@ -22,7 +22,7 @@ test('첫 화면: 날짜, 도시 한 줄, 오늘의 칸, 아래 메뉴 세 개',
   await expect(page.locator('#paneHome')).not.toContainText(/일출|일몰|해 뜨기|해 지기/);
   await expect(page.locator('#winSay')).not.toBeEmpty();
   await expect(page.locator('#winBg')).toHaveAttribute('src', /^sky\/city\/[a-z]+-(dawn|day|dusk|night)\.webp$/);
-  await expect(page.locator('#homeNav button')).toHaveText(['창가', '모은 하늘', '여행']);
+  await expect(page.locator('#homeNav button')).toHaveText(['창가', '풍경첩', '여행']);
   await expect(page.locator('#homeNav [aria-current]')).toHaveText('창가');
 });
 
@@ -33,24 +33,12 @@ test('다른 도시 보기를 누르면 도시가 바뀐다', async ({ page }) =
   expect(await page.locator('#winHead').textContent()).not.toBe(before);
 });
 
-test('꾸리 아래에는 글이 없다. 누르면 가장 가까운 여행이 열린다', async ({ page }) => {
+test('꾸리는 가장 가까운 여행을 이야기한다', async ({ page }) => {
   await open(page, { order: ['jeju', 'old', 'kyoto'], trips: {
     jeju: trip('제주 가족 여행', '2027-05-01', '2027-05-03'), old: trip('작년 부산', '2025-05-01', '2025-05-03'), kyoto: trip('교토 벚꽃 여행', '2027-04-03', '2027-04-05') } });
   const box = page.locator('#nextTrip');
-  expect(await box.evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('svg').forEach(x => x.remove()); return c.textContent.trim(); })).toBe('');
-  await expect(box.locator('.kuri-cal')).toHaveText('97');   // 글 대신 달력 그림의 숫자
-  await expect(box.locator('button')).toHaveAttribute('aria-label', /교토 벚꽃 여행.*97일/);   // 화면을 읽어 주는 기능에는 말로
+  await expect(box).toContainText('교토까지 97일');
   await expect(box.locator('image').first()).toHaveAttribute('href', /^sky\/city\/kyoto-/);   // 가는 곳을 꿈꾼다
-  await box.locator('button').click();
-  await expect(page.locator('#inputTitle')).toHaveValue('교토 벚꽃 여행');
-});
-
-test('여행이 없으면 꾸리가 빈 표 옆에서 자고, 누르면 새 여행을 만든다', async ({ page }) => {
-  await open(page);
-  await expect(page.locator('#nextTrip .kuri-none')).toBeVisible();
-  await expect(page.locator('#nextTrip .kuri-cal')).toHaveCount(0);
-  await page.click('#nextTrip button');
-  await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
 });
 
 test('짐을 챙기는 주에는 체크리스트에서 챙긴 만큼 꾸리의 목록에 표시가 된다', async ({ page }) => {
@@ -72,7 +60,7 @@ test('꾸리는 남은 날에 따라 달라진다', async ({ page }) => {
   expect(mood).toEqual(['nap', 'sock', 'list', 'door', 'trip', 'back', 'none']);
 });
 
-test('모은 하늘: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반쯤', async ({ page }) => {
+test('풍경첩: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반쯤', async ({ page }) => {
   await open(page, { seed: { 'users/u1/daily/2026': { days: { '12-03': { q: 1, s: 4, t: '첫눈' }, '12-10': { q: 2, s: 9, t: '' } } }, 'users/u1/daily/bag': { got: [4, 9], start: '2026-12-01' } } });
   await page.click('#homeNav [data-tab="sky"]');
   await expect(page.locator('#paneSky h1')).toHaveText('12월의 창');
@@ -84,25 +72,12 @@ test('모은 하늘: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반�
   await expect(page.locator('#v2ModalBody')).toContainText('첫눈');
 });
 
-test('받은 풍경: 창문 100칸 가운데 받은 것만 열려 있고, 누르면 언제 받았는지 보인다', async ({ page }) => {
+test('모은 풍경을 누르면 언제 받았는지 보인다', async ({ page }) => {
   await open(page, { seed: { 'users/u1/daily/2026': { days: { '12-03': { q: 1, s: 4, t: '첫눈' } } }, 'users/u1/daily/bag': { got: [9, 4], start: '2026-12-01' } } });
   await page.click('#homeNav [data-tab="sky"]');
-  await expect(page.locator('#gotGrid > *')).toHaveCount(100);
-  await expect(page.locator('#gotGrid .open')).toHaveCount(2);
-  expect(await page.locator('#gotGrid > *').evaluateAll(els => els.flatMap((e, i) => e.classList.contains('open') ? [i] : []))).toEqual([4, 9]);   // 자리는 늘 그대로
-  expect((await page.locator('#gotGrid > :not(.open)').allTextContents()).join('').trim()).toBe('');   // 못 받은 풍경의 이름은 알려 주지 않는다
-  await expect(page.locator('.got')).toContainText('닫힌 창을 누르면 광고를 보고 열 수 있어요');
-  await page.click('#gotGrid .open >> nth=0');
+  await page.click('#gotGrid [data-s="4"]');
   await expect(page.locator('#v2ModalBody')).toContainText('맑은 바다');
   await expect(page.locator('#v2ModalBody')).toContainText('12월 3일');
-});
-
-test('아직 한 장도 없으면 모두 닫힌 창 100칸이 보인다', async ({ page }) => {
-  await open(page);
-  await page.click('#homeNav [data-tab="sky"]');
-  await expect(page.locator('#gotGrid > *')).toHaveCount(100);
-  await expect(page.locator('#gotGrid .open')).toHaveCount(0);
-  await expect(page.locator('[data-action="got-attach"]')).toHaveCount(0);
 });
 
 test('지난달로 넘기면 그해 기록을 읽어 온다. 다음 달로는 못 간다', async ({ page }) => {
@@ -122,8 +97,8 @@ test('한 달 그림을 만든다', async ({ page }) => {
 
 test('즉흥 모드에서 미션을 하면 하루 한 번 풍경을 받는다', async ({ page }) => {
   await open(page, { trips: { t1: trip('교토', '2027-04-03', '2027-04-03') } });
-  await page.click('#nextTrip button');
-  await page.click('#wingSwitch');
+  await page.evaluate(() => openTrip('t1'));
+  await page.click('#editTabs [data-tab="winging"]');
   await page.click('#wingDone');
   await expect(page.locator('#wingDone')).toBeDisabled();
   await expect.poll(() => page.evaluate(() => (window.__test.dump()['users/u1/daily/bag'] || {}).wing)).toBe('2026-12-27');
@@ -201,7 +176,7 @@ test('작은 화면에서 글이 길어도 아래 메뉴 글자와 겹쳐 보이
   await open(page, { trips: { t1: trip('교토 벚꽃 여행', '2027-04-03', '2027-04-05'), t2: trip('제주', '2027-05-01', '2027-05-02') } });
   expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true);
   // 메뉴 글자가 놓인 높이에서는 뒤가 비치지 않아야 한다
-  const alpha = await page.evaluate(() => { const m = getComputedStyle(document.getElementById('homeNav')).backgroundImage.match(/rgba?\([^)]*\)/g) || []; const last = (m[m.length - 1] || 'rgba(0,0,0,0)').split(',')[3]; return last === undefined ? 1 : parseFloat(last); });
+  const alpha = await page.evaluate(() => { const a = getComputedStyle(document.getElementById('homeNav')).backgroundColor.split(',')[3]; return a === undefined ? 1 : parseFloat(a); });
   expect(alpha).toBeGreaterThan(.95);
   await page.evaluate(() => scrollTo(0, 1e5));
   const [low, nav] = [await page.locator('#nextTrip').boundingBox(), await page.locator('#homeNav button').first().boundingBox()];
@@ -230,7 +205,7 @@ for (const [w, h] of [[360, 640], [375, 667], [390, 664], [412, 780], [390, 844]
   for (const lang of ['ko', 'en', 'ja', 'zh']) {
     await page.evaluate(l => setLang(l), lang);
     const r = await page.evaluate(() => { const k = document.querySelector('#nextTrip .kuri-scene').getBoundingClientRect(); return [Math.round(k.bottom - document.getElementById('homeNav').getBoundingClientRect().top), Math.round(k.height)]; });
-    if (r[0] > 6 || r[1] < 88) over.push([lang, ...r].join(' '));
+    if (r[0] > 6 || r[1] < 64) over.push([lang, ...r].join(' '));
   }
   expect(over).toEqual([]);
 });

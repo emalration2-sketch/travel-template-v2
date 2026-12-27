@@ -90,7 +90,7 @@ test('도시마다 네 시간대 문구가 있고 네 언어로 다 있다', asy
       Object.entries(storyBook(c.id)).forEach(([k, a]) => a.forEach(x => { if (x.length !== 4 || !x[i]) out.push([c.id, k, l].join(' ')); }));
     }));
     const four = (name, arr, n) => { if (arr.length !== n) out.push(name + ' ' + arr.length); arr.forEach((x, i) => L.forEach((l, j) => { if (!x[j]) out.push([name, i, l].join(' ')); })); };
-    four('할 일', DAILY_TASKS, 120); four('풍경', STICKERS, 100); four('즉흥', WINGING_PROMPTS, 99); four('꾸리', Object.values(KURI_SAY), 7);
+    four('할 일', DAILY_TASKS, 120); four('풍경', STICKERS, 100); four('즉흥', WINGING_PROMPTS, 99); four('화면 글', Object.values(WORDS), Object.keys(WORDS).length);
     return out;
   });
   expect(bad).toEqual([]);

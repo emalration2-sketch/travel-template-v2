@@ -147,5 +147,5 @@ test('전체 흐름: 여행 열기 → 탭 전환 → 링크·이미지 추가 �
 
   await page.locator('#editTabs .tab[data-tab="schedule"]').click();
   await expect(page.locator('#editView-schedule')).toBeVisible();
-  await expect(page.locator('#dayRail')).toBeVisible();
+  await expect(page.locator('#dayRail')).toBeHidden(); // 하루짜리 여행에는 날짜 칩이 필요 없다
 });

@@ -39,7 +39,7 @@ test('업로더 본인은 나만보기 토글 버튼이 보이고, 누르면 pri
   await page.locator('#editTabs .tab[data-tab="materials"]').click();
   await addFakeImage(page, 'x.png');
 
-  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await page.evaluate(() => setMode('edit'));
   await expect(page.locator('[data-action="att-toggle-private"]')).toHaveCount(1);
   await page.click('[data-action="att-toggle-private"]');
   await expect.poll(() => page.evaluate(() => state.attachments[0].private)).toBe(true);
@@ -61,7 +61,7 @@ test('업로더가 아니면 나만보기 토글 버튼 자체가 안 보이고,
 
   // 다른 사람(u2) 시점을 흉내: currentUser 만 바꿔서 렌더 분기를 확인
   await page.evaluate(() => { currentUser = { uid: 'u2', displayName: '멤버2' }; renderMaterials(); });
-  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await page.evaluate(() => setMode('edit'));
   await expect(page.locator('[data-action="att-toggle-private"]')).toHaveCount(0);
 
   const attId = await page.evaluate(() => state.attachments[0].id);

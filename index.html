@@ -73,7 +73,6 @@
   button:not(:disabled):active{ transform:scale(.95); }
   @media (hover:hover) and (pointer:fine){
     button:not(:disabled):hover{ filter:brightness(.96); }
-    .mp-card:hover{ border-color:var(--teal); }
     .set-row:hover{ background:var(--paper-2); }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -90,247 +89,6 @@
   input,textarea,button,select{font-family:inherit; color:inherit;}
   .wrap{max-width:640px; margin:0 auto; padding:0 16px;}
 
-  /* ---------- NAV ---------- */
-  nav.tabs{
-    position:sticky; top:0; z-index:50;
-    background:var(--night); color:#fff;
-    padding-top:env(safe-area-inset-top,0px);
-  }
-  .nav-title{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    padding:4px 20px 0; max-width:640px; margin:0 auto;
-  }
-  .nav-left{display:flex; align-items:center; gap:10px; flex:0 1 auto; min-width:0;}
-  .nav-right{display:flex; align-items:center; flex:none;}
-  .nav-left .sync-btn{white-space:nowrap;}
-  .nav-left .sync-status{font-size:12px; color:var(--glow); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .nav-left .sync-status:empty{display:none;}
-  .icon-btn{border:none; background:transparent; width:38px; height:44px; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
-  .icon-btn svg{width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; pointer-events:none;}
-  .mode-seg{display:inline-flex; flex:none;}
-  .mode-seg-opt, .tab{
-    border:none; background:transparent; color:#fff; opacity:.8; min-height:44px; font-size:15px; cursor:pointer; white-space:nowrap;
-  }
-  .mode-seg-opt{padding:0 10px;}
-  .mode-seg-opt:last-child{padding-right:0;}
-  .mode-seg-opt:disabled{opacity:.4; cursor:default;}
-  .tabs-scroll{
-    display:flex; align-items:center; overflow-x:auto; padding:0 12px 4px 10px;
-    flex-wrap:wrap; /* 좁은 화면(320·360px)에선 아이콘 묶음이 다음 줄로 */
-    scrollbar-width:none; max-width:640px; margin:0 auto;
-  }
-  .tabs-scroll::-webkit-scrollbar{display:none;}
-  .tab{flex:none; padding:0 10px;}
-  .tab.active, body.mode-view .mode-seg-opt[data-mode="view"], body.mode-edit .mode-seg-opt[data-mode="edit"]{
-    opacity:1; font-weight:500; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:7px;
-  }
-  .tab-tools{display:flex; align-items:center; flex:none; margin-left:auto;}
-  @media (max-width:380px){ .tab{padding:0 8px;} }
-  .wing-switch{
-    flex:none; width:36px; height:20px; border-radius:999px; margin-left:4px;
-    border:1.5px solid rgba(255,255,255,.75); position:relative; cursor:pointer;
-    transition:background var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
-  }
-  .wing-switch .knob{
-    position:absolute; top:2.5px; left:3px; width:12px; height:12px; border-radius:50%; background:currentColor; color:#fff;
-    transition:transform var(--dur-m) var(--ease), background var(--dur-m) var(--ease);
-  }
-  .wing-switch.on{background:var(--glow); border-color:var(--glow);}
-  .wing-switch.on .knob{transform:translateX(15px); color:var(--on-glow);}
-
-  /* ---------- HEADER ---------- */
-  .header-card{background:linear-gradient(var(--night),var(--head) calc(100% - 50px),var(--horizon) calc(100% - 20px),var(--paper)); color:#fff; max-width:none; }
-  #editView-schedule > .header-card{padding:8px calc(50vw - min(50vw,320px) + 26px) 58px;}
-  .h-title{
-    width:100%; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent;
-    font-family:var(--display); font-size:29px; line-height:1.3; color:#fff; padding:2px 0;
-  }
-  body.mode-edit .h-title{border-bottom-color:rgba(255,255,255,.4);}
-  .h-title:focus{outline:none; border-bottom-color:var(--glow);}
-  .h-title::placeholder{color:rgba(255,255,255,.72);}
-  .h-travelers{display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; padding:4px 0 6px; font-size:14.5px;}
-  .chip{display:inline-flex; align-items:center; gap:2px;}
-  .chip button{border:none; background:transparent; color:#fff; width:30px; height:34px; cursor:pointer; font-size:12px; opacity:.85;}
-  .chip-add{display:inline-flex; align-items:center; gap:2px;}
-  .chip-add input{
-    border:none; border-bottom:1px solid rgba(255,255,255,.4); border-radius:0; background:transparent; color:#fff;
-    padding:5px 0; font-size:14.5px; width:104px;
-  }
-  .chip-add input::placeholder{color:rgba(255,255,255,.78);}
-  .chip-add button{border:none; background:transparent; color:var(--glow); width:36px; height:36px; font-size:18px; cursor:pointer;}
-  .sync-btn{border:none; background:transparent; color:#fff; min-height:44px; padding:0; font-size:15px; cursor:pointer;}
-
-  /* ---------- DAY CARDS ---------- 왼쪽 하늘 띠는 sky.js 의 paintSky 가 넣는다 */
-  .day-head{display:flex; align-items:flex-start; gap:12px;}
-  .day-headfields{flex:1; min-width:0;}
-  .day-index{font-size:14px; line-height:1.4; color:var(--ink-faint);}
-  .day-date-view{display:block; font-family:var(--display); font-size:25px; line-height:1.3;}
-  .day-date-row{display:flex; align-items:center; gap:4px;}
-  .day-date{
-    display:block; flex:none; width:128px; border:none; border-bottom:1px solid currentColor; border-radius:0; background:transparent;
-    font-family:var(--display); font-size:21px; padding:3px 0;
-  }
-  .day-date::placeholder{color:inherit; opacity:.75;}
-  .day-date-pick-wrap{position:relative; width:34px; height:40px; flex:none; margin-left:-6px;}
-  .day-date-pick{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;}
-  .day-date-pick svg{width:19px; height:19px; display:block;}
-  .day-date-native{position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none; padding:0; margin:0; cursor:pointer;}
-  .day-label{
-    display:block; width:100%; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent; font-size:15.5px; padding:3px 0;
-  }
-  .day-label:focus, .tl-place:focus, .tl-memo:focus{outline:none; border-bottom-color:currentColor;}
-  .day-label::placeholder, .tl-place::placeholder, .tl-memo::placeholder{color:inherit; opacity:.75;}
-  .day-del, .item-del{flex:none; border:none; background:transparent; color:inherit; width:34px; height:40px; cursor:pointer; font-size:13px;}
-
-  .tl-item{display:flex; gap:6px; padding-bottom:22px;}
-  .tl-content{flex:1; min-width:0;}
-  .tl-row{display:flex; align-items:flex-start; gap:8px;}
-  .tl-time-edit{flex:none; display:flex; align-items:center; gap:1px; min-height:36px; border-bottom:1px solid currentColor;}
-  .tl-time-edit select{border:none; background:transparent; font-family:var(--display); font-size:17px; padding:4px 1px; appearance:none; cursor:pointer;}
-  .tl-time-edit select:disabled{opacity:1; color:inherit;}
-  .tl-time-view{flex:none; width:54px; font-family:var(--display); font-size:18px; line-height:28px;}
-  .tl-place{
-    flex:1; min-width:0; border:none; border-bottom:1px solid transparent; border-radius:0;
-    background:transparent; font-family:var(--display); font-size:20px; line-height:28px; padding:0;
-  }
-  body.mode-edit .tl-place{font-size:18px; line-height:30px; padding-top:4px;}
-  .exp-icon{flex:none; cursor:pointer; border:none; background:transparent; color:inherit; min-width:36px; height:32px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; gap:3px; font-size:13px;}
-  .exp-icon .exp-coins{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
-  .exp-icon .exp-cnt{line-height:1;}
-  .tl-memo{
-    display:block; width:100%; margin-top:4px; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent;
-    font-size:15px; line-height:1.55; padding:2px 0; resize:none; overflow:hidden; min-height:32px;
-  }
-  .tl-memo-view{color:var(--ink-soft); font-size:15px; line-height:1.55; margin-left:62px; padding-right:8px; white-space:pre-wrap; overflow-wrap:anywhere;}
-  .tl-memo-view:empty{display:none;}
-  .tl-memo-view a{color:inherit; text-underline-offset:3px; word-break:break-all;}
-  .day-foot{padding-bottom:18px;}
-  .add-item{min-height:44px; padding:0; border:none; background:transparent; color:inherit; font-size:15px; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
-  .sched-end{padding:14px 26px 0;}
-  .add-day{
-    display:block; width:100%; margin:6px 0 18px; min-height:50px; border-radius:25px; border:none;
-    background:var(--glow); color:var(--on-glow); font-size:15.5px; font-weight:500; cursor:pointer;
-  }
-
-  /* ---------- SECTIONS (notes / expense) ---------- */
-  .section-block{padding:22px 24px 30px;}
-  .section-title{font-family:var(--display); font-size:27px; line-height:1.3; margin-bottom:12px;}
-  .note-card{background:var(--card); border-radius:16px; padding:14px 16px; margin-bottom:12px;}
-  .note-row{display:flex; align-items:center; gap:8px;}
-  .note-title{
-    flex:1; min-width:0; border:none; background:transparent; font-family:var(--display); font-size:19px;
-    border-bottom:1px solid transparent; border-radius:0; padding:4px 0;
-  }
-  .note-title:focus{outline:none; border-bottom-color:var(--ink-faint);}
-  .note-title::placeholder{color:var(--ink-faint);}
-  .note-card .item-del{width:30px; height:34px; font-size:14px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);}
-  .note-content{
-    width:100%; margin-top:4px; border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent;
-    font-size:15px; line-height:1.6; padding:4px 0 8px; resize:none; min-height:44px; overflow:hidden;
-  }
-  .note-content:focus{outline:none; border-bottom-color:var(--ink-faint);}
-  .note-content::placeholder{color:var(--ink-faint);}
-  .note-content-view{width:100%; margin-top:2px; font-size:15px; line-height:1.6; color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere;}
-  .note-content-view:empty{display:none;}
-  .note-content-view a{color:var(--teal); text-decoration:underline; word-break:break-all;}
-  /* ---- 멤버 활동 기록 ---- */
-  .member-log-section{margin-top:18px;}
-  .member-log-title{font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-bottom:6px;}
-  .member-log-row{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    font-size:14px; color:var(--ink-soft); padding:6px 10px;
-    border-bottom:1px solid var(--line);
-  }
-  .member-log-del{
-    flex:0 0 auto; width:20px; height:20px; display:flex; align-items:center; justify-content:center;
-    background:transparent; border:none; color:var(--ink-faint); font-size:13.5px; cursor:pointer;
-  }
-  /* ---- 메모 체크리스트 모드 ---- */
-  .note-actions{display:flex; align-items:center; gap:16px; margin-top:8px;}
-  .chk-add, .note-mode-switch{
-    display:inline-flex; align-items:center; gap:5px; line-height:1.4;
-    background:transparent; border:none; cursor:pointer; padding:4px 2px;
-    font-size:13.5px; font-weight:600;
-  }
-  .chk-add{color:var(--teal);}
-  .note-mode-switch{color:var(--ink-soft);}
-  .note-mode-switch .nms-ic{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
-  .chk-list{margin-top:6px; display:flex; flex-direction:column; gap:2px;}
-  .chk-row{display:flex; align-items:flex-start; gap:8px; padding:5px 0;}
-  .chk-box{
-    flex:none; width:18px; height:18px; margin-top:1px; border:1.5px solid var(--ink-faint);
-    border-radius:6px; background:var(--card); cursor:pointer; appearance:none; -webkit-appearance:none;
-    display:inline-flex; align-items:center; justify-content:center;
-  }
-  /* 체크 표시는 그림으로 — 입력 칸의 ::after 글자는 PDF 도구(html2canvas)가 읽다가 멈춘다 */
-  .chk-box:checked, .chk-box.on{background:var(--teal) center/100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500'/%3E%3C/svg%3E"); border-color:var(--teal);}
-  :root[data-theme="d"] .chk-box:checked, :root[data-theme="d"] .chk-box.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2316213a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500'/%3E%3C/svg%3E");}
-  .chk-text{
-    flex:1; border:none; background:transparent; font-size:14px; color:var(--ink);
-    padding:1px 0; border-bottom:1px solid transparent; border-radius:0;
-  }
-  .chk-text:focus{outline:none; border-bottom:1px solid var(--ink-faint);}
-  .chk-text::placeholder{color:var(--ink-faint);}
-  .chk-text-view{
-    flex:1; font-size:14px; color:var(--ink-soft); padding:1px 0; word-break:break-word; white-space:pre-wrap;
-  }
-  .chk-row.done .chk-text-view, .chk-row.done .chk-text{color:var(--ink-faint); text-decoration:line-through;}
-  .chk-del{flex:none; width:26px; height:26px; padding:0; border:none; background:transparent; color:var(--ink-faint); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  .note-done-head{
-    margin-top:8px; display:flex; align-items:center; gap:6px; cursor:pointer;
-    font-size:13px; font-weight:600; color:var(--ink-faint); user-select:none;
-  }
-  .note-done-head .chev{transition:transform var(--dur-s) var(--ease); font-size:9px;}
-  .note-done-head.collapsed .chev{transform:rotate(-90deg);}
-  .note-done-list{display:flex; flex-direction:column; gap:2px; margin-top:2px;}
-  .note-done-head.collapsed + .note-done-list{display:none;}
-  .add-block{
-    min-height:44px; padding:0; border:none; background:transparent; color:var(--teal); font-size:15.5px; font-weight:500;
-    text-decoration:underline; text-underline-offset:5px; cursor:pointer;
-  }
-
-  .links-grid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
-    gap:10px; margin-bottom:10px;
-  }
-  .link-edit{display:flex; flex-direction:column; gap:6px; background:var(--card); border-radius:16px; padding:12px 16px;}
-  .link-edit input{border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:8px 0; font-size:15px;}
-  .link-edit input::placeholder{color:var(--ink-faint);}
-  .link-edit .item-del{align-self:flex-end;}
-  .link-btn{
-    display:block; background:var(--card); border-radius:16px; padding:16px; font-size:15.5px; font-weight:500;
-    color:var(--ink); text-decoration:none; text-align:center; overflow-wrap:anywhere;
-  }
-  .link-btn:hover{color:var(--teal);}
-
-  .exp-summary{display:flex; gap:6px 28px; flex-wrap:wrap; margin-bottom:16px;}
-  .sum-card{min-width:90px;}
-  .sum-cur{font-size:14px; color:var(--ink-soft);}
-  .sum-amt{font-family:var(--display); font-size:32px; line-height:1.25;}
-  .empty-hint{font-size:15px; color:var(--ink-soft);}
-  .empty-hint-sm{font-size:14px; color:var(--ink-soft); padding:6px 0;}
-  .exp-row{border-top:1px solid var(--line); padding:12px 0;}
-  .exp-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;}
-  .exp-meta{font-size:13.5px; color:var(--ink-faint);}
-  .exp-detail{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:16.5px;}
-  .exp-amt{font-family:var(--display); font-size:19px; color:var(--ink); white-space:nowrap;}
-  .exp-note{font-size:13px; color:var(--ink-soft); margin-top:4px;}
-  .exp-actions{display:flex; gap:16px;}
-  .exp-del, .exp-edit{
-    border:none; background:transparent; min-height:36px; padding:0; color:var(--ink-faint); font-size:14px;
-    text-decoration:underline; text-underline-offset:4px; cursor:pointer;
-  }
-  .exp-edit{color:var(--teal);}
-
-  /* ---------- FOOTER ---------- */
-  footer{padding:20px 24px 28px; text-align:center;}
-  .foot-btns{display:flex; gap:6px 26px; flex-wrap:wrap; justify-content:center; margin-bottom:8px;}
-  .foot-btns button{
-    border:none; background:transparent; color:inherit; min-height:44px; padding:0; font-size:15.5px;
-    text-decoration:underline; text-underline-offset:5px; cursor:pointer;
-  }
-  .foot-note{font-size:13px; line-height:1.6; opacity:.85;}
-
   /* ---------- MODAL ---------- */
   .modal-overlay{
     position:fixed; inset:0; background:rgba(12,18,34,.5); z-index:100;
@@ -340,23 +98,6 @@
     width:100%; max-width:640px; background:var(--card); border-radius:20px 20px 0 0;
     padding:18px 18px 22px; max-height:80vh; overflow-y:auto;
   }
-  .modal-context{font-size:14px; color:var(--ink-faint); margin-bottom:8px; font-weight:600;}
-  .modal-entries{margin-bottom:10px;}
-  .me-row{
-    display:flex; justify-content:space-between; align-items:center;
-    font-size:14px; padding:6px 0; border-bottom:1px solid var(--line);
-  }
-  .me-actions{display:flex; gap:10px;}
-  .me-row button{border:none; background:transparent; color:var(--ink-faint); cursor:pointer; padding:4px 4px;}
-  .me-row .me-actions button[data-action="delete-expense"]{font-size:16px;}
-  .modal-form input, .modal-form select{
-    width:100%; min-height:44px; border:none; border-bottom:1px solid var(--line); border-radius:0;
-    padding:9px 0; font-size:16px; margin-bottom:8px; background:transparent; color:var(--ink);
-  }
-  .modal-row2{display:flex; gap:8px;}
-  .modal-row2 select{flex:none; width:132px;}
-  .modal-row2 input{flex:1;}
-  .modal-actions{display:flex; gap:8px; margin-top:4px;}
   .btn-ghost, .btn-solid{flex:1; min-height:46px; padding:0 14px; border-radius:23px; font-size:15.5px; font-weight:500; cursor:pointer;}
   .btn-ghost{border:none; background:var(--paper-2); color:var(--ink);}
   .btn-solid{border:none; background:var(--fill-strong); color:#fff;}
@@ -375,9 +116,6 @@
     background:transparent; border:none !important; cursor:default; resize:none;
   }
   body:not(.mode-edit) #daysContainer input:disabled, body:not(.mode-edit) .h-title:disabled{color:inherit; -webkit-text-fill-color:currentColor;}
-  body:not(.mode-edit) .day-label:placeholder-shown, body:not(.mode-edit) .exp-icon:not(.has), body:not(.mode-edit) .day-date-view:empty{display:none;}
-  body:not(.mode-edit) .tl-place::placeholder{color:transparent; -webkit-text-fill-color:transparent;}
-  body:not(.mode-edit) .day-head:has(.day-date-view:empty) .day-index{font-family:var(--display); font-size:25px;}
 
   .foot-view{display:none;}
   body.mode-view .foot-view{display:flex;}
@@ -419,23 +157,8 @@
   /* ===== V2 MYPAGE (여행 칸) ===== */
   .mp{padding-top:calc(env(safe-area-inset-top,0px) + 22px); padding-bottom:28px; min-height:100vh;}
   .v2-wrap{padding-left:24px; padding-right:24px;}
-  .mp-avatar{border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
-  .mp-name{font-size:14px; color:var(--ink-soft); margin:0;}
-  .mp-count{font-size:14px; color:var(--ink-faint); margin:4px 0 14px;}
-  .mp-card{border-top:1px solid var(--line); padding:15px 40px 15px 34px; position:relative; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition:transform var(--dur-m) var(--ease), opacity var(--dur-m) var(--ease);}
-  .mp-card:active{transform:scale(.985);}
-  .mp-card .mp-title{font-family:var(--display); font-size:21px; line-height:1.35; color:var(--ink); overflow-wrap:anywhere;}
-  .mp-card .mp-dates{font-size:14.5px; color:var(--ink-soft); margin-top:2px;}
-  .mp-card .mp-arrows{position:absolute; left:-6px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column;}
-  .mp-card .mp-arrows button{border:none; background:transparent; color:var(--ink-faint); font-size:12px; line-height:1; cursor:pointer; padding:7px 8px;}
-  .mp-card .mp-arrows button:disabled{opacity:.25; cursor:default;}
-  .mp-card .mp-del{position:absolute; top:10px; right:-8px; width:38px; height:40px; border:none; background:transparent; color:var(--ink-faint); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  /* 일정 항목/메모/링크 순서 변경 화살표 — 마이페이지 여행 목록의 .mp-arrows 와 같은 패턴 */
-  .row-arrows{display:flex; flex-direction:column; justify-content:space-between; gap:3px; flex:none;}
-  .tl-item>.row-arrows{margin-left:-14px; padding:3px 0; justify-content:flex-start;}
-  .row-arrows button{border:none; background:transparent; color:inherit; font-size:11px; line-height:1; cursor:pointer; padding:5px 4px;}
-  .row-arrows button:disabled{opacity:.25; cursor:default;}
-
+  .mp-avatar, .set-avatar-big, .av-cell{display:block; flex:none; aspect-ratio:200/272; border-radius:44%/32.4%; overflow:hidden; background:var(--fill-strong);}
+  .face{display:block; width:100%; height:100%; pointer-events:none;}
   /* ---------- TOAST ---------- */
   .mini-toast{
     position:fixed; left:50%; bottom:86px; transform:translate(-50%,8px);
@@ -446,7 +169,6 @@
   }
   .mini-toast.show{ opacity:1; transform:translate(-50%,0); }
   .mp-new{display:block; width:100%; margin-top:16px; min-height:50px; border:none; border-radius:25px; background:var(--glow); color:var(--on-glow); font-size:16px; font-weight:500; cursor:pointer;}
-  #mpList:not(:empty){border-bottom:1px solid var(--line);}
   .mp-load-error{text-align:center; color:var(--ink-soft); font-size:14px; line-height:1.7; padding:24px 8px;}
   .mp-load-error button{margin-top:12px; min-height:44px; padding:0 22px; border:none; background:var(--glow); color:var(--on-glow); border-radius:22px; font-size:15px; font-weight:500; cursor:pointer;}
 
@@ -499,8 +221,7 @@
   .set{padding-top:calc(env(safe-area-inset-top,0px) + 12px); padding-bottom:20px; min-height:100vh;}
   .set-back{border:none; background:transparent; color:var(--ink); min-height:44px; padding:0; font-size:15.5px; cursor:pointer; margin-bottom:10px;}
   .set-account{display:flex; align-items:center; gap:14px; padding:4px 0 20px; border-bottom:1px solid var(--line);}
-  .set-avatar-big{width:56px; height:56px; border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex:none;}
-  .set-avatar-big.emoji{background:var(--card);}
+  .set-avatar-big{width:58px; box-shadow:0 0 0 3px var(--port), 0 1px 0 4px var(--port-edge);}
   .set-name{font-family:var(--display); font-size:23px; line-height:1.3; color:var(--ink);}
   .set-email{font-size:14px; color:var(--ink-faint); overflow-wrap:anywhere;}
   .set-row{display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:54px; font-size:16px; color:var(--ink); border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none;}
@@ -546,62 +267,10 @@
   .set-legal a{color:var(--ink-soft); text-decoration:underline; margin:0 5px; cursor:pointer;}
   .set-legal-copy{margin-top:7px; font-size:12px; color:var(--ink-faint);}
   /* 아바타 팝업 그리드 */
-  .av-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px 8px; margin:6px 0 4px;}
-  .av-cell{width:100%; aspect-ratio:1; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:22px; cursor:pointer;}
-  .av-cell.sel{box-shadow:inset 0 0 0 2px var(--card), inset 0 0 0 4.5px var(--teal);}
-  .av-reset{font-size:12px; color:var(--ink-faint); text-decoration:underline; background:none; border:none; cursor:pointer;}
+  .av-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 12px; padding:14px 5px 8px;}
+  .av-cell{width:100%; padding:0; border:none; cursor:pointer; box-shadow:0 0 0 2px var(--port), 0 1px 0 3px var(--port-edge);}
+  .av-cell[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card), 0 0 0 5px var(--teal);}
 
-  /* ===== EDITOR TABS ===== */
-  /* 일차 레일 — 스크롤 중에만 뜨는 반투명 플로팅 인디케이터 (레이아웃 차지 X) */
-  .day-rail{
-    position:fixed; right:6px; top:50%; transform:translateY(-50%);
-    z-index:40; display:flex; flex-direction:column; align-items:center; gap:3px;
-    max-height:78vh; padding:8px 5px; border-radius:999px;
-    background:var(--rail-glass);
-    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
-    box-shadow:0 4px 18px rgba(0,0,0,.14);
-    opacity:0; pointer-events:none;
-    transition:opacity var(--dur-m) var(--ease);
-  }
-  .day-rail[hidden]{display:none;}
-  .day-rail.scrolling{opacity:1; pointer-events:auto;}
-  .rail-node{position:relative; display:flex; align-items:center; justify-content:center; width:20px; height:24px; flex:none; padding:0; border:none; background:none; cursor:pointer;}
-  .rail-dot{width:8px; height:8px; border-radius:50%; background:var(--ink-faint); opacity:.5; transition:transform var(--dur-s) var(--ease), opacity var(--dur-s) var(--ease), background var(--dur-s) var(--ease);}
-  .rail-node.active .rail-dot{background:var(--teal); opacity:1; transform:scale(1.6);}
-  .rail-lbl{position:absolute; right:24px; top:50%; white-space:nowrap;  font-size:12px; font-weight:700; color:var(--teal); background:var(--card); border-radius:999px; padding:2px 8px; opacity:0; transform:translateY(-50%); transition:opacity var(--dur-s) var(--ease); pointer-events:none;}
-  .day-rail.scrolling .rail-node.active .rail-lbl{opacity:1;}
-  .sched-tail{height:40vh;}   /* JS(fitSchedTail)가 실제 필요한 높이로 덮어씀; 이건 폴백 */
-  .day-card{scroll-margin-top:var(--nav-h,100px);}   /* 위쪽 띠 높이만큼 — navOffset() 이 잰다 */
-  [id^="editView-"][hidden]{display:none !important;}
-  .mat-group-title{font-size:15px; color:var(--ink-soft); margin:22px 0 8px;}
-  .mat-group-title:first-of-type{margin-top:6px;}
-  #editView-materials .add-block{margin-top:2px;}
-  /* ---------- 즉흥 모드 ---------- */
-  .wing-body{display:flex; flex-direction:column; align-items:stretch; padding:30px 26px 34px;}
-  .wing-title{font-family:var(--display); font-size:27px; line-height:1.36; color:var(--ink); margin:0 0 22px; text-wrap:balance;}
-  .wing-note{border-top:1px solid var(--line); padding:20px 0 22px; opacity:0;}
-  .wing-note p{margin:0; font-family:var(--display); font-size:20px; line-height:1.55; color:var(--ink); text-wrap:pretty;}
-  .wing-note{animation:riseIn .7s var(--ease) forwards;}
-  .wing-note.wing-b{animation-delay:.16s; border-bottom:1px solid var(--line);}
-  .wing-acts{display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; margin-top:22px;}
-  .wing-acts .glow-btn:disabled{background:var(--paper-2); color:var(--ink-soft); cursor:default;}
-  .wing-reroll{min-height:44px; border:none; background:transparent; color:var(--teal); font-size:15.5px; padding:0; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
-  /* 이미지 썸네일 그리드 */
-  .att-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
-  .att-thumb{position:relative; border-radius:14px; overflow:hidden; background:var(--card);}
-  .att-img-wrap{position:relative; aspect-ratio:1/1; background:var(--fill-strong);}
-  .att-thumb .att-img{width:100%; height:100%; object-fit:cover; display:block; cursor:pointer;}
-  .att-thumb .att-del{position:absolute; top:4px; right:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:15.5px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  .att-thumb .att-private-toggle{position:absolute; top:4px; left:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:14.5px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  .att-private-lock{width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:26px; background:var(--fill-strong);}
-  /* 보기모드: 캡션은 이미지 위 은은한 오버레이 라벨 */
-  .att-thumb .att-name{position:absolute; left:0; right:0; bottom:0; width:100%; border:none; text-align:center; font-size:11.5px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); background:linear-gradient(transparent,rgba(0,0,0,.78) 60%); padding:16px 5px 4px;}
-  .att-thumb .att-name:disabled{-webkit-text-fill-color:#fff; color:#fff; pointer-events:none;}
-  /* 수정모드: 캡션은 사진 아래 눈에 띄는 입력칸 */
-  body.mode-edit .att-thumb .att-name{position:static; width:auto; margin:5px; padding:5px 7px; background:var(--card); border:1px solid var(--line); border-radius:6px; color:var(--ink); font-size:12.5px; text-align:left;}
-  body.mode-edit .att-thumb .att-name:focus{outline:none; border-color:var(--teal);}
-  body.mode-edit .att-thumb .att-name::placeholder{color:var(--ink-faint);}
-  #attAddBtn:disabled{opacity:.45; cursor:default;}
   /* 이미지 뷰어 */
   #attViewer{position:fixed; inset:0; z-index:130; background:#000; display:flex; align-items:center; justify-content:center;}
   #attViewer[hidden]{display:none;}
@@ -610,6 +279,7 @@
   .reset-link{display:block; margin:0 auto; min-height:44px; padding:0 10px; background:none; border:none; font-size:14px; color:inherit; opacity:.85; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
 </style>
 <link href="sky/sky.css" rel="stylesheet">
+<link href="sky/trip.css" rel="stylesheet">
 </head>
 <body>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ttv2-theme')||'a';}catch(e){document.documentElement.dataset.theme='a';}</script>
@@ -647,7 +317,7 @@
   <div id="paneHome" class="win">
     <img id="winBg" class="win-bg" alt=""><div class="win-veil"></div>
     <div class="win-in">
-      <div class="win-top"><span id="winDate"></span><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar">✈</span></button></div>
+      <div class="win-top"><span id="winDate"></span><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar"></span></button></div>
       <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><p id="winSay"></p><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button></div>
       <div class="win-low"><div id="dailyBox"></div><div id="nextTrip"></div></div>
     </div>
@@ -655,9 +325,8 @@
   <div id="paneSky" hidden></div>
   <div id="paneTrips" hidden>
     <div class="v2-wrap mp">
-      <p class="mp-name" id="mpName"></p>
-      <h1 class="mp-h" data-i18n="mypage.h">내 여행</h1>
-      <div class="mp-count" id="mpCount">0 / 5</div>
+      <header class="mp-top"><h1 class="mp-h" data-i18n="mypage.h">내 여행</h1><button class="line-btn" id="tidyBtn" data-action="tidy-trips" hidden></button></header>
+      <p class="pane-tip"><span data-i18n="trips.tip">다섯 개까지 만들어 둘 수 있어요.</span> <span id="mpCount">0 / 5</span></p>
       <div id="mpList"></div>
       <button class="mp-new" id="mpNewBtn" data-action="new-trip" data-i18n="mypage.newTrip">새 여행 만들기</button>
       <button class="line-btn" data-action="go-settings" data-i18n="mypage.settingsRow">내 정보 및 옵션</button>
@@ -669,7 +338,7 @@
   <div class="v2-wrap set">
     <button class="set-back" id="setBack" data-action="settings-back">← 내 여행</button>
     <div class="set-account">
-      <span class="set-avatar-big" id="setAvatarBig">✈</span>
+      <span class="set-avatar-big" id="setAvatarBig"></span>
       <div>
         <div class="set-name" id="setName"></div>
         <div class="set-email" id="setEmail"></div>
@@ -703,46 +372,39 @@
 
 <section data-screen="editor" hidden>
 
-<nav class="tabs">
-  <div class="wrap nav-title">
-    <div class="nav-left" id="navSync">
-      <button class="sync-btn" id="backToMypage" data-action="back-to-mypage" data-i18n="nav.toMypage">← 내 여행</button>
-      <span class="sync-status" id="syncStatus"></span>
-    </div>
-    <div class="nav-right">
-      <div class="mode-seg">
-        <button class="mode-seg-opt" data-mode="view" data-action="set-mode" data-i18n="nav.mode.view">보기</button>
-        <button class="mode-seg-opt" data-mode="edit" data-action="set-mode" data-i18n="nav.mode.edit">수정</button>
-      </div>
-    </div>
-  </div>
-  <div class="tabs-scroll" id="editTabs">
-    <button class="tab active" data-action="edit-tab" data-tab="schedule" data-i18n="tab.schedule">일정</button>
-    <button class="tab" data-action="edit-tab" data-tab="notes" data-i18n="tab.notes">메모</button>
-    <button class="tab" data-action="edit-tab" data-tab="expense" data-i18n="tab.expense">지출</button>
-    <button class="tab" data-action="edit-tab" data-tab="materials" data-i18n="tab.materials">자료모음</button>
-    <div class="tab-tools">
+<div id="printArea">
+<header class="trip-top header-card" id="tripTop">
+  <div class="trip-sky" id="tripSky" aria-hidden="true"></div><div class="trip-veil"></div>
+  <div class="trip-bar" id="navSync" data-noprint>
+    <button class="sync-btn" id="backToMypage" data-action="back-to-mypage"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg><span data-i18n="nav.toMypage">내 여행</span></button>
+    <span class="sync-status" id="syncStatus"></span>
     <button id="tripMembersBtn" class="icon-btn" data-action="open-members" aria-label="멤버"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.500 20c.4-4 2.900-6 6.500-6s6.100 2 6.500 6M15.500 4.800a3.600 3.600 0 0 1 0 6.400M18 14.600c2.100.7 3.300 2.500 3.500 5.400"/></svg></button>
     <button class="icon-btn" id="editorOptBtn" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><svg viewBox="-2 -2 28 28" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-    <div class="wing-switch" id="wingSwitch" data-action="toggle-winging" role="switch" aria-checked="false" aria-label="즉흥 모드" data-i18n-aria="winging.aria"><div class="knob"></div></div>
-    </div>
   </div>
-</nav>
-
-<div id="printArea">
-<div id="editView-schedule">
-  <div class="header-card wrap">
-    <input id="inputTitle" class="h-title" type="text" data-scope="header" data-field="title" placeholder="여행 제목을 입력하세요" data-i18n-ph="sched.header.ph">
+  <div class="trip-name"><div class="trip-shade"></div>
+    <textarea id="inputTitle" class="h-title" rows="1" data-scope="header" data-field="title" placeholder="여행 제목을 입력하세요" data-i18n-ph="sched.header.ph"></textarea>
+    <p class="trip-dates" id="tripDates"></p>
     <div class="h-travelers" id="travelersWrap"></div>
   </div>
+</header>
 
+<div class="trip-sheet" id="tripSheet">
+<nav class="tabs"><div id="editTabs">
+  <button class="tab-back" id="tabBack" data-action="back-to-mypage" aria-label="내 여행" data-i18n-aria="nav.toMypage"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button>
+  <button class="tab active" data-action="edit-tab" data-tab="schedule" data-i18n="tab.schedule">일정</button>
+  <button class="tab" data-action="edit-tab" data-tab="notes" data-i18n="tab.notes">메모</button>
+  <button class="tab" data-action="edit-tab" data-tab="expense" data-i18n="tab.expense">지출</button>
+  <button class="tab" data-action="edit-tab" data-tab="materials" data-i18n="tab.materials">자료모음</button>
+  <button class="tab" data-action="edit-tab" data-tab="winging" data-i18n="tab.winging">즉흥</button>
+</div></nav>
+
+<div id="editView-schedule">
   <nav class="day-rail" id="dayRail" aria-label="일차 이동" data-i18n-aria="sched.dayRail.aria"></nav>
   <div class="wrap">
     <div id="daysContainer"></div>
     <div class="sched-end">
       <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">새로운 일차 추가</button>
       <button class="reset-link edit-only" data-action="reset" data-i18n="sched.reset">초기화</button>
-      <div class="sched-tail" aria-hidden="true"></div>
     </div>
   </div>
 </div>
@@ -750,8 +412,9 @@
 <div id="editView-notes" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="note.section">메모</div>
+    <p class="pane-tip" data-i18n="note.tip" data-noprint>잊으면 안 되는 것과 챙길 것을 적어 두는 곳이에요.</p>
     <div id="notesContainer"></div>
-    <button class="add-block edit-only" data-action="add-note" data-i18n="note.add">+ 메모 추가</button>
+    <div class="add-row edit-only"><button class="add-block" data-action="add-note" data-i18n="note.add">+ 메모 추가</button><button class="add-block" data-action="note-pack" data-i18n="note.pack">준비물 목록 만들기</button></div>
     <div class="member-log-section" id="memberLogSection" hidden>
       <div class="member-log-title" data-i18n="collab.memberLog.title">멤버 활동 기록</div>
       <div id="memberLogContainer"></div>
@@ -762,6 +425,7 @@
 <div id="editView-expense" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="expense.section">지출</div>
+    <p class="pane-tip" data-i18n="exp.tip" data-noprint>일정마다 쓴 돈을 적으면 날짜별로 모아 더해 드려요.</p>
     <div id="expenseSummary" class="exp-summary"></div>
     <div id="expenseList"></div>
   </section>
@@ -770,6 +434,7 @@
 <div id="editView-materials" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="mat.section">자료모음</div>
+    <p class="pane-tip" data-i18n="mat.tip" data-noprint>예약 확인서, 지도 링크, 캡처한 사진을 한곳에 모아 두세요.</p>
     <div class="mat-group-title" data-i18n="mat.group.links">링크</div>
     <div id="linksContainer" class="links-grid"></div>
     <button class="add-block edit-only" data-action="add-link" data-i18n="mat.link.add">+ 링크 추가</button>
@@ -783,6 +448,7 @@
 <div id="editView-winging" hidden>
   <section class="wrap wing-body">
     <h2 class="wing-title" data-i18n="winging.title">정해진 길을 잠시 벗어나 볼 시간</h2>
+    <p class="pane-tip" data-i18n="wing.tip">계획에 없던 작은 일을 날마다 두 가지 골라 드려요. 하나라도 해 보면 풍경을 한 장 받아요.</p>
     <div class="wing-note wing-a"><p id="wingText1"></p></div>
     <div class="wing-note wing-b"><p id="wingText2"></p></div>
     <div class="wing-acts">
@@ -792,28 +458,35 @@
   </section>
 </div>
 
-</div>
-
 <footer>
   <div class="foot-btns foot-view">
     <button data-action="print-pdf" data-i18n="view.savePdf">PDF로 저장</button>
     <button data-action="share" data-i18n="view.share">공유하기</button>
   </div>
   <div class="foot-note" data-i18n="view.autosave">로그인한 계정에 자동 저장됩니다</div>
-  <div class="foot-note"><span data-i18n="view.hint.edit">[수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.</span><br><span data-i18n="view.hint.view">[보기모드]에서는 조회만 가능합니다.</span></div>
 </footer>
+<div class="sched-tail" aria-hidden="true"></div>
+</div>
+</div>
+
+<div class="mode-seg">
+  <button class="mode-seg-opt" data-mode="edit" data-action="set-mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500l1-4L16.300 4.700a2 2 0 0 1 3 3L8.500 18.500z"/></svg><span data-i18n="mode.edit">수정하기</span></button>
+  <button class="mode-seg-opt" data-mode="view" data-action="set-mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span data-i18n="mode.done">다 고쳤어요</span></button>
+</div>
 
 </section>
 
 <nav class="home-nav" id="homeNav" aria-label="주 메뉴" data-i18n-aria="nav.main.aria"><div>
   <button data-action="home-tab" data-tab="home" data-i18n="nav.home">창가</button>
-  <button data-action="home-tab" data-tab="sky" data-i18n="nav.sky">모은 하늘</button>
+  <button data-action="home-tab" data-tab="sky" data-i18n="nav.sky">풍경첩</button>
   <button data-action="home-tab" data-tab="trips" data-i18n="nav.trips">여행</button>
 </div></nav>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-sheet">
-    <div class="modal-context" id="modalContext"></div>
+    <h3 class="pop-h" data-i18n="exp.write">지출 적기</h3>
+    <p class="modal-context" id="modalContext"></p>
+    <label class="modal-where" id="mWhereRow" hidden><span data-i18n="exp.where">어느 일정에서 썼나요?</span><select id="mWhere"></select></label>
     <div class="modal-entries" id="modalEntries"></div>
     <div class="modal-form edit-only">
       <input id="mName" type="text" placeholder="항목명 (예: 점심)" data-i18n-ph="expense.modal.name.ph">
@@ -849,13 +522,19 @@
 </div>
 
 <script src="pixelroom-logo.js"></script>
+<script src="sky/words.js"></script>
 <script src="sky/cities.js"></script>
 <script src="sky/stories.js"></script>
 <script src="sky/daily.js"></script>
 <script src="sky/winging.js"></script>
 <script src="sky/kuri.js"></script>
+<script src="sky/faces.js"></script>
 <script src="sky/ad.js"></script>
 <script src="sky/sky.js"></script>
+<script src="sky/album.js"></script>
+<script src="sky/trip.js"></script>
+<script src="sky/trip-tabs.js"></script>
+<script src="sky/kuri-talk.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -880,6 +559,7 @@ function showScreen(name){
   });
   document.body.dataset.screen = name;
   paintNav();
+  if(name === 'editor' || name === 'settings') window.scrollTo(0, 0);
   if(name === 'mypage') tickWindow();
 }
 
@@ -1227,7 +907,6 @@ let curLang = LANGS.includes(document.documentElement.lang) ? document.documentE
 const I18N = {
   ko: {
     'nav.home':'창가',
-    'nav.sky':'모은 하늘',
     'nav.trips':'여행',
     'nav.main.aria':'주 메뉴',
     'landing.feat.daily':'하루 한 칸씩 채우며 모으는 하늘',
@@ -1244,13 +923,8 @@ const I18N = {
     'daily.edit':'고쳐 쓰기',
     'daily.write':'한 줄 적기',
     'daily.wait':'인터넷에 연결되면 저장할게요. 지금은 이 기기에만 있어요.',
-    'next.left':'{n}일',
-    'next.left1':'{n}일',
-    'next.on':'{n}일째',
-    'next.after':'다녀왔어요',
     'next.make':'여행 만들기',
     'month.title':'{m}의 창',
-    'month.count':'{n}번 열었어요. 쉬어 간 날은 눌러서 채울 수 있어요.',
     'month.short':'{n}번 열었어요',
     'month.none':'오늘 한 칸을 채우면 첫 창이 열려요.',
     'month.nonePast':'이 달에는 열린 창이 없어요.',
@@ -1260,30 +934,24 @@ const I18N = {
     'month.save':'이 달을 그림으로 저장',
     'month.saved':'그림을 저장했어요',
     'month.saveFail':'그림을 저장하지 못했어요. 잠시 뒤에 다시 해 주세요.',
-    'got.title':'받은 풍경',
     'got.count':'{all}장 중 {n}장',
     'got.attach':'여행에 붙이기',
-    'got.how':'하루 한 칸을 채우면 한 장씩 와요. 닫힌 창을 누르면 광고를 보고 열 수 있어요.',
     'got.on':'{d}에 받았어요',
-    'ad.title':'창 하나 열기',
-    'ad.day':'{d}의 창 열기',
-    'ad.why':'광고를 끝까지 보면 이 창이 열리고, 안에 있는 풍경을 받아요.',
+    'ad.day':'{d} 채우기',
+    'ad.why':'광고를 끝까지 보면 이 날의 창이 열리고, 안에 있는 풍경을 받아요.',
     'ad.left':'오늘 {n}번 남았어요',
-    'ad.over':'오늘은 세 번 다 열었어요. 내일 또 열 수 있어요.',
-    'ad.go':'광고 보고 열기',
+    'ad.over':'오늘은 세 번 다 채웠어요. 내일 또 채울 수 있어요.',
     'ad.wait':'불러오는 중',
     'ad.tag':'광고',
     'ad.house':'픽셀룸이 만드는 다른 것들',
     'ad.houseSub':'작은 방에서 앱과 게임을 만들고 있어요.',
     'ad.visit':'구경하러 가기',
-    'ad.sec':'{n}초 뒤에 열려요',
-    'ad.open':'창 열기',
+    'ad.sec':'{n}초 뒤에 채울 수 있어요',
+    'ad.open':'빈 날 채우기',
     'ad.quit':'그만 보기',
-    'ad.shut':'닫힌 창 {n}',
-    'ad.mine':'광고를 보고 연 창이에요',
+    'ad.mine':'광고를 보고 채운 날이에요',
     'stk.title':'이날에 붙일 풍경',
     'stk.mine':'붙인 풍경은 나에게만 보여요. PDF나 파일로 공유하면 함께 나가요.',
-    'stk.attach':'풍경 붙이기',
     'stk.change':'붙인 풍경 {name}, 바꾸기',
     'stk.remove':'떼기',
     'set.stickers':'일정에 붙인 풍경',
@@ -1305,13 +973,13 @@ const I18N = {
     'landing.consent.pre':'계속하면 ','landing.consent.mid':' 및 ','landing.consent.post':'에 동의하게 됩니다.',
     'landing.guideLink':'사용 가이드 보기','settings.guide':'사용 가이드',
 
-    'nav.toMypage':'← 내 여행','nav.opts.aria':'내 정보 및 옵션',
-    'nav.mode.view':'보기','nav.mode.edit':'수정',
+   'nav.opts.aria':'내 정보 및 옵션',
+
     'tab.schedule':'일정','tab.notes':'메모','tab.expense':'지출','tab.materials':'자료모음',
-    'winging.aria':'즉흥 모드','winging.reroll':'다시 뽑기','winging.title':'정해진 길을 잠시 벗어나 볼 시간',
+   'winging.reroll':'다시 뽑기','winging.title':'정해진 길을 잠시 벗어나 볼 시간',
 
     'mypage.h':'내 여행','mypage.newTrip':'새 여행 만들기','mypage.settingsRow':'내 정보 및 옵션',
-    'mypage.trip.untitled':'제목 없는 여행','mypage.trip.noDates':'날짜 미정','mypage.trip.dayUnit':'일',
+    'mypage.trip.untitled':'제목 없는 여행','mypage.trip.noDates':'날짜 미정',
     'mypage.loadError':'여행 정보를 불러오지 못했어요.',
 
     'settings.back.mytrips':'← 내 여행','settings.back.editor':'← 편집으로','settings.account':'내 계정',
@@ -1319,17 +987,17 @@ const I18N = {
     'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요. 사고에 대비한 백업에는 최대 14일 남아 있다가 지워져요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료와 활동 기록을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
     'settings.legal.terms':'이용약관','settings.legal.privacy':'개인정보처리방침',
 
-    'avatar.title':'아바타 선택','avatar.reset':'기본(✈)으로',
+    'avatar.title':'창가에 누가 앉을까요?',
 
     'theme.title':'컬러 테마','theme.a':'새벽','theme.b':'안개','theme.c':'한낮',
     'theme.d':'밤 (어두운 화면)','theme.e':'노을',
     'theme.badge.membership':'멤버십','theme.locked.overlay':'멤버십 전용',
     'theme.locked.alert':'“{name}” 은(는) 멤버십 전용 테마입니다.\n멤버십은 준비 중이에요.',
 
-    'sched.header.ph':'여행 제목을 입력하세요','sched.travelers.add.ph':'+ 이름 추가',
+    'sched.header.ph':'여행 제목을 입력하세요','sched.travelers.add.ph':'이름 추가',
     'sched.dayRail.aria':'일차 이동','sched.addDay':'＋ 새로운 일차 추가','sched.reset':'초기화',
     'sched.dayLabel.ph':'일정 제목','sched.addItem':'+ 일정 추가','sched.place.ph':'장소 / 할 일',
-    'sched.expense.aria':'지출 입력','sched.memo.ph':'메모',
+   'sched.memo.ph':'메모',
     'sched.day.deleteLastWarn':'최소 하루는 남아있어야 해요.',
     'sched.day.deleteConfirm':'이 날짜와 모든 일정을 삭제할까요?',
 
@@ -1340,7 +1008,7 @@ const I18N = {
     'note.doneHead':'완료된 항목 {n}개','note.doneTag':' (완료)',
 
     'expense.section':'지출','expense.total':'합계({cur})',
-    'expense.empty':'아직 기록된 지출이 없어요. 일정의 + 버튼으로 추가해보세요.',
+
     'expense.entry.none':'기록 없음',
     'expense.modal.name.ph':'항목명 (예: 점심)','expense.modal.amount.ph':'금액',
     'expense.modal.currency.ph':'화폐 단위 직접 입력 (예: 바트)','expense.modal.memo.ph':'메모 (선택)',
@@ -1359,8 +1027,8 @@ const I18N = {
     'mat.image.makePrivate':'나만보기로 전환','mat.image.makePublic':'나만보기 해제','mat.image.privateHidden':'비공개 사진입니다','mat.image.privateToggleFail':'설정을 바꾸지 못했어요. 연결을 확인해주세요.',
 
     'view.savePdf':'PDF로 저장','view.share':'공유하기','view.autosave':'로그인한 계정에 자동 저장됩니다',
-    'view.hint.edit':'[수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.',
-    'view.hint.view':'[보기모드]에서는 조회만 가능합니다.',
+
+
 
     'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인','sync.checking':'최신 내용 확인 중…',
 
@@ -1395,7 +1063,6 @@ const I18N = {
   },
   en: {
     'nav.home':'Window',
-    'nav.sky':'My skies',
     'nav.trips':'Trips',
     'nav.main.aria':'Main menu',
     'landing.feat.daily':'Fill one small square a day, collect a sky',
@@ -1412,13 +1079,8 @@ const I18N = {
     'daily.edit':'Edit',
     'daily.write':'Add a line',
     'daily.wait':'Only on this device for now. It will be saved when you’re back online.',
-    'next.left':'{n} days',
-    'next.left1':'{n} day',
-    'next.on':'Day {n}',
-    'next.after':'Back home',
     'next.make':'New trip',
     'month.title':'Windows of {m}',
-    'month.count':'You opened {n}. Tap a day you missed to fill it.',
     'month.short':'{n} opened',
     'month.none':'Fill today’s square to open the first window.',
     'month.nonePast':'No windows opened this month.',
@@ -1428,30 +1090,24 @@ const I18N = {
     'month.save':'Save this month as a picture',
     'month.saved':'Picture saved',
     'month.saveFail':'Couldn’t save the picture. Please try again in a moment.',
-    'got.title':'Skies you received',
     'got.count':'{n} of {all}',
     'got.attach':'Add to a trip',
-    'got.how':'Each day you fill brings one. Tap a closed window to open it with an ad.',
     'got.on':'Received on {d}',
-    'ad.title':'Open a window',
-    'ad.day':'Open the window for {d}',
-    'ad.why':'Watch an ad to the end and this window opens, with the picture inside for you.',
+    'ad.day':'Fill {d}',
+    'ad.why':'Watch an ad to the end and this day’s window opens, with the picture inside for you.',
     'ad.left':'{n} left today',
-    'ad.over':'You’ve opened three today. Come back tomorrow for more.',
-    'ad.go':'Watch and open',
+    'ad.over':'You’ve filled three today. Come back tomorrow for more.',
     'ad.wait':'Loading',
     'ad.tag':'Ad',
     'ad.house':'More from Pixelroom',
     'ad.houseSub':'Apps and games made in a small room.',
     'ad.visit':'Take a look',
-    'ad.sec':'Opens in {n}',
-    'ad.open':'Open the window',
+    'ad.sec':'Ready in {n}',
+    'ad.open':'Fill the day',
     'ad.quit':'Stop watching',
-    'ad.shut':'Closed window {n}',
-    'ad.mine':'Opened with an ad',
+    'ad.mine':'Filled with an ad',
     'stk.title':'Pick a sky for this day',
     'stk.mine':'Only you see it here. It is included when you share a PDF or file.',
-    'stk.attach':'Add a sky',
     'stk.change':'{name}, change',
     'stk.remove':'Remove',
     'set.stickers':'Skies on your plans',
@@ -1473,13 +1129,13 @@ const I18N = {
     'landing.consent.pre':'By continuing, you agree to the ','landing.consent.mid':' and ','landing.consent.post':'.',
     'landing.guideLink':'View the guide','settings.guide':'Guide',
 
-    'nav.toMypage':'← My trips','nav.opts.aria':'Account and options',
-    'nav.mode.view':'View','nav.mode.edit':'Edit',
+   'nav.opts.aria':'Account and options',
+
     'tab.schedule':'Itinerary','tab.notes':'Notes','tab.expense':'Expenses','tab.materials':'Files',
-    'winging.aria':'Winging it mode','winging.reroll':'Draw again','winging.title':'Time to step off the path for a while',
+   'winging.reroll':'Draw again','winging.title':'Time to step off the path for a while',
 
     'mypage.h':'My trips','mypage.newTrip':'New trip','mypage.settingsRow':'Account and options',
-    'mypage.trip.untitled':'Untitled trip','mypage.trip.noDates':'Dates TBD','mypage.trip.dayUnit':'d',
+    'mypage.trip.untitled':'Untitled trip','mypage.trip.noDates':'Dates TBD',
     'mypage.loadError':'Couldn’t load your trips.',
 
     'settings.back.mytrips':'← My trips','settings.back.editor':'← Back to editor','settings.account':'My account',
@@ -1487,17 +1143,17 @@ const I18N = {
     'settings.deleteAccount':'Delete account','account.delete.title':'Delete your account?','account.delete.lead':'The following is deleted right away and can’t be recovered. Safety backups keep a copy for up to 14 days, then it is erased.','account.delete.itemOwned':'{n} trip(s) you created — schedule, notes, expenses and files','account.delete.itemShared':'{n} of them will also disappear for the members you share them with','account.delete.itemJoined':'{n} trip(s) you joined — you leave them, and your uploads and activity log are removed','account.delete.itemProfile':'Avatar, theme and language settings, and your sign-in account','account.delete.tip':'Save any trip you need as a PDF first. You’ll confirm your Google sign-in in the next step.','account.delete.agree':'I understand and want to delete my account','account.delete.go':'Delete account','account.delete.reauthFail':'Sign-in wasn’t confirmed, so nothing was deleted.','account.delete.dataFail':'Some data couldn’t be deleted. Try again later or email hello@pixelroom.co.kr.','account.delete.authFail':'Your trips were deleted but the sign-in account wasn’t. Sign in and tap Delete again, or email hello@pixelroom.co.kr.','account.delete.done':'Your account has been deleted','account.delete.resume':'Your last account deletion didn’t finish. Continue deleting?','account.delete.resumeGo':'Continue deleting','account.delete.resumeLater':'Don’t delete',
     'settings.legal.terms':'Terms of Service','settings.legal.privacy':'Privacy Policy',
 
-    'avatar.title':'Choose avatar','avatar.reset':'Reset to default (✈)',
+    'avatar.title':'Who takes the window seat?',
 
     'theme.title':'Color theme','theme.a':'Dawn','theme.b':'Mist','theme.c':'Midday',
     'theme.d':'Night (dark)','theme.e':'Sunset',
     'theme.badge.membership':'Membership','theme.locked.overlay':'Members only',
     'theme.locked.alert':'“{name}” is a members-only theme.\nMembership is coming soon.',
 
-    'sched.header.ph':'Enter a trip title','sched.travelers.add.ph':'+ Add name',
+    'sched.header.ph':'Enter a trip title','sched.travelers.add.ph':'Add name',
     'sched.dayRail.aria':'Jump to day','sched.addDay':'+ Add a day','sched.reset':'Reset',
     'sched.dayLabel.ph':'Day title','sched.addItem':'+ Add stop','sched.place.ph':'Place / to-do',
-    'sched.expense.aria':'Add expense','sched.memo.ph':'Note',
+   'sched.memo.ph':'Note',
     'sched.day.deleteLastWarn':'You need at least one day.',
     'sched.day.deleteConfirm':'Delete this day and all its stops?',
 
@@ -1508,7 +1164,7 @@ const I18N = {
     'note.doneHead':'{n} completed','note.doneTag':' (done)',
 
     'expense.section':'Expenses','expense.total':'Total ({cur})',
-    'expense.empty':'No expenses yet. Use the + on a stop to add one.',
+
     'expense.entry.none':'No entries',
     'expense.modal.name.ph':'Item (e.g. Lunch)','expense.modal.amount.ph':'Amount',
     'expense.modal.currency.ph':'Currency (e.g. Baht)','expense.modal.memo.ph':'Note (optional)',
@@ -1527,8 +1183,8 @@ const I18N = {
     'mat.image.makePrivate':'Make only-me','mat.image.makePublic':'Make visible to others','mat.image.privateHidden':'Private photo','mat.image.privateToggleFail':'Couldn’t change this. Check your connection.',
 
     'view.savePdf':'Save as PDF','view.share':'Share','view.autosave':'Saved automatically to your account',
-    'view.hint.edit':'In Edit mode you can add and change everything.',
-    'view.hint.view':'View mode is read-only.',
+
+
 
     'sync.notSaved':'Not saved to cloud','sync.offline':'Check your connection','sync.checking':'Checking for updates…',
 
@@ -1563,7 +1219,6 @@ const I18N = {
   },
   ja: {
     'nav.home':'窓辺',
-    'nav.sky':'集めた空',
     'nav.trips':'旅行',
     'nav.main.aria':'メインメニュー',
     'landing.feat.daily':'一日ひとマス、空を集める',
@@ -1580,13 +1235,8 @@ const I18N = {
     'daily.edit':'書き直す',
     'daily.write':'ひとこと書く',
     'daily.wait':'今はこの端末だけにあります。ネットにつながったら保存します。',
-    'next.left':'あと{n}日',
-    'next.left1':'あと{n}日',
-    'next.on':'{n}日目',
-    'next.after':'おかえりなさい',
     'next.make':'旅行を作る',
     'month.title':'{m}の窓',
-    'month.count':'{n}回開けました。休んだ日は押すと埋められます。',
     'month.short':'{n}回開けました',
     'month.none':'今日のひとマスを埋めると、最初の窓が開きます。',
     'month.nonePast':'この月に開いた窓はありません。',
@@ -1596,30 +1246,24 @@ const I18N = {
     'month.save':'この月を画像で保存',
     'month.saved':'画像を保存しました',
     'month.saveFail':'画像を保存できませんでした。しばらくしてからもう一度お試しください。',
-    'got.title':'受け取った空',
     'got.count':'{all}枚中{n}枚',
     'got.attach':'旅行に貼る',
-    'got.how':'一日ひとマス埋めると一枚届きます。閉じた窓は、押すと広告を見て開けられます。',
     'got.on':'{d}に届きました',
-    'ad.title':'窓をひとつ開ける',
-    'ad.day':'{d}の窓を開ける',
-    'ad.why':'広告を最後まで見るとこの窓が開き、中の風景がもらえます。',
+    'ad.day':'{d}を埋める',
+    'ad.why':'広告を最後まで見るとこの日の窓が開き、中の風景がもらえます。',
     'ad.left':'今日はあと{n}回',
-    'ad.over':'今日は三回とも開けました。明日また開けられます。',
-    'ad.go':'広告を見て開ける',
+    'ad.over':'今日は三回とも埋めました。明日また埋められます。',
     'ad.wait':'読み込み中',
     'ad.tag':'広告',
     'ad.house':'ピクセルルームのほかの作品',
     'ad.houseSub':'小さな部屋でアプリとゲームを作っています。',
     'ad.visit':'見に行く',
-    'ad.sec':'あと{n}秒で開きます',
-    'ad.open':'窓を開ける',
+    'ad.sec':'あと{n}秒で埋められます',
+    'ad.open':'空いた日を埋める',
     'ad.quit':'やめる',
-    'ad.shut':'閉じた窓 {n}',
-    'ad.mine':'広告を見て開けた窓です',
+    'ad.mine':'広告を見て埋めた日です',
     'stk.title':'この日に貼る空',
     'stk.mine':'貼った空は自分にだけ見えます。PDFやファイルで共有すると一緒に入ります。',
-    'stk.attach':'空を貼る',
     'stk.change':'{name}、変更する',
     'stk.remove':'はがす',
     'set.stickers':'予定に貼った空',
@@ -1641,13 +1285,13 @@ const I18N = {
     'landing.consent.pre':'続行すると、','landing.consent.mid':'および','landing.consent.post':'に同意したことになります。',
     'landing.guideLink':'使い方ガイドを見る','settings.guide':'使い方ガイド',
 
-    'nav.toMypage':'← マイ旅行','nav.opts.aria':'アカウントとオプション',
-    'nav.mode.view':'表示','nav.mode.edit':'編集',
+   'nav.opts.aria':'アカウントとオプション',
+
     'tab.schedule':'旅程','tab.notes':'メモ','tab.expense':'支出','tab.materials':'資料',
-    'winging.aria':'即興モード','winging.reroll':'もう一度引く','winging.title':'決められた道から少し外れてみる時間',
+   'winging.reroll':'もう一度引く','winging.title':'決められた道から少し外れてみる時間',
 
     'mypage.h':'マイ旅行','mypage.newTrip':'新しい旅行を作成','mypage.settingsRow':'アカウントとオプション',
-    'mypage.trip.untitled':'無題の旅行','mypage.trip.noDates':'日程未定','mypage.trip.dayUnit':'日間',
+    'mypage.trip.untitled':'無題の旅行','mypage.trip.noDates':'日程未定',
     'mypage.loadError':'旅行情報を読み込めませんでした。',
 
     'settings.back.mytrips':'← マイ旅行','settings.back.editor':'← 編集に戻る','settings.account':'マイアカウント',
@@ -1655,17 +1299,17 @@ const I18N = {
     'settings.deleteAccount':'アカウント削除','account.delete.title':'アカウントを削除しますか?','account.delete.lead':'以下の情報はすぐに削除され、元に戻せません。事故に備えたバックアップには最長14日間残り、その後消去されます。','account.delete.itemOwned':'作成した旅行 {n}件 — 日程・メモ・支出・資料すべて','account.delete.itemShared':'そのうち {n}件は共有中のメンバーからも消えます','account.delete.itemJoined':'参加中の旅行 {n}件 — 旅行から抜け、アップロードした資料と活動記録を削除します','account.delete.itemProfile':'アバター・テーマ・言語の設定とログインアカウント','account.delete.tip':'必要な旅行は先にPDFで保存してください。次の手順でGoogleログインをもう一度確認します。','account.delete.agree':'内容を確認し、アカウントを削除します','account.delete.go':'アカウント削除','account.delete.reauthFail':'本人確認が完了しなかったため、削除していません。','account.delete.dataFail':'一部の情報を削除できませんでした。しばらくしてから再試行するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.authFail':'旅行の情報は削除しましたが、ログインアカウントの削除に失敗しました。再ログインしてもう一度削除するか、hello@pixelroom.co.kr までご連絡ください。','account.delete.done':'アカウントを削除しました','account.delete.resume':'前回のアカウント削除が完了していません。続けて削除しますか?','account.delete.resumeGo':'続けて削除','account.delete.resumeLater':'削除しない',
     'settings.legal.terms':'利用規約','settings.legal.privacy':'プライバシーポリシー',
 
-    'avatar.title':'アバターを選択','avatar.reset':'デフォルト（✈）に戻す',
+    'avatar.title':'窓側に座るのは誰？',
 
     'theme.title':'カラーテーマ','theme.a':'夜明け','theme.b':'霧','theme.c':'真昼',
     'theme.d':'夜（ダーク）','theme.e':'夕焼け',
     'theme.badge.membership':'メンバーシップ','theme.locked.overlay':'メンバー限定',
     'theme.locked.alert':'「{name}」はメンバーシップ限定のテーマです。\nメンバーシップは準備中です。',
 
-    'sched.header.ph':'旅行のタイトルを入力してください','sched.travelers.add.ph':'+ 名前を追加',
+    'sched.header.ph':'旅行のタイトルを入力してください','sched.travelers.add.ph':'名前を追加',
     'sched.dayRail.aria':'日付へ移動','sched.addDay':'＋ 新しい日を追加','sched.reset':'リセット',
     'sched.dayLabel.ph':'日程のタイトル','sched.addItem':'+ 予定を追加','sched.place.ph':'場所 / やること',
-    'sched.expense.aria':'支出を入力','sched.memo.ph':'メモ',
+   'sched.memo.ph':'メモ',
     'sched.day.deleteLastWarn':'少なくとも1日は残しておく必要があります。',
     'sched.day.deleteConfirm':'この日付とすべての予定を削除しますか？',
 
@@ -1676,7 +1320,7 @@ const I18N = {
     'note.doneHead':'完了した項目 {n}件','note.doneTag':' (完了)',
 
     'expense.section':'支出','expense.total':'合計（{cur}）',
-    'expense.empty':'まだ記録された支出がありません。予定の + ボタンで追加してみてください。',
+
     'expense.entry.none':'記録なし',
     'expense.modal.name.ph':'項目名（例: 昼食）','expense.modal.amount.ph':'金額',
     'expense.modal.currency.ph':'通貨単位を手入力（例: バーツ）','expense.modal.memo.ph':'メモ（任意）',
@@ -1695,8 +1339,8 @@ const I18N = {
     'mat.image.makePrivate':'自分だけに公開','mat.image.makePublic':'公開を解除','mat.image.privateHidden':'非公開の写真です','mat.image.privateToggleFail':'変更できませんでした。接続を確認してください。',
 
     'view.savePdf':'PDFで保存','view.share':'共有する','view.autosave':'ログイン中のアカウントに自動保存されます',
-    'view.hint.edit':'[編集モード]ではすべての項目を自由に入力・修正できます。',
-    'view.hint.view':'[表示モード]では閲覧のみ可能です。',
+
+
 
     'sync.notSaved':'クラウドに保存されていません','sync.offline':'インターネット接続を確認','sync.checking':'最新の内容を確認中…',
 
@@ -1731,7 +1375,6 @@ const I18N = {
   },
   zh: {
     'nav.home':'窗边',
-    'nav.sky':'收集的天空',
     'nav.trips':'旅行',
     'nav.main.aria':'主菜单',
     'landing.feat.daily':'每天填一格，收集一片天空',
@@ -1748,13 +1391,8 @@ const I18N = {
     'daily.edit':'修改',
     'daily.write':'写一句',
     'daily.wait':'目前只保存在本机，联网后会自动保存。',
-    'next.left':'还有{n}天',
-    'next.left1':'还有{n}天',
-    'next.on':'第{n}天',
-    'next.after':'已归来',
     'next.make':'新建旅行',
     'month.title':'{m}的窗',
-    'month.count':'打开了{n}次。错过的日子，点一下就能补上。',
     'month.short':'打开了{n}次',
     'month.none':'填好今天的一格，第一扇窗就会打开。',
     'month.nonePast':'这个月没有打开的窗。',
@@ -1764,30 +1402,24 @@ const I18N = {
     'month.save':'将本月存为图片',
     'month.saved':'图片已保存',
     'month.saveFail':'图片保存失败，请稍后再试。',
-    'got.title':'收到的风景',
     'got.count':'{n}/{all} 张',
     'got.attach':'贴到旅行里',
-    'got.how':'每填一格就会收到一张。点关着的窗，看广告也能打开。',
     'got.on':'{d}收到',
-    'ad.title':'打开一扇窗',
-    'ad.day':'打开{d}的窗',
-    'ad.why':'看完广告，这扇窗就会打开，里面的风景归你。',
+    'ad.day':'补上{d}',
+    'ad.why':'看完广告，这一天的窗就会打开，里面的风景归你。',
     'ad.left':'今天还剩{n}次',
-    'ad.over':'今天已经打开三次了。明天可以继续。',
-    'ad.go':'看广告打开',
+    'ad.over':'今天已经补了三次。明天可以继续。',
     'ad.wait':'加载中',
     'ad.tag':'广告',
     'ad.house':'Pixelroom 的其他作品',
     'ad.houseSub':'在小小的房间里制作应用和游戏。',
     'ad.visit':'去看看',
-    'ad.sec':'{n}秒后打开',
-    'ad.open':'打开窗',
+    'ad.sec':'{n}秒后可以补上',
+    'ad.open':'补上这一天',
     'ad.quit':'不看了',
-    'ad.shut':'关着的窗 {n}',
-    'ad.mine':'看广告打开的窗',
+    'ad.mine':'看广告补上的一天',
     'stk.title':'为这一天选一张风景',
     'stk.mine':'贴上的风景只有你能看到，分享 PDF 或文件时会一起发出。',
-    'stk.attach':'贴一张风景',
     'stk.change':'{name}，更换',
     'stk.remove':'取下',
     'set.stickers':'行程上的风景',
@@ -1809,13 +1441,13 @@ const I18N = {
     'landing.consent.pre':'继续即表示您接受','landing.consent.mid':'和','landing.consent.post':'。',
     'landing.guideLink':'查看使用指南','settings.guide':'使用指南',
 
-    'nav.toMypage':'← 我的旅行','nav.opts.aria':'账户与选项',
-    'nav.mode.view':'查看','nav.mode.edit':'编辑',
+   'nav.opts.aria':'账户与选项',
+
     'tab.schedule':'行程','tab.notes':'备注','tab.expense':'支出','tab.materials':'资料',
-    'winging.aria':'即兴模式','winging.reroll':'重新抽取','winging.title':'暂时偏离既定路线的时刻',
+   'winging.reroll':'重新抽取','winging.title':'暂时偏离既定路线的时刻',
 
     'mypage.h':'我的旅行','mypage.newTrip':'创建新旅行','mypage.settingsRow':'账户与选项',
-    'mypage.trip.untitled':'未命名的旅行','mypage.trip.noDates':'日期待定','mypage.trip.dayUnit':'天',
+    'mypage.trip.untitled':'未命名的旅行','mypage.trip.noDates':'日期待定',
     'mypage.loadError':'无法加载旅行信息。',
 
     'settings.back.mytrips':'← 我的旅行','settings.back.editor':'← 返回编辑','settings.account':'我的账户',
@@ -1823,17 +1455,17 @@ const I18N = {
     'settings.deleteAccount':'删除账号','account.delete.title':'要删除账号吗?','account.delete.lead':'以下信息将立即删除,且无法恢复。为防意外保留的备份最多保存14天,之后会清除。','account.delete.itemOwned':'你创建的 {n} 个行程 — 日程、备注、支出和资料全部删除','account.delete.itemShared':'其中 {n} 个也会从共享成员那里消失','account.delete.itemJoined':'你参与的 {n} 个行程 — 退出行程,并删除你上传的资料和活动记录','account.delete.itemProfile':'头像、主题、语言设置及登录账号','account.delete.tip':'请先把需要的行程保存为 PDF。下一步会再次确认 Google 登录。','account.delete.agree':'我已了解,确认删除账号','account.delete.go':'删除账号','account.delete.reauthFail':'未完成身份确认,未删除任何内容。','account.delete.dataFail':'部分信息未能删除。请稍后重试,或发送邮件至 hello@pixelroom.co.kr。','account.delete.authFail':'行程信息已删除,但登录账号删除失败。请重新登录后再点一次删除,或发送邮件至 hello@pixelroom.co.kr。','account.delete.done':'账号已删除','account.delete.resume':'上次的账号删除没有完成。要继续删除吗?','account.delete.resumeGo':'继续删除','account.delete.resumeLater':'不删除',
     'settings.legal.terms':'服务条款','settings.legal.privacy':'隐私政策',
 
-    'avatar.title':'选择头像','avatar.reset':'恢复默认（✈）',
+    'avatar.title':'谁来坐靠窗的位子？',
 
     'theme.title':'配色主题','theme.a':'清晨','theme.b':'薄雾','theme.c':'正午',
     'theme.d':'夜晚（深色）','theme.e':'晚霞',
     'theme.badge.membership':'会员','theme.locked.overlay':'会员专属',
     'theme.locked.alert':'“{name}”是会员专属主题。\n会员功能正在筹备中。',
 
-    'sched.header.ph':'请输入旅行标题','sched.travelers.add.ph':'+ 添加姓名',
+    'sched.header.ph':'请输入旅行标题','sched.travelers.add.ph':'添加姓名',
     'sched.dayRail.aria':'跳转到某一天','sched.addDay':'＋ 添加新的一天','sched.reset':'重置',
     'sched.dayLabel.ph':'行程标题','sched.addItem':'+ 添加行程','sched.place.ph':'地点 / 待办',
-    'sched.expense.aria':'输入支出','sched.memo.ph':'备注',
+   'sched.memo.ph':'备注',
     'sched.day.deleteLastWarn':'至少需要保留一天。',
     'sched.day.deleteConfirm':'要删除这一天及其所有行程吗？',
 
@@ -1844,7 +1476,7 @@ const I18N = {
     'note.doneHead':'已完成 {n} 项','note.doneTag':' (完成)',
 
     'expense.section':'支出','expense.total':'合计（{cur}）',
-    'expense.empty':'还没有记录任何支出。可以通过行程中的 + 按钮添加。',
+
     'expense.entry.none':'无记录',
     'expense.modal.name.ph':'项目名称（例如：午餐）','expense.modal.amount.ph':'金额',
     'expense.modal.currency.ph':'手动输入货币单位（例如：泰铢）','expense.modal.memo.ph':'备注（可选）',
@@ -1863,8 +1495,8 @@ const I18N = {
     'mat.image.makePrivate':'设为仅自己可见','mat.image.makePublic':'取消仅自己可见','mat.image.privateHidden':'私密照片','mat.image.privateToggleFail':'更改失败。请检查网络连接。',
 
     'view.savePdf':'保存为 PDF','view.share':'分享','view.autosave':'将自动保存到已登录的账户',
-    'view.hint.edit':'在[编辑模式]下可以自由输入和修改所有项目。',
-    'view.hint.view':'[查看模式]下仅可浏览。',
+
+
 
     'sync.notSaved':'未保存到云端','sync.offline':'请检查网络连接','sync.checking':'正在检查最新内容…',
 
@@ -1898,6 +1530,7 @@ const I18N = {
     'toast.shareDone':'已分享 ✓','toast.pdfSaved':'已保存 ✓',
   },
 };
+Object.keys(WORDS).forEach(k => LANGS.forEach((l, i) => { I18N[l][k] = WORDS[k][i]; }));
 function t(key, vars){
   let s = (I18N[curLang] && I18N[curLang][key]);
   if(s == null) s = (I18N.ko && I18N.ko[key]);
@@ -2443,19 +2076,9 @@ async function deleteAccount(){
 }
 
 /* ===== V2: SETTINGS ===== */
-const AVATARS = [
-  { id: 'default', glyph: '✈' }, { id: 'dog', glyph: '🐶' }, { id: 'cat', glyph: '🐱' },
-  { id: 'rabbit', glyph: '🐰' }, { id: 'tiger', glyph: '🐯' }, { id: 'fox', glyph: '🐵' },
-  { id: 'bear', glyph: '🐻' }, { id: 'panda', glyph: '🐼' }, { id: 'lion', glyph: '🦁' },
-];
-function avatarEmoji(id){
-  const a = AVATARS.find(x => x.id === id);
-  return a ? a.glyph : '✈';
-}
 function renderSettings(){
   const big = document.getElementById('setAvatarBig');
-  big.textContent = avatarEmoji(profile.avatarId);
-  big.classList.toggle('emoji', profile.avatarId && profile.avatarId !== 'default');
+  big.innerHTML = faceSVG(profile.avatarId);
   document.getElementById('setName').textContent = (currentUser && currentUser.displayName) || t('settings.account');
   document.getElementById('setEmail').textContent = (currentUser && currentUser.email) || '';
   const tv = document.getElementById('setThemeVal');
@@ -2469,23 +2092,18 @@ function renderSettings(){
 }
 let pendingAvatar = null;
 function openAvatarModal(){
-  pendingAvatar = profile.avatarId || 'default';
-  const grid = AVATARS.filter(a => a.id !== 'default').map(a =>
-    `<div class="av-cell${pendingAvatar === a.id ? ' sel' : ''}" data-avatar="${a.id}">${a.glyph}</div>`
-  ).join('');
-  document.getElementById('v2ModalBody').innerHTML =
-    '<div style="font-weight:700;font-size:13px;margin-bottom:4px">' + t('avatar.title') + '</div>' +
-    '<div class="av-grid">' + grid + '</div>';
+  pendingAvatar = faceOf(profile.avatarId);
+  const grid = Object.keys(FACES).map(id => `<button class="av-cell" data-avatar="${id}" aria-label="${escapeAttr(faceName(id))}">${faceSVG(id)}</button>`).join('');
+  document.getElementById('v2ModalBody').innerHTML = `<h3 class="pop-h">${t('avatar.title')}</h3><div class="av-grid">${grid}</div>`;
   document.getElementById('v2ModalActions').innerHTML =
     '<button class="v2-btn-ghost" data-action="v2modal-close">' + t('common.cancel') + '</button>' +
-    '<button class="av-reset" data-action="avatar-reset">' + t('avatar.reset') + '</button>' +
-    '<button class="v2-btn-solid" data-action="avatar-save" style="flex:0 0 auto;padding:8px 18px">' + t('common.save') + '</button>';
+    '<button class="v2-btn-solid" data-action="avatar-save">' + t('common.save') + '</button>';
   document.getElementById('v2Modal').hidden = false;
+  pickPendingAvatar(pendingAvatar);
 }
 function pickPendingAvatar(id){
   pendingAvatar = id;
-  document.querySelectorAll('#v2Modal .av-cell').forEach(c =>
-    c.classList.toggle('sel', c.dataset.avatar === id));
+  document.querySelectorAll('#v2Modal .av-cell').forEach(c => c.setAttribute('aria-pressed', c.dataset.avatar === id));
 }
 function saveAvatar(){
   document.getElementById('v2Modal').hidden = true;
@@ -2667,29 +2285,11 @@ function orderedTrips(){
   trips.forEach(tr => { if(!seen[tr.id]) out.push(tr); });  // tripOrder 누락분 뒤에 붙임
   return out;
 }
-function tripDatesLabel(trip){
-  return (trip.startDate ? dateRangeText(trip.startDate, trip.endDate) : t('mypage.trip.noDates')) + ' · ' + trip.dayCount + t('mypage.trip.dayUnit');
-}
 function renderMypage(){
   const av = document.getElementById('mpAvatar');
-  av.textContent = avatarEmoji(profile.avatarId);
-  av.classList.toggle('emoji', profile.avatarId && profile.avatarId !== 'default');
-  document.getElementById('mpName').textContent =
-    (currentUser && (currentUser.displayName || currentUser.email)) || t('settings.account');
+  av.innerHTML = faceSVG(profile.avatarId);
   renderWindow(); renderSky();
-  const list = orderedTrips();
-  // 5개 상한은 "내가 만든 여행" 기준 — 초대로 참여한 남의 여행은 세지 않는다(6/5 같은 표시 방지)
-  document.getElementById('mpCount').textContent = list.filter(tr => tr.ownerUid === currentUser.uid).length + ' / 5';
-  document.getElementById('mpList').innerHTML = list.map((trip, i) => `
-    <div class="mp-card" data-trip-id="${escapeAttr(trip.id)}" data-action="open-trip">
-      <span class="mp-arrows">
-        <button data-action="move-up" data-trip-id="${escapeAttr(trip.id)}" ${i === 0 ? 'disabled' : ''}>▲</button>
-        <button data-action="move-down" data-trip-id="${escapeAttr(trip.id)}" ${i === list.length - 1 ? 'disabled' : ''}>▼</button>
-      </span>
-      <div class="mp-title">${trip.title ? escapeHTML(trip.title) : t('mypage.trip.untitled')}</div>
-      <div class="mp-dates">${escapeHTML(tripDatesLabel(trip))}</div>
-      ${trip.ownerUid === currentUser.uid ? `<button class="mp-del" data-action="delete-trip" data-trip-id="${escapeAttr(trip.id)}">✕</button>` : ''}
-    </div>`).join('');
+  renderTrips();
 }
 
 function currentOrder(){ return orderedTrips().map(tr => tr.id); }
@@ -2708,9 +2308,10 @@ async function moveTrip(tripId, dir){
 function v2ModalOpen(bodyText, actionsHtml){
   document.getElementById('v2ModalBody').textContent = bodyText;
   document.getElementById('v2ModalActions').innerHTML = actionsHtml;
-  document.getElementById('v2Modal').hidden = false;
+  const m = document.getElementById('v2Modal');
+  m.classList.remove('sheet'); m.hidden = false;
 }
-function v2ModalClose(){ document.getElementById('v2Modal').hidden = true; }
+function v2ModalClose(){ const m = document.getElementById('v2Modal'); m.hidden = true; m.classList.remove('sheet'); }
 
 function showLimitModal(){
   v2ModalOpen(
@@ -2718,19 +2319,23 @@ function showLimitModal(){
     '<button class="v2-btn-solid" data-action="v2modal-close">' + t('common.confirm') + '</button>'
   );
 }
-async function handleNewTrip(){
+async function handleNewTrip(cityId){ // cityId: 꾸리가 고른 도시로 만들 때
+  v2ModalClose();
   if(suspension){ showSuspendedModal(); return; }
   if(trips.filter(tr => tr.ownerUid === currentUser.uid).length >= 5){ showLimitModal(); return; }
   document.getElementById('mpNewBtn').disabled = true;
   await withBusy((async () => {
     try{
-      const st = defaultState();
+      const st = defaultState(), city = CITIES.find(c => c.id === cityId);
+      if(city) st.title = t('trip.named', { p: L4(city.name) });
       const id = await createTrip(st);
       // 방금 만든 내용을 그대로 여니 재조회(loadTrip) 가 필요 없다 — createTrip 이 이미
       // 같은 내용을 써놓았고, trips 목록도 side effect 로 갱신해뒀다.
       openTripWithState(id, st, false);
       subscribeTripContent(id);
       subscribeTripMeta(id);
+      setMode('edit');
+      showToast(t(city ? 'trip.first' : 'trip.firstName'));
     }catch(e){ console.error('새 여행 생성 실패', e); alert(t('alert.tripCreateFail')); }
   })());
   document.getElementById('mpNewBtn').disabled = false;
@@ -3011,145 +2616,7 @@ async function logoutUser(){
 }
 
 /* ---------- RENDER ---------- */
-function renderHeader(){
-  document.getElementById('inputTitle').value = state.title || '';
-  renderTravelers();
-}
-function renderTravelers(){
-  const wrap = document.getElementById('travelersWrap');
-  wrap.innerHTML = state.travelers.map((name, idx) =>
-    `<span class="chip">${escapeHTML(name)}<button data-action="delete-traveler" data-idx="${idx}">✕</button></span>`
-  ).join('') +
-  `<span class="chip-add"><input id="newTravelerInput" type="text" placeholder="${t('sched.travelers.add.ph')}"><button data-action="add-traveler">＋</button></span>`;
-}
-function tabLabel(d, idx){
-  if(d.date){
-    const parts = d.date.split('-');
-    if(parts.length === 3) return parts[1] + '/' + parts[2];
-  }
-  return 'Day ' + (idx+1);
-}
-function dayCardHTML(d, idx){
-  return `<section id="day-${d.id}" class="day-card">
-    <div class="day-head">
-      <div class="day-headfields">
-        <div class="day-index">${t('sched.dayN', { n: idx + 1 })}</div>
-        <div class="day-date-row edit-only">
-          <span class="day-date-pick-wrap">
-            <span class="day-date-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-            <input type="date" class="day-date-native" data-day-id="${d.id}" value="${d.date||''}">
-          </span>
-          <input type="text" inputmode="numeric" maxlength="10" placeholder="YYYYMMDD" class="day-date" data-scope="day" data-day-id="${d.id}" data-field="date" value="${d.date||''}">
-        </div>
-        <span class="day-date-view view-only" data-day-id="${d.id}">${escapeHTML(dateText(d.date))}</span>
-        <input type="text" class="day-label" placeholder="${t('sched.dayLabel.ph')}" data-scope="day" data-day-id="${d.id}" data-field="label" value="${escapeAttr(d.label||'')}">
-      </div>
-      <div class="day-stk-slot"></div>
-      <button class="day-del edit-only" data-action="delete-day" data-day-id="${d.id}">✕</button>
-    </div>
-    <div class="tl">${d.items.map((it, idx) => itemHTML(d, it, idx, d.items.length)).join('')}</div>
-    <div class="day-foot edit-only"><button class="add-item" data-action="add-item" data-day-id="${d.id}">${t('sched.addItem')}</button></div>
-  </section>`;
-}
-function hourOptions(sel){
-  let out = '<option value="">--</option>';
-  for(let h=0; h<24; h++){ const v=String(h).padStart(2,'0'); out += `<option value="${v}"${sel===v?' selected':''}>${v}</option>`; }
-  return out;
-}
-function minuteOptions(sel){
-  let out = '<option value="">--</option>';
-  for(let m=0; m<60; m++){ const v=String(m).padStart(2,'0'); out += `<option value="${v}"${sel===v?' selected':''}>${v}</option>`; }
-  return out;
-}
-const EXP_COINS_SVG = '<svg class="exp-coins" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z"/><path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4"/><path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z"/><path d="M3 6v10c0 .888 .772 1.45 2 2"/><path d="M3 11c0 .888 .772 1.45 2 2"/></svg>';
-function expIconInner(cnt){ return EXP_COINS_SVG + (cnt ? `<span class="exp-cnt">${cnt}</span>` : ''); }
-function setExpIcon(el, cnt){ if(!el) return; el.innerHTML = expIconInner(cnt); el.classList.toggle('has', cnt > 0); }
-function itemHTML(d, it, idx, total){
-  const cnt = it.expenses.length;
-  const [hh, mm] = (it.time||'').split(':');
-  return `<div class="tl-item" data-item-id="${it.id}">
-    <span class="row-arrows edit-only">
-      <button data-action="move-item-up" data-day-id="${d.id}" data-item-id="${it.id}" ${idx===0?'disabled':''}>▲</button>
-      <button data-action="move-item-down" data-day-id="${d.id}" data-item-id="${it.id}" ${idx===total-1?'disabled':''}>▼</button>
-    </span>
-    <div class="tl-content">
-      <div class="tl-row">
-        <div class="tl-time-edit edit-only">
-          <select data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="hour">${hourOptions(hh||'')}</select><span class="tl-colon">:</span><select data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="minute">${minuteOptions(mm||'')}</select>
-        </div>
-        <span class="tl-time-view view-only">${escapeHTML(it.time || '')}</span>
-        <input type="text" class="tl-place" placeholder="${t('sched.place.ph')}" data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="place" value="${escapeAttr(it.place||'')}">
-        <button class="exp-icon${cnt?' has':''}" id="exp-icon-${d.id}-${it.id}" data-action="open-expense" data-day-id="${d.id}" data-item-id="${it.id}" aria-label="${t('sched.expense.aria')}">${expIconInner(cnt)}</button>
-        <button class="item-del edit-only" data-action="delete-item" data-day-id="${d.id}" data-item-id="${it.id}">✕</button>
-      </div>
-      <textarea class="tl-memo edit-only" placeholder="${t('sched.memo.ph')}" rows="1" data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="memo">${escapeHTML(it.memo||'')}</textarea>
-      <div class="tl-memo-view view-only" id="memo-view-${d.id}-${it.id}">${linkify(it.memo||'')}</div>
-    </div>
-  </div>`;
-}
-function renderDays(){
-  document.getElementById('daysContainer').innerHTML = state.days.map(dayCardHTML).join('');
-  document.getElementById('dayRail').innerHTML = state.days.map((d, idx) =>
-    `<button type="button" class="rail-node" data-action="jump-day" data-day-id="${d.id}" id="rail-${d.id}" aria-label="Day ${idx+1}"><span class="rail-dot"></span><span class="rail-lbl">Day ${idx+1}</span></button>`
-  ).join('');
-  paintSky();
-  renderDayStickers();
-  initObserver();
-  applyModeLock();
-  growNoteAreas();
-  fitSchedTail();
-}
-function navOffset(){ // 여행 화면 위쪽 띠의 높이(좁은 화면에서는 두 줄이 세 줄이 된다)
-  const h = document.querySelector('nav.tabs').offsetHeight || 100;
-  document.documentElement.style.setProperty('--nav-h', h + 'px');
-  return h;
-}
-/* 마지막(짧은) 일차도 화면 상단까지 올라오도록 '필요한 만큼만' 하단 여백 확보.
-   목표: 최대 스크롤 시 마지막 일차 카드 상단이 sticky 툴바 바로 아래(navOffset)에 온다.
-   ※ tail 을 0 으로 만들었다 되돌리면 스크롤 중 페이지가 튀므로, 현재 값 기준으로 델타 계산. */
-function fitSchedTail(){
-  const tail = document.querySelector('#editView-schedule .sched-tail');
-  if(!tail) return;
-  const cards = document.querySelectorAll('#daysContainer .day-card');
-  const last = cards[cards.length - 1];
-  if(!last){ if(tail.style.height !== '0px') tail.style.height = '0px'; return; }
-  const curTail = tail.getBoundingClientRect().height;
-  const lastTopAbs = last.getBoundingClientRect().top + window.scrollY;
-  const docH = document.documentElement.scrollHeight;          // 현재 tail 포함 전체 높이
-  // newTail = lastTopAbs + curTail + vh - docH - nav  (유도: maxScroll 에서 last.top === nav)
-  const next = Math.max(0, Math.round(lastTopAbs + curTail + window.innerHeight - docH - navOffset()));
-  // 최초 1회는 무조건 px 로 고정(그래야 vh 폴백에서 벗어나 URL 바에 안 흔들림), 이후엔 미세 변동 무시
-  if(!tail.style.height || Math.abs(next - curTail) > 2) tail.style.height = next + 'px';
-}
-function scrollToDay(dayId){
-  const el = document.getElementById('day-' + dayId);
-  if(!el) return;
-  // 진행 중인 관성 스크롤을 끊고(iOS Safari), scroll-margin-top 이 sticky 툴바 높이를 처리
-  window.scrollTo(window.scrollX, window.scrollY);
-  requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }));
-}
-
 /* ===== EDITOR TABS ===== */
-let currentEditorTab = 'schedule';
-function showEditorTab(name){
-  currentEditorTab = name;
-  document.body.dataset.etab = name;
-  document.querySelectorAll('[id^="editView-"]').forEach(v => {
-    v.hidden = (v.id !== 'editView-' + name);
-  });
-  document.querySelectorAll('#editTabs .tab[data-tab]').forEach(t => {
-    t.classList.toggle('active', t.dataset.tab === name);
-  });
-  const wingSwitch = document.getElementById('wingSwitch');
-  if(wingSwitch){
-    wingSwitch.classList.toggle('on', name === 'winging');
-    wingSwitch.setAttribute('aria-checked', name === 'winging' ? 'true' : 'false');
-  }
-  window.scrollTo(0, 0);
-  if(name === 'schedule'){ growNoteAreas(); fitSchedTail(); }
-  if(name === 'materials') ensureAttachmentsLoaded();
-  if(name === 'notes') growNoteAreas();
-}
 async function ensureAttachmentsLoaded(){
   if(!currentTripId || loadedAttTripId === currentTripId) return;
   attachmentsCache = {};
@@ -3175,7 +2642,6 @@ async function ensureAttachmentsLoaded(){
 }
 
 /* ===== 즉흥 모드 ===== */
-let wingFromTab = 'schedule';
 function todayLocalStr(){
   const d = new Date();
   const pad = n => String(n).padStart(2, '0');
@@ -3208,15 +2674,6 @@ function renderWinging(animate){
   if(profile.wingingDate !== todayLocalStr() || profile.wingingPicks.length !== 2) setNewWingingPicks();
   displayWingingPicks(animate);
 }
-function toggleWinging(){
-  if(currentEditorTab === 'winging'){
-    showEditorTab(wingFromTab);
-  } else {
-    wingFromTab = currentEditorTab;
-    showEditorTab('winging');
-    renderWinging(true);
-  }
-}
 function rerollWinging(){
   setNewWingingPicks();
   displayWingingPicks(true);
@@ -3226,66 +2683,15 @@ function rerollWinging(){
 const noteDoneCollapsed = new Set();
 function noteItemsOf(n){ return Array.isArray(n.items) ? n.items : []; }
 
-function chkRowHTML(n, it){
-  return `<div class="chk-row${it.done ? ' done' : ''}" data-note-id="${escapeAttr(n.id)}" data-item-id="${escapeAttr(it.id)}">
-    <input type="checkbox" class="chk-box" data-action="note-check" data-note-id="${escapeAttr(n.id)}" data-item-id="${escapeAttr(it.id)}"${it.done ? ' checked' : ''} aria-label="${t('note.item.check.aria')}">
-    <input type="text" class="chk-text edit-only" data-scope="note-item" data-note-id="${escapeAttr(n.id)}" data-item-id="${escapeAttr(it.id)}" value="${escapeAttr(it.text || '')}" placeholder="${t('note.item.ph')}">
-    <span class="chk-text-view view-only">${escapeHTML(it.text || '')}</span>
-    <button class="chk-del edit-only" data-action="note-del-item" data-note-id="${escapeAttr(n.id)}" data-item-id="${escapeAttr(it.id)}" aria-label="${t('note.item.delete.aria')}">✕</button>
-  </div>`;
-}
-const NOTE_SWITCH_ICON = '<svg class="nms-ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
 function noteDoneTag(){ return t('note.doneTag'); }
 const NOTE_DONE_RE = /\s*\((완료|done|完了|完成)\)\s*$/;
-function noteHTML(n, idx, arr){
-  const total = arr ? arr.length : 1;
-  const titleRow = `<div class="note-row">
-      <span class="row-arrows edit-only">
-        <button data-action="move-note-up" data-note-id="${escapeAttr(n.id)}" ${idx===0?'disabled':''}>▲</button>
-        <button data-action="move-note-down" data-note-id="${escapeAttr(n.id)}" ${idx===total-1?'disabled':''}>▼</button>
-      </span>
-      <input type="text" class="note-title" placeholder="${t('note.title.ph')}" data-scope="note" data-note-id="${escapeAttr(n.id)}" data-field="title" value="${escapeAttr(n.title||'')}">
-      <button class="item-del edit-only" data-action="delete-note" data-note-id="${escapeAttr(n.id)}">✕</button>
-    </div>`;
-  if(n.mode !== 'checklist'){
-    return `<div class="note-card" data-note-id="${escapeAttr(n.id)}">${titleRow}
-    <textarea class="note-content edit-only" placeholder="${t('note.content.ph')}" rows="2" data-scope="note" data-note-id="${escapeAttr(n.id)}" data-field="content">${escapeHTML(n.content||'')}</textarea>
-    <div class="note-content-view view-only" id="note-view-${n.id}">${linkify(n.content||'')}</div>
-    <div class="note-actions edit-only"><button class="note-mode-switch" data-action="note-toggle-mode" data-note-id="${escapeAttr(n.id)}">${NOTE_SWITCH_ICON}${t('note.toChecklist')}</button></div>
-  </div>`;
-  }
-  const items = noteItemsOf(n);
-  const undone = items.filter(i => !i.done);
-  const done = items.filter(i => i.done);
-  const collapsed = noteDoneCollapsed.has(n.id);
-  const doneBlock = done.length
-    ? `<div class="note-done-head${collapsed ? ' collapsed' : ''}" data-action="note-toggle-done" data-note-id="${escapeAttr(n.id)}">
-        <span class="chev">▼</span>${t('note.doneHead', { n: done.length })}
-      </div>
-      <div class="note-done-list">${done.map(it => chkRowHTML(n, it)).join('')}</div>`
-    : '';
-  return `<div class="note-card" data-note-id="${escapeAttr(n.id)}">${titleRow}
-    <div class="chk-list">${undone.map(it => chkRowHTML(n, it)).join('')}</div>
-    ${doneBlock}
-    <div class="note-actions edit-only">
-      <button class="chk-add" data-action="note-add-item" data-note-id="${escapeAttr(n.id)}">${t('note.addItem')}</button>
-      <button class="note-mode-switch" data-action="note-toggle-mode" data-note-id="${escapeAttr(n.id)}">${NOTE_SWITCH_ICON}${t('note.toMemo')}</button>
-    </div>
-  </div>`;
-}
 function autoGrowArea(el){
   if(!el) return;
   el.style.height = 'auto';
   el.style.height = el.scrollHeight + 'px';
 }
 function growNoteAreas(){
-  document.querySelectorAll('.note-content, .tl-memo').forEach(el => { if(el.offsetParent) autoGrowArea(el); }); // 안 보일 때는 높이를 잴 수 없다
-}
-function renderNotes(){
-  document.getElementById('notesContainer').innerHTML = state.notes.map(noteHTML).join('');
-  applyModeLock();
-  growNoteAreas();
-  renderMemberLog();
+  document.querySelectorAll('.note-content, .tl-memo, .tl-place, .h-title').forEach(el => { if(el.offsetParent) autoGrowArea(el); }); // 안 보일 때는 높이를 잴 수 없다
 }
 function memberLogHTML(entry){
   const key = { kick: 'collab.members.kickNoteText', recall: 'collab.blocked.recallNoteText' }[entry.type] || 'collab.join.noteText';
@@ -3374,57 +2780,10 @@ function normalizeUrl(u){
   if(!/^https?:\/\//i.test(u)) return 'https://' + u;
   return u;
 }
-function linkHTML(l){
-  // URL 미입력 상태면 href 를 아예 안 붙인다 — href="#" + target="_blank" 조합은
-  // 모바일 브라우저/인앱 웹뷰에서 표준과 다르게 처리되어(새 탭 대신 새로고침 등)
-  // 로그인 상태에서 앱이 마이페이지로 튕기는 현상으로 이어질 수 있다.
-  const hasUrl = !!(l.url && l.url.trim());
-  const viewAttrs = hasUrl ? ` href="${escapeAttr(normalizeUrl(l.url))}" target="_blank" rel="noopener"` : '';
-  return `<div class="link-card" data-link-id="${escapeAttr(l.id)}">
-    <div class="link-edit edit-only">
-      <input type="text" class="link-label" placeholder="${t('mat.link.label.ph')}" data-scope="link" data-link-id="${l.id}" data-field="label" value="${escapeAttr(l.label||'')}">
-      <input type="text" class="link-url" placeholder="${t('mat.link.url.ph')}" data-scope="link" data-link-id="${l.id}" data-field="url" value="${escapeAttr(l.url||'')}">
-      <button class="item-del edit-only" data-action="delete-link" data-link-id="${l.id}">✕</button>
-    </div>
-    <a class="link-btn view-only"${viewAttrs}>${escapeHTML(l.label || t('mat.link.fallback'))}</a>
-  </div>`;
-}
-function renderMaterials(){
-  document.getElementById('linksContainer').innerHTML = state.links.map(linkHTML).join('');
-  const atts = Array.isArray(state.attachments) ? state.attachments : [];
-  document.getElementById('attCount').textContent = atts.length + ' / 20';
-  document.getElementById('attList').innerHTML = atts.map(attThumbHTML).join('');
-  const addBtn = document.getElementById('attAddBtn');
-  if(addBtn) addBtn.disabled = atts.length >= 20;
-  applyModeLock();
-}
 /* ===== ATTACHMENTS ===== */
 let attachmentsCache = {};
 let loadedAttTripId = null;
 
-function attThumbHTML(a){
-  const src = attachmentsCache[a.id];
-  const isMine = !!(currentUser && a.uploaderUid === currentUser.uid);
-  const isPrivate = !!a.private;
-  const hiddenForMe = isPrivate && !isMine && !src;
-  const media = src
-    ? `<img class="att-img" src="${escapeAttr(src)}" alt="${escapeAttr(a.name || t('mat.image.alt'))}" data-action="att-open" data-att-id="${escapeAttr(a.id)}">`
-    : hiddenForMe
-      ? `<span class="att-img att-private-lock" aria-label="${t('mat.image.privateHidden')}">🔒</span>`
-      : `<span class="att-img" data-action="att-open" data-att-id="${escapeAttr(a.id)}"></span>`;
-  const privateBtn = isMine
-    ? `<button class="att-private-toggle edit-only" data-action="att-toggle-private" data-att-id="${escapeAttr(a.id)}" aria-label="${isPrivate ? t('mat.image.makePublic') : t('mat.image.makePrivate')}">${isPrivate ? '🔒' : '🔓'}</button>`
-    : '';
-  return `<div class="att-thumb" data-att-id="${escapeAttr(a.id)}">
-    <div class="att-img-wrap">
-      ${media}
-      ${privateBtn}
-      <button class="att-del edit-only" data-action="att-delete" data-att-id="${escapeAttr(a.id)}">✕</button>
-    </div>
-    <input class="att-name" data-scope="att" data-att-id="${escapeAttr(a.id)}" data-field="name"
-           value="${escapeAttr(a.name || '')}" placeholder="${t('mat.image.name.ph')}">
-  </div>`;
-}
 function openAttachmentViewer(id){
   const url = attachmentsCache[id];
   if(!url) return;
@@ -3525,111 +2884,9 @@ async function renameAttachment(id, name){
   try{ await attCol(currentTripId).doc(id).set({ name }, { merge: true }); }
   catch(e){ /* 이름은 state.attachments 에도 있으니 다음 flush 로 복구 */ }
 }
-function renderExpenseTab(){
-  let all = [];
-  state.days.forEach((d, di) => {
-    d.items.forEach(it => {
-      it.expenses.forEach(ex => {
-        all.push(Object.assign({}, ex, { dayLabel: tabLabel(d, di), place: it.place||'', dayId: d.id, itemId: it.id }));
-      });
-    });
-  });
-  const totals = {};
-  all.forEach(ex => { const cur = (ex.currency||'').trim() || '-'; totals[cur] = (totals[cur]||0) + (parseFloat(ex.amount)||0); });
-  const sumEl = document.getElementById('expenseSummary');
-  sumEl.innerHTML = Object.keys(totals).length
-    ? Object.entries(totals).map(([cur, sum]) => `<div class="sum-card"><div class="sum-cur">${t('expense.total', { cur: escapeHTML(cur) })}</div><div class="sum-amt" data-target="${sum}">0</div></div>`).join('')
-    : `<div class="empty-hint">${t('expense.empty')}</div>`;
-  sumEl.querySelectorAll('.sum-amt').forEach(el => animateCountUp(el, parseFloat(el.dataset.target || '0')));
-  document.getElementById('expenseList').innerHTML = all.map(ex => `<div class="exp-row">
-    <div class="exp-top">
-      <div class="exp-meta">${escapeHTML(ex.dayLabel)}${ex.place ? ' · ' + escapeHTML(ex.place) : ''}</div>
-      <div class="exp-actions edit-only">
-        <button class="exp-edit" data-action="edit-expense" data-day-id="${ex.dayId}" data-item-id="${ex.itemId}" data-exp-id="${ex.id}">${t('common.edit')}</button>
-        <button class="exp-del" data-action="delete-expense" data-day-id="${ex.dayId}" data-item-id="${ex.itemId}" data-exp-id="${ex.id}">${t('common.delete')}</button>
-      </div>
-    </div>
-    <div class="exp-detail"><span>${escapeHTML(ex.name||'')}</span><span class="exp-amt">${Number(ex.amount||0).toLocaleString()}${escapeHTML(ex.currency||'')}</span></div>
-    ${ex.note ? `<div class="exp-note">${escapeHTML(ex.note)}</div>` : ''}  </div>`).join('');
-}
 function rebuildAll(){
   renderHeader(); renderDays(); renderNotes(); renderMaterials(); renderExpenseTab();
 }
-
-/* ---------- OBSERVER (레일 활성 점) ---------- */
-/* IntersectionObserver 는 "변화가 있었다" 만 알려주므로, 콜백에서 기하학적으로
-   '툴바 바로 아래(~120px)에 상단이 가장 가까운 일차'를 골라 활성 처리한다.
-   → Day N 을 누르면 그 카드가 최상단에 오고, 활성 점도 정확히 Day N 이 된다. */
-function syncRailActive(){
-  const cards = document.querySelectorAll('#daysContainer .day-card');
-  if(!cards.length) return;
-  const vh = window.innerHeight;
-  let best = null, bestScore = Infinity;
-  cards.forEach(c => {
-    const r = c.getBoundingClientRect();
-    if(r.bottom < 130 || r.top > vh * 0.75) return;      // 화면 상단부에 없는 카드는 제외
-    const score = Math.abs(r.top - 120);
-    if(score < bestScore){ bestScore = score; best = c; }
-  });
-  if(!best){                                             // 경계 상황: 가장 많이 보이는 카드
-    let bestVis = -1;
-    cards.forEach(c => {
-      const r = c.getBoundingClientRect();
-      const vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-      if(vis > bestVis){ bestVis = vis; best = c; }
-    });
-  }
-  document.querySelectorAll('#dayRail .rail-node').forEach(a => a.classList.remove('active'));
-  if(best){
-    const n = document.getElementById('rail-' + best.id.replace(/^day-/, ''));
-    if(n) n.classList.add('active');
-  }
-}
-function initObserver(){
-  if(window._obs) window._obs.disconnect();
-  const obs = new IntersectionObserver(syncRailActive, { rootMargin:'0px 0px -40% 0px', threshold:[0, .5, 1] });
-  document.querySelectorAll('#daysContainer .day-card').forEach(sec => obs.observe(sec));
-  window._obs = obs;
-  syncRailActive();
-}
-let _railRaf = 0;
-window.addEventListener('scroll', () => {
-  if(_railRaf || currentEditorTab !== 'schedule' || currentScreen !== 'editor') return;
-  _railRaf = requestAnimationFrame(() => { _railRaf = 0; syncRailActive(); });
-}, { passive:true });
-/* 레일은 화면 스크롤 중에만 반투명하게 뜨고, 멈추면 사라진다.
-   손가락/커서를 레일에 올려두면 점을 누를 여유를 주기 위해 계속 유지. */
-let _railT = null;
-function railHide(delay){
-  clearTimeout(_railT);
-  _railT = setTimeout(() => {
-    const r = document.getElementById('dayRail');
-    if(r && !r.matches(':hover')) r.classList.remove('scrolling');
-  }, delay);
-}
-function showRail(){
-  const rail = document.getElementById('dayRail');
-  if(!rail || rail.hidden || currentEditorTab !== 'schedule' || currentScreen !== 'editor') return;
-  rail.classList.add('scrolling');
-  railHide(1200);
-}
-window.addEventListener('scroll', showRail, { passive:true });
-/* tail 재계산은 '화면 회전' 때만. resize 는 iOS 에서 스크롤 중 URL 바 접힘/펴짐으로도
-   나는데(높이만 변함), 거기 반응하면 여백이 고무줄처럼 튄다. orientation change 만 듣는다. */
-let _fitT = null;
-try{
-  matchMedia('(orientation: portrait)').addEventListener('change', () => {
-    clearTimeout(_fitT); _fitT = setTimeout(fitSchedTail, 250);
-  });
-}catch(e){}
-(function initRailAutohide(){
-  const rail = document.getElementById('dayRail');
-  if(!rail) return;
-  const keep = () => { rail.classList.add('scrolling'); clearTimeout(_railT); };
-  rail.addEventListener('pointerenter', keep);
-  rail.addEventListener('pointerdown', keep);
-  rail.addEventListener('pointerleave', () => railHide(900));
-})();
 
 /* ---------- 새 항목 등장 애니메이션 / 토스트 ---------- */
 function flashNew(selector){
@@ -3664,7 +2921,7 @@ function showToast(msg){
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  _toastTimer = setTimeout(() => el.classList.remove('show'), Math.max(1800, 1000 + msg.length * 70));   // 긴 말은 읽을 만큼 오래
 }
 
 /* ---------- ACTIONS ---------- */
@@ -3716,10 +2973,10 @@ function moveItem(dayId, itemId, dir){
   queuePatch({ ['days.' + dayId + '.itemOrder']: d.items.map(x => x.id) });
   renderDays(); save();
 }
-function addNote(){
-  const id = uid();
-  state.notes.push({ id, title:'', content:'' });
-  queuePatch({ noteOrder: state.notes.map(n => n.id), ['notes.' + id]: { title:'', content:'' } });
+function addNote(extra){
+  const id = uid(), n = Object.assign({ title:'', content:'' }, extra);
+  state.notes.push(Object.assign({ id }, n));
+  queuePatch({ noteOrder: state.notes.map(n => n.id), ['notes.' + id]: clone(n) });
   renderNotes(); save();
   flashNew(`.note-card[data-note-id="${CSS.escape(id)}"]`);
 }
@@ -3801,6 +3058,7 @@ function populateCurrencySelect(selected){
   }
 }
 function handleAuxChange(e){
+  if(e.target.id === 'mWhere') spendAt(e.target.value);
   if(e.target.id === 'mCurrency'){
     document.getElementById('mCurrencyCustom').style.display = (e.target.value === '__custom__') ? '' : 'none';
     if(e.target.value === '__custom__') document.getElementById('mCurrencyCustom').focus();
@@ -3816,7 +3074,7 @@ function handleAuxChange(e){
       if(textInput) textInput.value = val;
       const viewEl = document.querySelector(`.day-date-view[data-day-id="${dayId}"]`) || e.target.closest('.day-headfields').querySelector('.day-date-view');
       if(viewEl) viewEl.textContent = dateText(val);
-      repaintSky();
+      datesChanged();
       saveDebounced();
     }
   }
@@ -3825,16 +3083,17 @@ function handleAuxChange(e){
   }
 }
 function openExpenseModal(dayId, itemId){
-  modalDayId = dayId; modalItemId = itemId; editingExpenseId = null;
+  modalDayId = dayId; modalItemId = itemId; editingExpenseId = null; spendFromView = false;
+  document.getElementById('mWhereRow').hidden = true; document.getElementById('modalContext').hidden = false;
   const d = state.days.find(d => d.id === dayId);
   const it = d.items.find(i => i.id === itemId);
-  document.getElementById('modalContext').textContent = tabLabel(d, state.days.indexOf(d)) + (it.place ? ' · ' + it.place : '');
+  document.getElementById('modalContext').textContent = [dayName(d, state.days.indexOf(d)), it.place].filter(Boolean).join(', ');
   renderModalEntries();
   document.getElementById('mName').value = '';
   document.getElementById('mAmount').value = '';
   document.getElementById('mNote').value = '';
   document.getElementById('mCurrencyCustom').value = '';
-  populateCurrencySelect('');
+  populateCurrencySelect(curTag.last);
   document.getElementById('saveExpenseBtn').textContent = t('expense.modal.add');
   document.getElementById('modalOverlay').style.display = 'flex';
 }
@@ -3853,12 +3112,13 @@ function editExpense(dayId, itemId, expId){
 function closeExpenseModal(){
   document.getElementById('modalOverlay').style.display = 'none';
   modalDayId = null; modalItemId = null; editingExpenseId = null;
+  if(spendFromView){ spendFromView = false; setMode('view'); }
 }
 function renderModalEntries(){
   const d = state.days.find(d => d.id === modalDayId); if(!d) return;
   const it = d.items.find(i => i.id === modalItemId); if(!it) return;
   document.getElementById('modalEntries').innerHTML = it.expenses.length
-    ? it.expenses.map(ex => `<div class="me-row"><span>${escapeHTML(ex.name)} · ${Number(ex.amount).toLocaleString()}${escapeHTML(ex.currency)}</span><span class="me-actions edit-only"><button data-action="edit-expense" data-day-id="${modalDayId}" data-item-id="${modalItemId}" data-exp-id="${ex.id}">${t('common.edit')}</button><button data-action="delete-expense" data-day-id="${modalDayId}" data-item-id="${modalItemId}" data-exp-id="${ex.id}">✕</button></span></div>`).join('')
+    ? it.expenses.map(ex => `<div class="me-row"><span>${escapeHTML(ex.name)}</span><b>${escapeHTML(money(ex.amount, ex.currency))}</b><span class="me-actions edit-only"><button data-action="edit-expense" data-day-id="${modalDayId}" data-item-id="${modalItemId}" data-exp-id="${ex.id}">${t('common.edit')}</button><button data-action="delete-expense" data-day-id="${modalDayId}" data-item-id="${modalItemId}" data-exp-id="${ex.id}">✕</button></span></div>`).join('')
     : `<div class="empty-hint-sm">${t('expense.entry.none')}</div>`;
 }
 function saveExpense(){
@@ -3896,7 +3156,7 @@ function saveExpense(){
   } else {
     it.expenses.push({ id:uid(), name, amount, currency, note });
   }
-  setExpIcon(document.getElementById('exp-icon-' + modalDayId + '-' + modalItemId), it.expenses.length);
+  setExpLine(modalDayId, modalItemId);
   queuePatch({ ['days.' + modalDayId + '.items.' + modalItemId + '.expenses']: it.expenses });
   document.getElementById('mName').value = '';
   document.getElementById('mAmount').value = '';
@@ -3908,7 +3168,7 @@ function deleteExpenseEntry(dayId, itemId, expId){
   const d = state.days.find(d => d.id === dayId); if(!d) return;
   const it = d.items.find(i => i.id === itemId); if(!it) return;
   it.expenses = it.expenses.filter(e => e.id !== expId);
-  setExpIcon(document.getElementById('exp-icon-' + dayId + '-' + itemId), it.expenses.length);
+  setExpLine(dayId, itemId);
   queuePatch({ ['days.' + dayId + '.items.' + itemId + '.expenses']: it.expenses });
   if(modalDayId === dayId && modalItemId === itemId) renderModalEntries();
   renderExpenseTab(); save();
@@ -3923,6 +3183,7 @@ function setMode(mode){
   document.body.classList.remove('mode-edit','mode-view');
   document.body.classList.add('mode-' + mode);
   applyModeLock();
+  markBlank();
   growNoteAreas(); // 수정 모드로 전환되며 보이게 된 메모 textarea 높이 재계산
   fitSchedTail();   // 보기/수정 전환 시 카드 높이가 달라짐
   try{ localStorage.setItem('travel-template-mode', mode); }catch(e){}
@@ -3930,49 +3191,53 @@ function setMode(mode){
 
 const STATIC_CSS = `
   *{box-sizing:border-box;}
-  body{margin:0; color:var(--ink); background:var(--paper); font-family:var(--body); font-synthesis:none; font-size:15px; line-height:1.55; word-break:keep-all; overflow-wrap:break-word; font-variant-numeric:tabular-nums;}
+  body{margin:0; color:var(--ink); background:var(--paper); font-family:var(--body); font-synthesis:none; font-size:15.5px; line-height:1.6; word-break:keep-all; overflow-wrap:break-word;}
   .s-in{max-width:640px; margin:0 auto; padding:0 26px;}
-  .s-header{color:#fff; padding:38px 0 66px; background:linear-gradient(var(--night),var(--head) calc(100% - 50px),var(--horizon) calc(100% - 20px),var(--paper));}
-  .s-header h1{font-family:var(--display); font-weight:400; font-size:32px; line-height:1.28; margin:0 0 6px;}
-  .s-day-head{padding:20px 0 12px;}
-  .s-item .s-in{position:relative; padding-left:48px; padding-bottom:22px;}
-  .s-rail{position:absolute; left:26px; top:0; bottom:0; width:6px;}
-  .s-rail.first{border-radius:3px 3px 0 0;} .s-rail.last{border-radius:0 0 3px 3px;} .s-rail.first.last{border-radius:3px;}
-  .s-day-idx{font-size:14px; color:var(--ink-faint);}
+  .s-header{display:flex; flex-direction:column; justify-content:flex-end; min-height:360px; padding:40px 0 62px; color:#fff; text-align:center; background:linear-gradient(var(--night),var(--head)); background-size:cover; background-position:50% 58%; text-shadow:0 1px 14px rgba(16,26,44,.35);}
+  .s-header .s-in{width:100%;}
+  .s-header h1{font-family:var(--display); font-weight:400; font-size:32px; line-height:1.32; margin:0 0 6px;}
+  .s-header p{margin:0;}
+  main{position:relative; margin-top:-26px; padding-top:14px; border-radius:26px 26px 0 0; background:var(--paper);}
+  .s-day-head{padding:24px 0 18px;}
   .s-day-head .s-in{display:flex; justify-content:space-between; align-items:center; gap:16px;}
-  .s-day-date{font-family:var(--display); font-size:25px; line-height:1.3;}
+  .s-day-idx{font-size:14px; color:var(--ink-faint);}
+  .s-day-date{font-family:var(--display); font-size:26px; line-height:1.35;}
+  .s-day-label{color:var(--ink-soft);}
   .s-stk{width:60px; height:82px; flex:none; border-radius:26px; object-fit:cover; transform:rotate(5deg); box-shadow:0 0 0 3.5px #fff,0 7px 16px rgba(20,30,56,.32);}
-  .s-item-row{display:flex; gap:8px;}
-  .s-time{flex:none; width:54px; font-family:var(--display); font-size:18px; line-height:28px;}
-  .s-place{font-family:var(--display); font-size:20px; line-height:28px;}
-  .s-memo, .s-exp{color:var(--ink-soft); padding-left:62px; white-space:pre-wrap; overflow-wrap:anywhere;}
-  .s-block{padding:26px 0 4px;}
+  .s-item .s-in{display:flex; padding-bottom:26px;}
+  .s-time{flex:none; width:62px; font:500 25px/30px var(--num); font-variant-numeric:lining-nums tabular-nums;}
+  .s-what{position:relative; flex:1; min-width:0; padding-left:25px;}
+  .s-what::before{content:""; position:absolute; left:5px; top:0; bottom:-26px; width:1px; background:var(--line);}
+  .s-what::after{content:""; position:absolute; left:1px; top:9px; width:9px; height:12px; border-radius:4px; background:var(--paper); border:1.5px solid var(--teal); box-shadow:0 0 0 3px var(--paper);}
+  .s-item.last .s-what::before{bottom:auto; height:14px;}
+  .s-day-head + .s-item .s-what::before{top:14px;}
+  .s-day-head + .s-item.last .s-what::before{display:none;}
+  .s-place{font-family:var(--display); font-size:19.5px; line-height:30px;}
+  .s-memo, .s-exp{color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere;}
+  .s-exp{color:var(--teal); font-size:14.5px;}
+  .s-block{padding:30px 0 4px;}
   .s-title{font-family:var(--display); font-size:25px; margin-bottom:10px;}
-  .s-note{border-top:1px solid var(--line); padding:12px 0;}
-  .s-note-title{font-family:var(--display); font-size:18px;}
+  .s-note{border-top:1px solid var(--line); padding:14px 0;}
+  .s-note-title{font-family:var(--display); font-size:19px;}
   .s-note-content{white-space:pre-wrap;}
   .s-chk.done{color:var(--ink-faint); text-decoration:line-through;}
-  .s-sum{display:flex; gap:6px 28px; flex-wrap:wrap;}
-  .s-sum-amt{font-family:var(--display); font-size:30px; line-height:1.3;}
+  .s-sum{display:flex; gap:6px 34px; flex-wrap:wrap;}
+  .s-sum-amt{font:300 46px/1.1 var(--num); font-variant-numeric:lining-nums;}
   .s-link-btn{display:block; border-top:1px solid var(--line); padding:12px 0; color:var(--teal); text-underline-offset:4px;}
   .s-foot{padding:26px 0 34px; font-size:13px; color:var(--ink-faint);}
 `;
 
-function buildStaticGuideHTML(s, stickers = {}){
-  const plan = skyPlan(s, themeNow()), css = getComputedStyle(document.documentElement);
-  const rail = r => `<i class="s-rail${r.cls}" style="background:${r.css}"></i>`;
+// 파일 하나로 혼자 열리는 안내서. pic 은 위에 깔 그 도시의 그림(글자로 바꾼 것), 없으면 테마의 밤색만
+function buildStaticGuideHTML(s, stickers = {}, pic = ''){
+  const css = getComputedStyle(document.documentElement), meta = deriveTripMeta(s);
   const daysHTML = s.days.map((d, idx) => {
-    const rowOf = id => plan[idx].rows.find(r => r.id === id);
-    const itemsHTML = d.items.map(it => {
-      const expHTML = it.expenses.length
-        ? `<div class="s-exp">${it.expenses.map(ex => escapeHTML(ex.name) + ' ' + Number(ex.amount).toLocaleString() + escapeHTML(ex.currency)).join(' · ')}</div>`
-        : '';
-      return `<div class="s-item"><div class="s-in">${rail(rowOf(it.id))}
-        <div class="s-item-row"><span class="s-time">${escapeHTML(it.time||'')}</span><span class="s-place">${escapeHTML(it.place||'')}</span></div>
+    const items = d.items.filter(it => !isBlank(it));
+    const itemsHTML = items.map((it, i) => `<div class="s-item${i === items.length - 1 ? ' last' : ''}"><div class="s-in">
+        <span class="s-time">${escapeHTML(it.time||'')}</span>
+        <div class="s-what"><div class="s-place">${escapeHTML(it.place||'')}</div>
         ${it.memo ? `<div class="s-memo">${escapeHTML(it.memo)}</div>` : ''}
-        ${expHTML}
-      </div></div>`;
-    }).join('');
+        ${it.expenses.length ? `<div class="s-exp">${it.expenses.map(ex => escapeHTML((ex.name || '') + ' ' + money(ex.amount, ex.currency))).join(', ')}</div>` : ''}</div>
+      </div></div>`).join('');
     return `<section class="s-day">
       <div class="s-day-head"><div class="s-in"><div><div class="s-day-idx">${t('sched.dayN', { n: idx + 1 })}</div>${d.date ? `<div class="s-day-date">${escapeHTML(dateText(d.date))}</div>` : ''}${d.label ? `<div class="s-day-label">${escapeHTML(d.label)}</div>` : ''}</div>${stickers[d.id] ? `<img class="s-stk" src="${stickers[d.id]}" alt="">` : ''}</div></div>
       ${itemsHTML}
@@ -3996,17 +3261,15 @@ function buildStaticGuideHTML(s, stickers = {}){
         return `<a class="s-link-btn"${attrs}>${escapeHTML(l.label || t('mat.link.fallback'))}</a>`;
       }).join('')}</div></section>`
     : '';
-  let all = [];
-  s.days.forEach((d, di) => d.items.forEach(it => it.expenses.forEach(ex => all.push(Object.assign({}, ex)))));
-  const totals = {};
-  all.forEach(ex => { const c=(ex.currency||'').trim()||'-'; totals[c]=(totals[c]||0)+(parseFloat(ex.amount)||0); });
-  const expHTML = all.length
-    ? `<section class="s-block"><div class="s-title">${t('share.expense')}</div><div class="s-sum">${Object.entries(totals).map(([c,sum]) => `<div class="s-sum-card"><div>${t('expense.total', { cur: escapeHTML(c) })}</div><div class="s-sum-amt">${sum.toLocaleString()}</div></div>`).join('')}</div></section>`
+  const totals = Object.entries(tripTotals(s));
+  const expHTML = totals.length
+    ? `<section class="s-block"><div class="s-title">${t('share.expense')}</div><div class="s-sum">${totals.map(([c,sum]) => `<div class="s-sum-card"><div>${t('expense.total', { cur: escapeHTML(c) })}</div><div class="s-sum-amt">${sum.toLocaleString()}</div></div>`).join('')}</div></section>`
     : '';
+  const night = css.getPropertyValue('--night-rgb').trim(), sky = pic ? ` style="background-image:linear-gradient(rgba(${night},.3),rgba(${night},.2) 40%,rgba(${night},.84)),url('${pic}')"` : '';
   return `<!DOCTYPE html><html lang="${curLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHTML(s.title || t('share.defaultTitle'))}</title>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
-<style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--gold','--night','--head','--horizon','--display','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
-<header class="s-header"><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1><div class="s-travelers">${s.travelers.map(escapeHTML).join(' · ')}</div></div></header>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
+<style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--night','--head','--display','--num','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
+<header class="s-header"${sky}><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1>${meta.startDate ? `<p>${escapeHTML(tripDatesLabel(meta))}</p>` : ''}<p>${s.travelers.map(escapeHTML).join(', ')}</p></div></header>
 <main>${daysHTML}<div class="s-in">${notesHTML}${linksHTML}${expHTML}<div class="s-foot">Travel Template</div></div></main>
 </body></html>`;
 }
@@ -4050,7 +3313,7 @@ async function sharePdf(doc, filename){
 function pdfCopy(doc){
   const swap = (i, tag, cls, text) => { const s = doc.createElement(tag); s.id = i.id; s.className = cls; s.textContent = text; i.replaceWith(s); };
   doc.querySelectorAll('input.chk-box').forEach(i => swap(i, 'span', 'chk-box' + (i.checked ? ' on' : ''), i.checked ? '✓' : ''));
-  const title = doc.getElementById('inputTitle'); if(title) swap(title, 'div', title.className, title.value);
+  doc.querySelectorAll('.h-title, .tl-place, .day-label, .note-title').forEach(i => swap(i, 'div', i.className, i.value));
 }
 function exportPDF(){
   const filename = (state.title || t('pdf.filenameFallback')) + '.pdf';
@@ -4088,27 +3351,30 @@ function exportPDF(){
       // 페이지보다 큰 극단적인 경우에만(예: 메모가 아주 긴 항목) 최후 수단으로 픽셀 단위로 자른다.
       const sectionGroups = [];
       const headerEl = document.querySelector('.header-card');
-      if(headerEl) sectionGroups.push(Object.assign([headerEl], { sky: true }));
-      document.querySelectorAll('#daysContainer .day-card').forEach(dayCard => {
-        const group = [];
-        const head = dayCard.querySelector('.day-head');
-        if(head) group.push(head);
-        dayCard.querySelectorAll('.tl-item').forEach(item => group.push(item));
-        if(group.length) sectionGroups.push(Object.assign(group, { sky: true }));
-      });
-      [
-        document.querySelector('#editView-notes section'),
-        document.querySelector('#editView-expense section'),
-        document.getElementById('linksContainer'),
-      ].forEach(sec => { if(sec) sectionGroups.push([sec]); });
+      if(headerEl) sectionGroups.push([headerEl]);
+      const pieces = (root, sel) => [...document.querySelectorAll(sel.split(',').map(x => root + ' ' + x.trim()).join(','))].filter(el => el.offsetHeight);
+      document.querySelectorAll('#daysContainer .day-card').forEach(card => sectionGroups.push(pieces('#' + CSS.escape(card.id), '.day-head, .tl-item')));
+      if(state.notes.length) sectionGroups.push(pieces('#editView-notes', '.section-title, .note-card, .member-log-section'));
+      if(document.querySelector('.exp-day')) sectionGroups.push(pieces('#editView-expense', '.section-title, .exp-summary, .exp-day'));
+      if(state.links.length) sectionGroups.push([document.querySelector('#editView-materials .mat-group-title'), ...pieces('#linksContainer', '.link-card')]);
+      // 찍을 것과 그 이웃만 베끼게 해서 빨라지게 한다(이웃은 :first-child 같은 모양 규칙 때문에 남긴다)
+      const unrelated = sec => el => document.body.contains(el) && !sec.contains(el) && !el.contains(sec) && el.parentElement !== sec.parentElement;
 
       for(const group of sectionGroups){
-        for(const sec of group){
-          const canvas = await window.html2canvas(sec, { scale: 2, useCORS: true, backgroundColor: paperBg, onclone: pdfCopy });
+        // 폰에서 만들어도 글이 지나치게 크지 않도록 늘 640 너비로 그린다
+        const draw = sec => sec && window.html2canvas(sec, { scale: 2, useCORS: true, backgroundColor: paperBg, windowWidth: 640, onclone: pdfCopy, ignoreElements: unrelated(sec) });
+        const mmOf = c => c && c.width ? c.height / (c.width / imgWidth) : 0;
+        let ready = await draw(group[0]);
+        for(let i = 0; i < group.length; i++){
+          const canvas = ready;
+          ready = await draw(group[i + 1]);
           if(canvas.height === 0 || canvas.width === 0) continue;
           const pxPerMm = canvas.width / imgWidth;
+          // 제목만 쪽 끝에 남지 않게, 바로 다음 것까지 들어갈 자리가 없으면 함께 넘긴다
+          const pair = i === 0 ? mmOf(canvas) + mmOf(ready) : 0;
+          if(ready && y > margin && pair > pageHeight - margin - y && pair <= pageHeight - margin * 2){ doc.addPage(); y = margin; }
           let srcY = 0;
-          let remainingPx = canvas.height - (group.sky && canvas.height > 8 ? 2 : 0); // 하늘 칸은 맨 아랫줄(반쯤 비친 줄)을 빼서 이음매가 안 보이게
+          let remainingPx = canvas.height - (canvas.height > 8 ? 2 : 0); // 맨 아랫줄(반쯤 비친 줄)을 빼서 이음매가 안 보이게
           while(remainingPx > 0){
             let availableMm = pageHeight - margin - y;
             // 이 요소(항목 하나) 전체가 남은 공간엔 안 맞아도 새 페이지 전체에는 맞으면,
@@ -4124,7 +3390,7 @@ function exportPDF(){
             sliceCanvas.width = canvas.width;
             sliceCanvas.height = slicePx;
             sliceCanvas.getContext('2d').drawImage(canvas, 0, srcY, canvas.width, slicePx, 0, 0, canvas.width, slicePx);
-            doc.addImage(sliceCanvas.toDataURL('image/jpeg', 0.95), 'JPEG', margin, y, imgWidth, group.sky ? Math.min(sliceMm + .25, pageHeight - margin - y) : sliceMm);   // 하늘 칸은 살짝 겹쳐 실선이 안 보이게
+            doc.addImage(sliceCanvas.toDataURL('image/jpeg', 0.95), 'JPEG', margin, y, imgWidth, Math.min(sliceMm + .25, pageHeight - margin - y));   // 살짝 겹쳐 실선이 안 보이게
             y += sliceMm;
             srcY += slicePx;
             remainingPx -= slicePx;
@@ -4132,10 +3398,9 @@ function exportPDF(){
             if(remainingPx > 0){ doc.addPage(); y = margin; }
           }
         }
-        const next = sectionGroups[sectionGroups.indexOf(group) + 1];
-        if(!(group.sky && next && next.sky)) y += 4;   // 머리말과 일정은 한 하늘로 이어 붙인다
       }
 
+      y += 4;
       for(const a of (state.attachments || [])){
         const url = attachmentsCache[a.id];
         if(!url) continue;
@@ -4171,7 +3436,7 @@ function exportPDF(){
   });
 }
 async function shareGuide(){
-  const html = buildStaticGuideHTML(state, await stickerDataURIs(state.days));
+  const html = buildStaticGuideHTML(state, await stickerDataURIs(state.days), await dataURI(tripPic(state.title, currentTripId)));
   const fileName = (state.title || t('pdf.filenameFallback')) + '_완성가이드.html';
   const blob = new Blob([html], { type:'text/html' });
   try{
@@ -4214,20 +3479,32 @@ document.addEventListener('click', e => {
   if(a === 'month-go'){ monthGo(Number(btn.dataset.by)); return; }
   if(a === 'month-day'){ openMonthDay(btn.dataset.day); return; }
   if(a === 'month-save'){ withBusy(saveMonth()); return; }
+  if(a === 'day-why'){ dayWhy(btn.dataset.day); return; }
+  if(a === 'today-ask'){ openToday(); return; }
+  if(a === 'ask-fill'){ askFill(); return; }
+  if(a === 'ask-swap'){ dailySwap(); openToday(); return; }
   if(a === 'got-open'){ openGot(Number(btn.dataset.s)); return; }
-  if(a === 'ad-day'){ openAd({ day: btn.dataset.day }); return; }
-  if(a === 'ad-got'){ openAd({ s: Number(btn.dataset.s) }); return; }
+  if(a === 'got-all'){ toggleGot(); return; }
+  if(a === 'got-why'){ showToast(t('got.shutWhy')); return; }
+  if(a === 'ad-day'){ openAd(btn.dataset.day); return; }
   if(a === 'ad-go'){ goAd(); return; }
   if(a === 'ad-done' || a === 'ad-quit'){ endHouseAd(a === 'ad-done'); return; }
-  if(a === 'got-attach'){ attachFromMonth(); return; }
+  if(a === 'got-attach'){ openAttach(); return; }
+  if(a === 'attach-trip'){ withBusy(attachTrip(btn.dataset.tripId)); return; }
   if(a === 'open-stickers'){ openStickers(btn.dataset.dayId); return; }
   if(a === 'pick-sticker'){ pickSticker(btn.dataset.s); return; }
   if(a === 'toggle-stickers'){ setStickersHidden(!(daily && daily.hide)); renderSettings(); renderDayStickers(); return; }
   if(a === 'wing-done'){ wingingDone(); return; }
   if(a === 'edit-tab'){ showEditorTab(btn.dataset.tab); return; }
-  if(a === 'toggle-winging'){ toggleWinging(); return; }
+  if(a === 'tidy-trips'){ tidying = !tidying; renderTrips(); return; }
+  if(a === 'write-day'){ writeDay(btn.dataset.dayId); return; }
+  if(a === 'write-note'){ writeNote(); return; }
+  if(a === 'note-pack'){ writePackNote(); return; }
+  if(a === 'write-link'){ writeLink(); return; }
+  if(a === 'write-image'){ if(startEdit()) document.getElementById('attFileInput').click(); return; }
+  if(a === 'spend'){ openSpend(); return; }
   if(a === 'reroll-winging'){ rerollWinging(); return; }
-  if(a === 'jump-day'){ showRail(); scrollToDay(btn.dataset.dayId); return; }
+  if(a === 'jump-day'){ scrollToDay(btn.dataset.dayId); return; }
   if(a === 'add-day') addDay();
   else if(a === 'delete-day') deleteDay(btn.dataset.dayId);
   else if(a === 'add-item') addItem(btn.dataset.dayId);
@@ -4268,10 +3545,13 @@ document.addEventListener('click', e => {
   else if(a === 'reset') resetAll();
   else if(a === 'set-mode') setMode(btn.dataset.mode);
   else if(a === 'login'){ if(!btn.disabled){ btn.disabled = true; withBusy(loginWithGoogle()).finally(() => { btn.disabled = false; }); } }
-  else if(a === 'new-trip') handleNewTrip();
+  else if(a === 'new-trip') handleNewTrip(btn.dataset.city);
+  else if(a === 'kuri-open') openKuri();
+  else if(a === 'kuri-again') openPicks();
+  else if(a === 'pack') packToggle(btn);
   else if(a === 'delete-trip') showDeleteModal(btn.dataset.tripId);
   else if(a === 'confirm-delete-trip') confirmDeleteTrip(btn.dataset.tripId);
-  else if(a === 'open-trip') withBusy(openTrip(btn.dataset.tripId));
+  else if(a === 'open-trip'){ v2ModalClose(); withBusy(openTrip(btn.dataset.tripId)); }
   else if(a === 'move-up') moveTrip(btn.dataset.tripId, -1);
   else if(a === 'move-down') moveTrip(btn.dataset.tripId, 1);
   else if(a === 'back-to-mypage') goBackToMypage();
@@ -4284,7 +3564,6 @@ document.addEventListener('click', e => {
   else if(a === 'open-avatar') openAvatarModal();
   else if(a === 'open-theme') openThemeModal();
   else if(a === 'open-lang') openLangModal();
-  else if(a === 'avatar-reset') pickPendingAvatar('default');
   else if(a === 'avatar-save') saveAvatar();
   else if(a === 'v2modal-close') v2ModalClose();
   else if(a === 'logout') logoutUser();
@@ -4307,8 +3586,11 @@ document.getElementById('v2Modal').addEventListener('click', e => {
   if(e.target.id === 'v2Modal') v2ModalClose();
 });
 document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.matches('.h-title, .tl-place') && !e.isComposing){ e.preventDefault(); e.target.blur(); }   // 길면 줄이 바뀌지만 한 줄로 적는 칸
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.mp-card[data-action]')){ e.preventDefault(); e.target.click(); }
   if(e.key === 'Enter' && e.target.id === 'newTravelerInput'){ e.preventDefault(); addTraveler(); }
   if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); dailyFill(e.target.value); }
+  if(e.key === 'Enter' && e.target.id === 'askText' && !e.isComposing){ e.preventDefault(); askFill(); }
 });
 function handleFieldChange(e){
   const el = e.target;
@@ -4316,7 +3598,7 @@ function handleFieldChange(e){
   const scope = el.dataset.scope, field = el.dataset.field;
   if(scope === 'header'){
     state[field] = el.value;
-    if(field === 'title') repaintSky();
+    if(field === 'title'){ autoGrowArea(el); topSoon(); }
   } else if(scope === 'day'){
     const d = state.days.find(d => d.id === el.dataset.dayId);
     if(d){
@@ -4330,7 +3612,7 @@ function handleFieldChange(e){
       if(field === 'date'){
         const viewEl = document.querySelector(`.day-date-view[data-day-id="${d.id}"]`) || el.closest('.day-headfields').querySelector('.day-date-view');
         if(viewEl) viewEl.textContent = dateText(val);
-      repaintSky();
+      datesChanged();
         const nativeEl = el.closest('.day-headfields').querySelector('.day-date-native');
         if(nativeEl && /^\d{4}-\d{2}-\d{2}$/.test(val)) nativeEl.value = val;
       }
@@ -4345,10 +3627,10 @@ function handleFieldChange(e){
         const h = selects[0].value, m = selects[1].value;
         it.time = (h && m) ? (h + ':' + m) : '';
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.time']: it.time });
-        const viewEl = el.closest('.tl-row').querySelector('.tl-time-view');
+        const viewEl = el.closest('.tl-item').querySelector('.tl-time-view');
         if(viewEl) viewEl.textContent = it.time || '';
-        repaintSky();
       } else {
+        if(field === 'place') autoGrowArea(el);
         it[field] = el.value;
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.' + field]: el.value });
         if(field === 'memo'){
@@ -4385,23 +3667,7 @@ function handleFieldChange(e){
       queuePatch({ ['links.' + l.id + '.' + field]: el.value });
       const card = el.closest('.link-card');
       const btnEl = card && card.querySelector('.link-btn');
-      if(btnEl){
-        if(field === 'label') btnEl.textContent = el.value || t('mat.link.fallback');
-        if(field === 'url'){
-          const hasUrl = !!el.value.trim();
-          if(hasUrl){
-            btnEl.setAttribute('href', normalizeUrl(el.value));
-            btnEl.setAttribute('target', '_blank');
-            btnEl.setAttribute('rel', 'noopener');
-          } else {
-            // URL 을 비우면 href 자체를 제거 — href="#" 로 남기면 모바일 브라우저/
-            // 인앱 웹뷰에서 새로고침·이탈로 이어질 수 있다(linkHTML 의 렌더 시점 처리와 동일 원칙).
-            btnEl.removeAttribute('href');
-            btnEl.removeAttribute('target');
-            btnEl.removeAttribute('rel');
-          }
-        }
-      }
+      if(btnEl) btnEl.outerHTML = linkBtnHTML(l);
     }
   } else if(scope === 'att'){
     const a = (state.attachments || []).find(x => x.id === el.dataset.attId);

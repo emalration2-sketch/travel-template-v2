@@ -104,7 +104,7 @@ test('[회귀] 서버 확인 전에는 편집이 잠기고, 저장본 기반 편
 
   await page.evaluate((id) => openTrip(id), tripId);
   await page.waitForTimeout(50);
-  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await page.evaluate(() => setMode('edit'));
   await expect(page.locator('#inputTitle')).toBeDisabled();
   await expect(page.locator('#syncStatus')).toHaveText('최신 내용 확인 중…');
 

@@ -29,44 +29,22 @@ test('일정 글 뒤는 테마의 종이색 한 가지다. 색 띠도 구름도 
         if (c.backgroundImage !== 'none' || !['rgba(0, 0, 0, 0)', paper].includes(c.backgroundColor)) bad.push(el.className || el.id);
       });
       if (getComputedStyle(document.getElementById('daysContainer'), '::before').content !== 'none') bad.push('구름');
-      if (getComputedStyle(document.getElementById('editView-schedule')).backgroundColor !== paper) bad.push('바탕');
+      if (getComputedStyle(document.getElementById('tripSheet')).backgroundColor !== paper) bad.push('바탕');
       return { bad, ink: [...document.querySelectorAll('.tl-place, .tl-time-view, .day-date-view')].every(el => getComputedStyle(el).color === want) };
     }, th);
     expect(r, th).toEqual({ bad: [], ink: true });
   }
 });
 
-test('하늘색은 왼쪽의 가는 띠로만 흐르고, 해 지는 시각은 적지 않는다', async ({ page }) => {
+test('해 지는 시각도 무지개 띠도 없다. 시각과 글이 겹치지 않는다', async ({ page }) => {
   await open(page);
-  const rows = await page.locator('#day-d1 .tl > *').evaluateAll(els => els.map(e => [e.className.split(' ')[0], (e.querySelector('.tl-time-view, span:not(.row-arrows)') || e).textContent.trim().slice(0, 5)]));
-  expect(rows.map(r => r[0])).toEqual(['tl-item', 'tl-item', 'tl-item']);
+  await expect(page.locator('#day-d1 .tl > *')).toHaveCount(3);
   await expect(page.locator('#daysContainer')).not.toContainText(/해가 져요|일몰/);
   await expect(page.locator('#day-d1 .day-date-view')).toHaveText('4월 3일 토요일');
-  const rail = await page.locator('#day-d1 .tl > * > .sky-rail').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(); return { w: r.width, full: Math.abs(r.height - p.height) < 1, sky: e.style.background.includes('linear-gradient') }; }));
-  expect(rail.length).toBe(3);
-  rail.forEach(r => { expect(r.w).toBeLessThanOrEqual(8); expect(r.full && r.sky).toBe(true); });
-  // 띠는 글과 겹치지 않는다
-  const [x, t] = await page.evaluate(() => [document.querySelector('.sky-rail').getBoundingClientRect().right, document.querySelector('.tl-time-view').getBoundingClientRect().left]);
-  expect(t - x).toBeGreaterThanOrEqual(8);
+  await expect(page.locator('.sky-rail')).toHaveCount(0);
+  const [time, place] = await page.evaluate(() => ['.tl-time-view', '.tl-place'].map(s => { const r = document.createRange(); const e = document.querySelector(s); r.selectNodeContents(e); return s === '.tl-place' ? e.getBoundingClientRect().left : r.getBoundingClientRect().right; }));
+  expect(place - time).toBeGreaterThanOrEqual(16);
 });
-
-test('시각을 고치면 띠의 하늘색도 따라 바뀐다', async ({ page }) => {
-  await open(page);
-  await page.evaluate(() => setMode('edit'));
-  const rail = page.locator('.tl-item[data-item-id="i1"] .sky-rail'), was = await rail.evaluate(e => e.style.background);
-  await page.locator('.tl-item[data-item-id="i1"] select').first().selectOption('23');
-  await expect.poll(() => rail.evaluate(e => e.style.background)).not.toBe(was);
-});
-
-test('수정할 때 순서 화살표가 띠에 가리지 않는다', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await open(page);
-  await page.evaluate(() => setMode('edit'));
-  const [rail, arrow] = await page.evaluate(() => ['.tl-item .sky-rail', '.tl-item .row-arrows button'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.right]; }));
-  expect(arrow[0]).toBeGreaterThanOrEqual(rail[1]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-});
-
 
 test('여행 제목에서 꾸리가 꿈꿀 여행지 그림을 찾는다', async ({ page }) => {
   await page.goto('/');
@@ -92,14 +70,13 @@ test('받은 풍경을 날짜에 붙이고, 떼고, 숨길 수 있다. 여행 �
   expect(await page.evaluate(() => JSON.stringify(Object.entries(window.__test.dump()).filter(([k]) => k.startsWith('trips/'))))).toBe(before);
 });
 
-test('공유 파일에도 하늘색과 붙인 풍경이 들어간다', async ({ page }) => {
+test('공유 파일에도 붙인 풍경이 들어간다', async ({ page }) => {
   await open(page, { got: [7], start: '2026-12-01' });
   const html = await page.evaluate(async () => { placeSticker('t1', 'd1', 7); return buildStaticGuideHTML(state, await stickerDataURIs(state.days)); });
   expect(html).not.toContain('해가 져요');
   expect(html).toContain('4월 3일 토요일');
   expect(html).toContain('data:image/webp;base64,');
-  expect((html.match(/class="s-item"/g) || []).length).toBe(5);
+  expect((html.match(/class="s-item[ "]/g) || []).length).toBe(5);
   await page.setContent(html);
-  expect(await page.locator('.s-item').evaluateAll(els => els.every(e => getComputedStyle(e).backgroundImage === 'none' && e.querySelector('.s-rail')))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

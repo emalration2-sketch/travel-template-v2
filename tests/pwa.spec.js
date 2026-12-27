@@ -31,3 +31,11 @@ test('첨부 어댑터: data / storagePath 두 형식을 읽는다', async ({ pa
   }));
   expect(r).toEqual({ data: 'data:image/jpeg;base64,AAA', none: null, storageNoSdk: null, backend: 'firestore' });
 });
+
+test('화면을 이루는 파일은 모두 오프라인 목록에 있다', async () => {
+  const fs = require('fs'), path = require('path'), read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const used = [...read('index.html').matchAll(/(?:src|href)="(sky\/[\w-]+\.(?:js|css))"/g)].map(m => m[1]), shell = read('sw.js').match(/const SHELL = \[([\s\S]*?)\];/)[1];
+  expect(used.length).toBeGreaterThan(10);
+  expect(used.filter(f => !shell.includes(`'${f}'`))).toEqual([]);
+  for (const f of [...shell.matchAll(/'([^']+\.\w+)'/g)].map(m => m[1])) expect(fs.existsSync(path.join(__dirname, '..', f)), f).toBe(true);
+});

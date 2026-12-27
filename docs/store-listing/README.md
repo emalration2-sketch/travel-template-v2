@@ -29,7 +29,7 @@
 | 이용약관 | https://pixelroom.co.kr/#legal/travel-template/terms |
 | 계정 삭제 안내 | https://pixelroom.co.kr/#legal/travel-template/delete-account |
 | 카테고리 | 구글 「여행 및 지역정보」 / 애플 기본 「여행」, 보조 「생산성」 |
-| 가격·광고 | 무료, 앱 내 구매 없음, **광고 있음**(놓친 창을 열 때 스스로 고른 경우만. 지금은 픽셀룸 소개 광고) |
+| 가격·광고 | 무료, 앱 내 구매 없음, **광고 있음**(빈 날을 채울 때 스스로 고른 경우만. 지금은 픽셀룸 소개 광고) |
 
 ## 사용자가 정할 것
 

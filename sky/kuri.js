@@ -1,6 +1,5 @@
 /* 꾸리: 다음 여행에 따라 하는 짓이 달라지는 여행 가방.
-   화면에 설명을 적지 않는다. 지금 무엇을 하는지와 왜 그러는지가 소품(달력, 가는 곳의 풍경, 목록, 문)으로 보이게 그린다.
-   눈으로 못 보는 사람을 위한 말은 단추의 aria-label 에 있다(KURI_SAY). */
+   여기는 그림만 둔다. 옆에 붙는 말과 눌렀을 때 나오는 내용은 kuri-talk.js. */
 const KC = { ink: '#3a2628', line: '#5a382e', cream: '#f5e2c4', gold: '#dca94c', red: '#c9543f', blue: '#4f8296', paper: '#fdf8ee', navy: '#2b3550' };
 const KURI_EYES = {
   open: `<ellipse class="blink" cx="-8.500" cy="-58" rx="3.100" ry="3.600" fill="${KC.ink}"/><ellipse class="blink" cx="8.500" cy="-58" rx="3.100" ry="3.600" fill="${KC.ink}"/><circle cx="-7.500" cy="-59.400" r="1" fill="#fff"/><circle cx="9.500" cy="-59.400" r="1" fill="#fff"/>`,
@@ -76,24 +75,31 @@ const KURI_DEFS = `<defs><linearGradient id="kuBody" x1="0" y1="0" x2="0" y2="1"
   <clipPath id="kuDream"><path d="M149 73q-14-2-14-14 0-11 13-12 0-20 20-23 13-12 30-3 18-4 24 11 14 3 13 16-1 15-16 15-8 11-22 6-12 9-25 2-12 6-23 2z"/></clipPath>
   <clipPath id="kuCard"><rect x="184" y="26" width="54" height="52"/></clipPath><clipPath id="kuDoor"><rect x="213" y="13" width="90" height="136"/></clipPath>
   <clipPath id="kuWide"><rect x="4" y="2" width="332" height="134" rx="26"/></clipPath><clipPath id="kuSnap"><rect x="4" y="4" width="34" height="34"/></clipPath></defs>`;
+// 창가에서는 옆에 글이 붙으므로 꾸리 쪽만 잘라 쓴다(crop): [왼쪽, 너비]
+const KURI_CROP = { none: [18, 172], nap: [10, 236], sock: [2, 242], list: [22, 204], door: [74, 266], trip: [2, 336], back: [28, 230] };
 // o: { mood, n 남은 날/며칠째, days 여행 날 수, all/done 체크리스트, pic 가는 곳 그림, cheer }
 function kuriScene(o) {
   const shelf = o.mood === 'trip' ? '' : '<path d="M0 148h340v12H0z" fill="#fff" fill-opacity=".13"/><path d="M0 148.500h340" stroke="#fff" stroke-opacity=".6"/>';
-  return `<svg class="kuri-scene kuri-${o.mood}${o.cheer ? ' cheer' : ''}" viewBox="0 0 340 162" aria-hidden="true">${KURI_DEFS}${shelf}${KURI_ART[o.mood](Object.assign({ n: 1, pic: 'sky/st/88.webp' }, o))}</svg>`;
+  return `<svg class="kuri-scene kuri-${o.mood}${o.cheer ? ' cheer' : ''}" viewBox="${o.crop ? `${KURI_CROP[o.mood][0]} 0 ${KURI_CROP[o.mood][1]} 162` : '0 0 340 162'}" aria-hidden="true">${KURI_DEFS}${shelf}${KURI_ART[o.mood](Object.assign({ n: 1, pic: 'sky/st/88.webp' }, o))}</svg>`;
 }
 // 작은 꾸리 하나(광고를 볼지 묻는 창). 화면에 장면이 또 있을 수 있어 색 이름을 따로 쓴다
 const kuriMini = eyes => `<svg class="kuri-mini kuri-scene" viewBox="-52 -120 104 126" aria-hidden="true"><defs><linearGradient id="kuMini" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a673"/><stop offset="1" stop-color="#b9603d"/></linearGradient></defs>${kuriBody({ eyes }).replace('#kuBody', '#kuMini')}</svg>`;
-/* 여행 제목에서 꾸리가 꿈꿀 곳의 그림을 찾는다. 도시 24곳은 테마의 하늘로, 그 밖은 어울리는 풍경으로. 모르면 '' */
-function placePic(title, theme = themeNow()) {
-  const s = String(title || '').toLowerCase(); let best = '', pos = 1e9;
-  const look = (names, pic) => names.forEach(n => {
+/* 여행 제목에서 가는 곳을 찾는다. { c: 도시 } 또는 { st: 어울리는 풍경 번호 }. 모르면 null */
+function placeOf(title) {
+  const s = String(title || '').toLowerCase(); let best = null, pos = 1e9;
+  const look = (names, hit) => names.forEach(n => {
     const k = n.toLowerCase(); let i;
     // 로마자 이름과 한 글자 이름(빈)은 낱말로 떨어져 있을 때만 — Romeo, 빈손 같은 말에 걸리지 않게
     const edge = /^[a-z ]+$/.test(k) ? 'a-z' : /^[가-힣]$/.test(k) ? '가-힣' : '';
     if (edge) { const m = new RegExp('(^|[^' + edge + '])' + k + '([^' + edge + ']|$)').exec(s); i = m ? m.index : -1; } else i = s.indexOf(k);
-    if (i >= 0 && i < pos) { pos = i; best = pic; }
+    if (i >= 0 && i < pos) { pos = i; best = hit; }
   });
-  CITIES.forEach(c => look(c.name, cityPic(c.id, theme)));
-  PLACE_PICS.forEach(([names, st]) => look(names, 'sky/st/' + pad2(st) + '.webp'));
+  CITIES.forEach(c => look(c.name, { c }));
+  PLACE_PICS.forEach(([names, st]) => look(names, { st }));
   return best;
+}
+// 작은 그림. 도시 24곳은 테마의 하늘로, 그 밖은 풍경으로. 모르면 ''
+function placePic(title, theme = themeNow()) {
+  const p = placeOf(title);
+  return !p ? '' : p.c ? cityPic(p.c.id, theme) : 'sky/st/' + pad2(p.st) + '.webp';
 }

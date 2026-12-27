@@ -122,16 +122,6 @@ const DAILY_TASKS = [
   ['평소 지나치던 안내문 끝까지 읽기','Read a notice you always walk past','いつも通り過ぎる案内を最後まで読む','把平时路过的告示读到最后'],
   ['오늘 하루 중 한 장면만 남긴다면?','If you could keep one scene from today?','今日の一場面だけ残すなら？','如果只留下今天的一个画面？'],
 ];
-/* 꾸리: 다음 여행이 다가올수록 하는 짓이 달라지는 여행 가방 */
-const KURI_SAY = {
-  none:['꾸리가 갈 곳을 기다리며 자고 있어요','Kkuri is asleep, waiting for somewhere to go','クリが行き先を待ちながら眠っています','酷里睡着了，在等一个目的地'],
-  nap:['꾸리가 창가에 앉아 졸고 있어요','Kkuri is dozing by the window','クリが窓辺でうとうとしています','酷里正在窗边打瞌睡'],
-  sock:['꾸리가 양말을 고르다 방을 어질렀어요','Kkuri made a mess choosing socks','クリが靴下を選んで部屋を散らかしました','酷里挑袜子，把房间弄乱了'],
-  list:['꾸리가 아직 안 챙긴 것을 들고 서 있어요','Kkuri is holding something you haven’t packed','クリがまだ入れていないものを持って立っています','酷里拿着还没收拾的东西站着'],
-  door:['꾸리가 신발을 신고 문 앞에서 기다려요','Kkuri has shoes on and is waiting at the door','クリが靴を履いて玄関で待っています','酷里穿好鞋，在门口等着'],
-  trip:['꾸리가 오늘 날짜표를 달고 함께 다녀요','Kkuri is travelling with you, wearing today’s tag','クリが今日の札をつけて一緒に歩いています','酷里挂着今天的日期牌，和你同行'],
-  back:['꾸리가 배를 열어 기념품을 꺼내고 있어요','Kkuri is unpacking the souvenirs','クリがおみやげを取り出しています','酷里打开肚子，正往外拿纪念品'],
-};
 /* 풍경 100장. 그림은 sky/st/{번호 두 자리}.webp. 받은 번호가 저장되므로 새 것은 맨 뒤에 붙인다. */
 const STICKERS = [
   ['첫눈','First snow','初雪','初雪'], ['보름달','Full moon','満月','满月'], ['귤빛 저녁','Tangerine evening','みかん色の夕暮れ','橘色黄昏'], ['새벽 도시','City at dawn','夜明けの街','黎明的城市'],

@@ -9,6 +9,7 @@ async function signedInWith(page, order){
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.locator('#homeNav [data-tab="trips"]').click();
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
+  await page.click('#tidyBtn'); // 삭제와 순서 바꾸기는 '정리'를 눌렀을 때만 나온다
 }
 
 test('✕ → 확인 모달 → 삭제 시 목록/순서에서 제거', async ({ page }) => {

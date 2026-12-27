@@ -16,7 +16,7 @@ async function openEditor(page) {
 
 test('테마를 바꾸면 여행 화면의 머리와 종이색이 바로 바뀐다', async ({ page }) => {
   await openEditor(page);
-  const look = () => page.evaluate(() => [getComputedStyle(document.querySelector('.header-card')).backgroundImage, getComputedStyle(document.getElementById('editView-schedule')).backgroundColor, document.querySelector('meta[name="theme-color"]').content]);
+  const look = () => page.evaluate(() => [getComputedStyle(document.querySelector('.header-card')).backgroundImage, getComputedStyle(document.getElementById('tripSheet')).backgroundColor, document.querySelector('meta[name="theme-color"]').content]);
   const seen = [];
   for (const th of ['a', 'b', 'c', 'd', 'e']) { await page.evaluate(t => applyTheme(t), th); seen.push(await look()); }
   for (const i of [0, 1, 2]) expect(new Set(seen.map(s => s[i])).size, String(i)).toBe(5);

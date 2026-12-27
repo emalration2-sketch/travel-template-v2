@@ -14,15 +14,16 @@ async function openEditor(page){
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
 }
 
-test('스위치를 켜면 즉흥 모드가 뜨고 끄면 원래 탭으로 돌아간다', async ({ page }) => {
-  await openEditor(page);
-  await expect(page.locator('#editView-schedule')).toBeVisible();
-  await expect(page.locator('#editView-winging')).toBeHidden();
+const wing = page => page.locator('#editTabs [data-tab="winging"]'), sched = page => page.locator('#editTabs [data-tab="schedule"]');
 
-  await page.locator('#wingSwitch').click();
+test('즉흥 탭을 누르면 서로 다른 할 일 두 가지가 나오고, 무엇인지 설명이 있다', async ({ page }) => {
+  await openEditor(page);
+  await expect(page.locator('#editView-winging')).toBeHidden();
+  await wing(page).click();
   await expect(page.locator('#editView-winging')).toBeVisible();
   await expect(page.locator('#editView-schedule')).toBeHidden();
-  await expect(page.locator('#wingSwitch')).toHaveClass(/on/);
+  await expect(wing(page)).toHaveClass(/active/);
+  await expect(page.locator('#editView-winging .pane-tip')).toContainText('풍경');
 
   const t1 = await page.locator('#wingText1').textContent();
   const t2 = await page.locator('#wingText2').textContent();
@@ -30,46 +31,28 @@ test('스위치를 켜면 즉흥 모드가 뜨고 끄면 원래 탭으로 돌아
   expect(inPool).toBe(true);
   expect(t1).not.toBe(t2);
 
-  await page.locator('#wingSwitch').click();
+  await sched(page).click();
   await expect(page.locator('#editView-winging')).toBeHidden();
   await expect(page.locator('#editView-schedule')).toBeVisible();
-  await expect(page.locator('#wingSwitch')).not.toHaveClass(/on/);
+  await expect(wing(page)).not.toHaveClass(/active/);
 });
 
 test('같은 날 다시 열면 같은 미션 2개가 유지된다', async ({ page }) => {
   await openEditor(page);
-  await page.locator('#wingSwitch').click();
+  await wing(page).click();
   const first1 = await page.locator('#wingText1').textContent();
   const first2 = await page.locator('#wingText2').textContent();
 
-  await page.locator('#wingSwitch').click();  // 끄기
-  await page.locator('#wingSwitch').click();  // 다시 켜기 (같은 날)
+  await sched(page).click();
+  await wing(page).click();  // 같은 날 다시
 
   await expect(page.locator('#wingText1')).toHaveText(first1);
   await expect(page.locator('#wingText2')).toHaveText(first2);
 });
 
-test('즉흥 모드 중 다른 탭을 누르면 스위치가 꺼진 상태로 보이고, 한 번만 눌러도 재진입된다', async ({ page }) => {
-  await openEditor(page);
-  await page.locator('#wingSwitch').click();
-  await expect(page.locator('#editView-winging')).toBeVisible();
-  await expect(page.locator('#wingSwitch')).toHaveClass(/on/);
-
-  // 즉흥 모드가 켜진 채로 다른 탭(메모)을 누름 — 스위치 상태도 같이 꺼져야 함
-  await page.locator('#editTabs .tab[data-tab="notes"]').click();
-  await expect(page.locator('#editView-notes')).toBeVisible();
-  await expect(page.locator('#editView-winging')).toBeHidden();
-  await expect(page.locator('#wingSwitch')).not.toHaveClass(/on/);
-
-  // 이 상태에서 스위치를 한 번만 눌러도 즉시 즉흥 모드로 재진입해야 함 (두 번 눌러야 하면 버그)
-  await page.locator('#wingSwitch').click();
-  await expect(page.locator('#editView-winging')).toBeVisible();
-  await expect(page.locator('#wingSwitch')).toHaveClass(/on/);
-});
-
 test('다시 뽑기를 누르면 미션이 계정 프로필에도 저장된다', async ({ page }) => {
   await openEditor(page);
-  await page.locator('#wingSwitch').click();
+  await wing(page).click();
 
   await page.locator('[data-action="reroll-winging"]').click();
   const t1 = await page.locator('#wingText1').textContent();

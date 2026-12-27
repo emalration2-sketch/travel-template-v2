@@ -238,7 +238,7 @@ test('다른 컬러 테마', async ({ page, lang, shotDir }) => {
 test('수정 모드 지출 입력', async ({ page, lang, shotDir }) => {
   await boot(page, lang, 'a', 'edit');
   await openTrip1(page);
-  await page.locator('[id^="exp-icon-"]').first().click();
+  await page.locator('[data-action="open-expense"]').first().click();
   await expect(page.locator('#modalOverlay')).toBeVisible();
   await shot(page, shotDir, '08-add-expense');
 });

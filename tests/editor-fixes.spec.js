@@ -63,11 +63,9 @@ test('초기화 버튼: 일정 뷰 안, 링크형, 푸터엔 없음', async ({ p
   await expect(page.locator('#editView-schedule .reset-link')).toBeVisible();
 });
 
-test('힌트 문구 줄바꿈', async ({ page }) => {
-  await page.goto('/');
-  const html = await page.evaluate(() => [...document.querySelectorAll('footer .foot-note')].map(n => n.innerHTML).join('|'));
-  expect(html).toContain('<br>');
-  expect(html).toContain('[보기모드]에서는 조회만 가능합니다');
+test('아래쪽에는 저장된다는 말만 있고, 대괄호로 적은 사용법은 없다', async ({ page }) => {
+  await openTrip1(page);
+  await expect(page.locator('footer .foot-note')).toHaveText('로그인한 계정에 자동 저장됩니다');
 });
 
 test('동행자 칩: 보기모드 좌우 여백 대칭', async ({ page }) => {
@@ -92,23 +90,15 @@ test('마이페이지 카드: user-select none', async ({ page }) => {
   expect(us).toBe('none');
 });
 
-test('모드 세그먼트 토글: 활성 쪽만 밑줄이고 탭하면 전환', async ({ page }) => {
+test('수정하기 단추 하나로 고치기와 마치기를 오간다', async ({ page }) => {
   await openTrip1(page);
-  const viewOpt = page.locator('.mode-seg-opt[data-mode="view"]');
-  const editOpt = page.locator('.mode-seg-opt[data-mode="edit"]');
-  await expect(viewOpt).toBeVisible();
-  await expect(editOpt).toBeVisible();
-  // 이전 badge/버튼은 사라짐
-  expect(await page.locator('#stageBadge').count()).toBe(0);
-  expect(await page.locator('#modeBtn').count()).toBe(0);
-
-  await page.evaluate(() => setMode('edit'));
-  const line = el => el.evaluate(e => getComputedStyle(e).textDecorationLine);
-  expect(await line(editOpt)).toBe('underline');
-  expect(await line(viewOpt)).toBe('none');
-
-  await viewOpt.click();
-  await expect.poll(() => page.evaluate(() => document.body.classList.contains('mode-view'))).toBe(true);
-  expect(await line(viewOpt)).toBe('underline');
-  expect(await line(editOpt)).toBe('none');
+  await page.evaluate(() => setMode('view'));
+  const view = page.locator('.mode-seg-opt[data-mode="view"]'), edit = page.locator('.mode-seg-opt[data-mode="edit"]');
+  await expect(edit).toBeVisible();
+  await expect(view).toBeHidden();
+  await edit.click();
+  expect(await page.evaluate(() => document.body.classList.contains('mode-edit'))).toBe(true);
+  await expect(edit).toBeHidden();
+  await view.click();
+  expect(await page.evaluate(() => document.body.classList.contains('mode-view'))).toBe(true);
 });

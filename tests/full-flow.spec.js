@@ -24,6 +24,7 @@ test('로그인 → 새 여행 → 편집 → 목록 복귀 → 재오픈 → �
   await expect(page.locator('#inputTitle')).toHaveValue('방콕 4일');
 
   await page.locator('#backToMypage').click();
+  await page.click('#tidyBtn');
   await page.locator('.mp-card .mp-del').click();
   await page.locator('#v2Modal').getByText('삭제', { exact: true }).click();
   await expect(page.locator('.mp-card')).toHaveCount(0);

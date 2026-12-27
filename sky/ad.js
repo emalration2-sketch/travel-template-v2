@@ -1,4 +1,4 @@
-/* 광고로 창 열기: 쉬어 간 날이나 아직 못 받은 창을, 스스로 고른 광고 한 편을 끝까지 보고 연다. 하루 세 번까지.
+/* 광고로 창 열기: 쉬어 간 날의 창을, 스스로 고른 광고 한 편을 끝까지 보고 연다. 하루 세 번까지.
    AD.unit 에 구글 광고 관리자(Google Ad Manager)의 보상형 광고 단위 경로('/번호/이름')를 넣으면 구글 광고가 먼저 나온다.
    비어 있거나 틀 광고가 없으면 우리 광고(픽셀룸 소개)를 보여 준다. 이때는 바깥으로 아무것도 보내지 않는다. */
 const AD = { unit: '', perDay: 3, seconds: 5, src: 'https://securepubads.g.doubleclick.net/tag/js/gpt.js' };
@@ -7,11 +7,11 @@ const adLeft = () => { const a = daily && daily.ad; return a && a.d === todayLoc
 // 쉬어 간 날: 처음 쓴 날부터 어제까지 비어 있는 날
 const adDayOk = k => !!daily && !daily.days[k] && k < todayLocalStr() && k >= (daily.start || todayLocalStr());
 
-function openAd(target){ // { day:'2026-12-25' } 또는 { s: 풍경 번호 }
-  if(!daily || (target.day ? !adDayOk(target.day) : daily.got.includes(target.s))) return;
-  adTarget = target; const left = adLeft();
-  v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${left ? `<button class="v2-btn-solid" data-action="ad-go">${t('ad.go')}</button>` : ''}`);
-  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><div class="ad-ask"><span class="daily-port big"><i class="shade"></i></span>${kuriMini(left ? 'open' : 'sleep')}</div><h3>${escapeHTML(target.day ? t('ad.day', { d: dateText(target.day) }) : t('ad.title'))}</h3><p>${t(left ? 'ad.why' : 'ad.over')}</p>${left ? `<small>${t('ad.left', { n: left })}</small>` : ''}</div>`;
+function openAd(day){ // '2026-12-25'
+  if(!adDayOk(day)) return;
+  adTarget = day; const left = adLeft();
+  v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${left ? `<button class="v2-btn-solid" data-action="ad-go">${t('month.fill')}</button>` : ''}`);
+  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><div class="ad-ask"><span class="daily-port big"><i class="shade"></i></span>${kuriMini(left ? 'open' : 'sleep')}</div><h3>${escapeHTML(t('ad.day', { d: dateText(day) }))}</h3><p>${t(left ? 'ad.why' : 'ad.over')}</p>${left ? `<small>${t('ad.left', { n: left })}</small>` : ''}</div>`;
 }
 async function goAd(){
   const target = adTarget, btn = document.querySelector('[data-action="ad-go"]'); if(!target || !btn || btn.disabled || !adLeft()) return;
@@ -22,21 +22,18 @@ async function goAd(){
   if(seen === null) seen = await houseAd();
   if(seen) adGive(target);
 }
-function adGive(target){
+function adGive(day){
   const today = todayLocalStr();
-  if(!daily || !adLeft() || (target.day && !adDayOk(target.day))) return;
+  if(!daily || !adLeft() || !adDayOk(day)) return;
   daily.ad = { d: today, n: AD.perDay - adLeft() + 1 };
-  const s = target.day ? nextSticker() : target.s;
-  if(target.day){
-    daily.days[target.day] = { q: 0, s, t: '', a: true };
-    if(!daily.pend.days.includes(target.day)) daily.pend.days.push(target.day);
-  }
-  giveSticker(s); dailyKeep(); renderSky(); dailySend();
-  if(target.day) openMonthDay(target.day); else openGot(s);
+  const s = nextSticker();
+  daily.days[day] = { q: 0, s, t: '', a: true };
+  if(!daily.pend.days.includes(day)) daily.pend.days.push(day);
+  giveSticker(s); dailyKeep(); renderSky(); dailySend(); openMonthDay(day);
   document.querySelector('#v2ModalBody .day-pop').classList.add('just');
 }
 
-/* 우리 광고: 몇 초 뒤에 창 열기 단추가 나온다 */
+/* 우리 광고: 몇 초 뒤에 채우기 단추가 나온다 */
 function houseAd(){
   const box = document.createElement('div'); let left = AD.seconds;
   box.id = 'adView'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('ad.tag'));

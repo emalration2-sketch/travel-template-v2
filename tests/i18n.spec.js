@@ -55,7 +55,7 @@ test('정적 마크업: en 전환 시 nav/탭/표지/설정 텍스트가 영어'
   await page.goto('/');
   await page.evaluate(() => setLang('en'));
   await expect(page.locator('section[data-screen="landing"] .landing-login')).toHaveText('Continue with Google');
-  await expect(page.locator('#backToMypage')).toHaveText('← My trips');
+  await expect(page.locator('#backToMypage')).toHaveText('My trips');
   await expect(page.locator('#editTabs .tab[data-tab="schedule"]')).toHaveText('Itinerary');
   await expect(page.locator('#editTabs .tab[data-tab="materials"]')).toHaveText('Files');
   await expect(page.locator('#setLang [data-i18n]')).toHaveText('Language');
@@ -73,10 +73,10 @@ test('마이페이지 en: 무제목 여행 + 날짜 미정', async ({ page }) =>
   await page.evaluate(() => setLang('en'));
   await expect(page.locator('.mp-card .mp-title')).toHaveText('Untitled trip');
   await expect(page.locator('.mp-card .mp-dates')).toContainText('Dates TBD');
-  await expect(page.locator('.mp-card .mp-dates')).toContainText('3d');
+  await expect(page.locator('.mp-card .mp-dates')).toContainText('3 days');
 });
 
-test('설정 en: 편집에서 온 뒤로가기 + 아바타 모달 제목/초기화', async ({ page }) => {
+test('설정 en: 편집에서 온 뒤로가기 + 아바타 창 제목과 이름', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => { window.__test.seed('users/u1', { avatarId:'default', tripOrder:[] }); });
   await page.evaluate(() => window.__test.signIn({ uid:'u1', displayName:'K', email:'a@b.com' }));
@@ -86,8 +86,8 @@ test('설정 en: 편집에서 온 뒤로가기 + 아바타 모달 제목/초기�
   await expect(page.locator('#setBack')).toHaveText('← Back to editor');
 
   await page.evaluate(() => openAvatarModal());
-  await expect(page.locator('#v2ModalBody > div').first()).toHaveText('Choose avatar');
-  await expect(page.locator('#v2ModalActions .av-reset')).toHaveText('Reset to default (✈)');
+  await expect(page.locator('#v2ModalBody .pop-h')).toHaveText('Who takes the window seat?');
+  await expect(page.locator('#v2ModalBody .av-cell').first()).toHaveAttribute('aria-label', 'Kkuri');
 });
 
 test('테마 피커 en: 카드명/제목/잠금 오버레이/업셀 알림', async ({ page }) => {
@@ -160,9 +160,9 @@ test('일정 탭 en: 일차/항목 템플릿의 placeholder·버튼·aria', asyn
   await expect(page.locator('#daysContainer .day-label')).toHaveAttribute('placeholder', 'Day title');
   await expect(page.locator('#daysContainer .add-item')).toHaveText('+ Add stop');
   await expect(page.locator('#daysContainer .tl-place')).toHaveAttribute('placeholder', 'Place / to-do');
-  await expect(page.locator('#daysContainer .exp-icon')).toHaveAttribute('aria-label', 'Add expense');
+  await expect(page.locator('#daysContainer .exp-line')).toHaveText('Add spending');
   await expect(page.locator('#daysContainer .tl-memo')).toHaveAttribute('placeholder', 'Note');
-  await expect(page.locator('#newTravelerInput')).toHaveAttribute('placeholder', '+ Add name');
+  await expect(page.locator('#newTravelerInput')).toHaveAttribute('placeholder', 'Add name');
 });
 
 test('메모 탭 en: placeholder·전환버튼·완료헤더 + (완료) 태그 언어무관 왕복', async ({ page }) => {
@@ -278,8 +278,8 @@ test('Task 12 지출 탭 en: 빈 상태 / 합계 pill / 모달 버튼 / 통화 �
   await page.locator('#editTabs .tab[data-tab="expense"]').click();
   await page.evaluate(() => setLang('en'));
 
-  await expect(page.locator('#editView-expense .empty-hint'))
-    .toHaveText('No expenses yet. Use the + on a stop to add one.');
+  await expect(page.locator('#editView-expense .empty p'))
+    .toHaveText('Nothing spent yet. Start with a cup of coffee?');
 
   await page.evaluate(() => {
     state.days[0].items[0].expenses.push({ id:'e1', name:'Coffee', amount:'5', currency:'USD', note:'' });
@@ -411,7 +411,7 @@ test('ja 전환: 편집기·설정·지출 모달 렌더가 일본어 카탈로�
   await page.evaluate(() => setLang('ja'));
 
   // 정적 마크업 + 탭
-  await expect(page.locator('#backToMypage')).toHaveText('← マイ旅行');
+  await expect(page.locator('#backToMypage')).toHaveText('マイ旅行');
   await expect(page.locator('#editTabs .tab[data-tab="schedule"]')).toHaveText('旅程');
   await expect(page.locator('#editTabs .tab[data-tab="materials"]')).toHaveText('資料');
 
@@ -507,7 +507,7 @@ test('zh 전환: 편집기·설정·지출 모달 렌더가 중국어 카탈로�
   await page.evaluate(() => setLang('zh'));
 
   // 정적 마크업 + 탭
-  await expect(page.locator('#backToMypage')).toHaveText('← 我的旅行');
+  await expect(page.locator('#backToMypage')).toHaveText('我的旅行');
   await expect(page.locator('#editTabs .tab[data-tab="schedule"]')).toHaveText('行程');
   await expect(page.locator('#editTabs .tab[data-tab="materials"]')).toHaveText('资料');
 

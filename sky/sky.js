@@ -1,4 +1,4 @@
-/* 창가: 지금 거기는(도시 하늘), 하루 한 칸, 모은 하늘, 꾸리, 일정표의 하늘색.
+/* 창가: 지금 거기는(도시 하늘), 하루 한 칸, 꾸리. 풍경첩은 album.js.
    index.html 의 t / escapeHTML / currentUser / fbDb / trips 등을 함께 쓴다(같은 페이지의 스크립트라 이름을 공유).
    여기서는 여행 문서를 바꾸지 않는다 — 하루 기록은 users/{uid}/daily 아래에만 둔다. */
 const L4 = a => (a && (a[Math.max(0, LANGS.indexOf(curLang))] || a[0])) || '';
@@ -155,18 +155,6 @@ function pickCity(now, notId, min){
   return (other.length ? other : pool)[Math.floor(Math.random() * (other.length || pool.length))];
 }
 
-/* ===== 일정 옆 띠의 하늘색: 하루의 분(0~1439) -> 색 ===== */
-const RAIL = [[0,'#27345f'],[270,'#3b4a7d'],[345,'#8f7fae'],[395,'#e8a08c'],[455,'#f0c195'],[560,'#8fc4df'],[720,'#5ea9d4'],[900,'#74b4d6'],[1010,'#efc27a'],[1095,'#e8835f'],[1140,'#b8607f'],[1190,'#6a5596'],[1260,'#3b4a7d'],[1440,'#27345f']];
-const toRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const toHex = c => '#' + c.map(v => pad2(Math.max(0, Math.min(255, Math.round(v))).toString(16))).join('');
-const mixHex = (a, b, k) => { const x = toRgb(a), y = toRgb(b); return toHex(x.map((v, i) => v + (y[i] - v) * k)); };
-function railAt(min, theme){
-  const m = ((min % 1440) + 1440) % 1440; let i = 1; while(RAIL[i][0] < m) i++;
-  const c = mixHex(RAIL[i - 1][1], RAIL[i][1], (m - RAIL[i - 1][0]) / (RAIL[i][0] - RAIL[i - 1][0])), rgb = toRgb(c);
-  if(theme === 'b'){ const g = rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11; return mixHex(c, toHex([g, g + 4, g + 7]), .6); }   // 안개는 색을 뺀다
-  return theme === 'd' && Math.max(...rgb) < 150 ? mixHex(c, '#8296d0', .45) : c;   // 어두운 화면에서는 밤하늘도 보이게
-}
-
 /* ===== 날짜 ===== */
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(new Date(s + 'T12:00:00'));
 const LOCALE = () => ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' })[curLang] || 'en-US';
@@ -187,12 +175,12 @@ function dateText(dateStr){
 }
 
 /* ===== 하루 기록 저장 =====
-   서버: users/{uid}/daily/{연도} = { days:{ 'MM-DD':{ q:할 일, s:풍경, t:한 줄 } }, last }, users/{uid}/daily/bag.
+   서버: users/{uid}/daily/{연도} = { days:{ 'MM-DD':{ q:할 일, s:풍경, t:한 줄 } }, last }, users/{uid}/daily/bag = { got, placed, pack, hide, wing, start }.
    기기: 같은 내용의 사본 + 아직 못 보낸 것(pend). 못 읽거나 못 보내도 화면은 그대로 쓰이고, 다음에 다시 보낸다. */
 const DAILY_LS = 'ttv2-daily';
 const DAILY_OUT = new Set([1, 2, 5, 10, 12, 17, 25, 37, 42, 45, 52, 66, 73, 80, 83, 84, 111, 118]); // 밖에 나가야 하는 할 일
 let daily = null, dailySending = false, dailyFailed = false;
-const dailyBlank = uid => ({ uid, days: {}, got: [], placed: {}, hide: false, wing: '', start: '', swap: null, ad: null, years: [], pend: { days: [], bag: {} } });
+const dailyBlank = uid => ({ uid, days: {}, got: [], placed: {}, pack: {}, hide: false, wing: '', start: '', swap: null, ad: null, years: [], pend: { days: [], bag: {} } });
 function dailyLocal(uid){
   try{ const v = JSON.parse(localStorage.getItem(DAILY_LS)); if(v && v.uid === uid) return Object.assign(dailyBlank(uid), v); }catch(e){}
   return dailyBlank(uid);
@@ -210,6 +198,7 @@ function dailyTakeBag(b){
   daily.got = uniq([...(b.got || []), ...(p.got || [])]);
   daily.placed = clone(b.placed || {});
   Object.keys(p.placed || {}).forEach(tr => { daily.placed[tr] = Object.assign({}, daily.placed[tr], p.placed[tr]); });
+  daily.pack = Object.assign({}, b.pack, p.pack);
   ['hide', 'wing', 'start'].forEach(k => { if(!(k in p) && b[k] !== undefined) daily[k] = b[k]; });
 }
 async function dailyLoad(){
@@ -375,7 +364,7 @@ function drawArc(now){
 }
 // 테마를 바꿨을 때 지금 보이는 화면을 새 테마의 하늘로
 function themeSky(){
-  if(currentTripId) paintSky();
+  if(currentTripId) renderTop();
   if(currentScreen === 'mypage' && homeTab === 'home' && winCity){ renderWindow(); renderNextTrip(); }
   paintBar();
 }
@@ -408,7 +397,7 @@ function renderDaily(justFilled){
     <p class="daily-hint">${stickerImg(s, '', '')}<span>${t('daily.gift', { name: escapeHTML(L4(STICKERS[s])) })}</span>${swapped ? '' : `<button data-action="daily-swap">${t('daily.swap')}</button>`}</p>${wait}`;
 }
 
-/* ===== 꾸리와 다음 여행 ===== */
+/* ===== 가장 가까운 여행 ===== (꾸리가 하는 말은 kuri-talk.js) */
 const dayDiff = (a, b) => dayNo(b) - dayNo(a);
 function tripWhen(tr){ // 지금과의 관계: { state, n } — n 은 남은 날 / 며칠째 / 지난 날
   const today = todayLocalStr();
@@ -434,147 +423,13 @@ function kuriMood(w){
   if(w.state === 'after') return 'back';
   return w.n <= 1 ? 'door' : w.n <= 7 ? 'list' : w.n <= 30 ? 'sock' : 'nap';
 }
-function whenText(w, n = w.n){
-  if(w.state === 'before') return t(w.n === 1 ? 'next.left1' : 'next.left', { n });
-  if(w.state === 'on') return t('next.on', { n });
-  return w.state === 'after' ? t('next.after') : '';
-}
-function renderNextTrip(cheer){ // 글 없이 그림만. 무슨 여행이 며칠 남았는지는 aria-label 로 읽어 준다
-  const box = document.getElementById('nextTrip'); if(!box || !currentUser) return;
-  const first = tripsByNear(orderedTrips())[0], tr = first && first.tr, w = first && first.w, mood = kuriMood(w), said = L4(KURI_SAY[mood]);
-  const days = tr && isDate(tr.startDate) && isDate(tr.endDate) ? dayDiff(tr.startDate, tr.endDate) + 1 : 1;
-  const label = tr ? [said, tr.title || t('mypage.trip.untitled'), whenText(w)].filter(Boolean).join('. ') : said + '. ' + t('next.make');
-  const art = kuriScene(Object.assign({ mood, days, cheer }, w && { n: w.n }, tr && tripChecks(tr.id), tr && { pic: placePic(tr.title) || 'sky/st/88.webp' }));
-  box.innerHTML = `<button class="kuri-go" data-action="${tr ? 'open-trip' : 'new-trip'}"${tr ? ` data-trip-id="${escapeAttr(tr.id)}"` : ''} aria-label="${escapeAttr(label)}">${art}</button>`;
-}
-
-/* ===== 화면: 모은 하늘 ===== */
-const monthName = (y, m) => curLang === 'en' ? new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long' }) : curLang === 'ko' ? m + '월' : m + '月';
-function monthInfo(y, m){
-  const n = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, today = todayLocalStr(), days = [];
-  for(let d = 1; d <= n; d++){ const k = y + '-' + pad2(m) + '-' + pad2(d); days.push({ d, k, e: daily.days[k], today: k === today, future: k > today }); }
-  return { days, lead, filled: days.filter(x => x.e).length };
-}
-function renderMonth(){
-  const box = document.getElementById('paneSky'); if(!box || !daily || homeTab !== 'sky') return;
-  const [ty, tm] = todayLocalStr().split('-').map(Number);
-  if(!monthAt) monthAt = { y: ty, m: tm };
-  const { y, m } = monthAt, info = monthInfo(y, m), now = y === ty && m === tm;
-  dailyLoadYear(String(y));
-  const cell = x => {
-    const miss = adDayOk(x.k), label = dateText(x.k) + (x.e ? ', ' + L4(STICKERS[x.e.s]) : miss ? ', ' + t('ad.title') : '');
-    const inside = x.e ? stickerImg(x.e.s, '', '') : x.today ? stickerImg(nextSticker(), '', '') + '<i class="shade half"></i>' : '<i class="shade"></i>';
-    const cls = `port${x.e ? ' open' : ''}${x.today ? ' today' : ''}${x.future ? ' future' : ''}${miss ? ' miss' : ''}`, num = `<span>${x.today ? t('month.today') : x.d}</span>`;
-    return x.e || x.today || miss ? `<button class="${cls}" data-action="${x.e ? 'month-day' : miss ? 'ad-day' : 'home-tab'}" data-tab="home" data-day="${x.k}" aria-label="${escapeAttr(label)}"><em>${inside}</em>${num}</button>` : `<div class="${cls}"><em>${inside}</em>${num}</div>`;
-  };
-  const wd = [...Array(7)].map((_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(LOCALE(), { weekday: curLang === 'en' ? 'narrow' : 'short' }).replace('周', ''));
-  box.innerHTML = `<div class="v2-wrap month">
-    <header><h1>${t('month.title', { m: monthName(y, m) })}</h1><div class="month-go"><button data-action="month-go" data-by="-1" aria-label="${t('month.prev')}">‹</button><button data-action="month-go" data-by="1" aria-label="${t('month.next')}"${now ? ' disabled' : ''}>›</button></div></header>
-    <p class="month-sub">${info.filled ? t('month.count', { n: info.filled }) : t(now ? 'month.none' : 'month.nonePast')}</p>
-    <div class="month-wd" aria-hidden="true">${wd.map(x => `<span>${x}</span>`).join('')}</div>
-    <div class="month-grid" id="monthGrid"><div style="grid-column:span ${info.lead || 1}"${info.lead ? '' : ' hidden'}></div>${info.days.map(cell).join('')}</div>
-    <button class="line-btn" data-action="month-save"${info.filled ? '' : ' hidden'}>${t('month.save')}</button></div>
-    <section class="got"><div class="v2-wrap"><div class="got-head"><h2>${t('got.title')}</h2><span>${t('got.count', { n: daily.got.length, all: STICKERS.length })}</span></div>
-    <p>${t('got.how')}</p>
-    <div class="got-grid" id="gotGrid">${STICKERS.map((x, s) => daily.got.includes(s) ? `<button class="open" data-action="got-open" data-s="${s}">${stickerImg(s, 'pane', '')}${escapeHTML(L4(x))}</button>` : `<button data-action="ad-got" data-s="${s}" aria-label="${escapeAttr(t('ad.shut', { n: s + 1 }))}"><i class="stk pane shut"></i></button>`).join('')}</div>
-    ${daily.got.length ? `<button class="glow-btn" data-action="got-attach">${t('got.attach')}</button>` : ''}</div></section>`;
-}
-function openGot(s){ // 받은 풍경 하나를 크게. 받은 날은 불러온 기록 안에서만 안다.
-  const day = Object.keys(daily.days).sort().find(k => daily.days[k].s === s);
-  v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>`);
-  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><span class="daily-port big">${stickerImg(s, '', '')}</span><h3>${escapeHTML(L4(STICKERS[s]))}</h3>${day ? `<p>${escapeHTML(t('got.on', { d: dateText(day) }))}</p>` : ''}</div>`;
-}
-function monthGo(by){
-  const d = new Date(monthAt.y, monthAt.m - 1 + by, 1), next = { y: d.getFullYear(), m: d.getMonth() + 1 };
-  if(next.y + '-' + pad2(next.m) > todayLocalStr().slice(0, 7)) return;
-  monthAt = next; renderMonth();
-}
-function openMonthDay(k){
-  const e = daily && daily.days[k]; if(!e) return;
-  v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>`);
-  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><span class="daily-port">${stickerImg(e.s)}</span><h3>${escapeHTML(dateText(k))}</h3><p>${escapeHTML(e.a ? t('ad.mine') : L4(DAILY_TASKS[e.q % DAILY_TASKS.length]))}</p>${e.t ? `<p class="daily-said">${escapeHTML(e.t)}</p>` : ''}<small>${escapeHTML(L4(STICKERS[e.s]))}</small></div>`;
-}
-function attachFromMonth(){ // 가장 가까운 여행을 열어 붙이게 한다. 여행이 없으면 여행 칸으로.
-  const near = tripsByNear(orderedTrips())[0] || orderedTrips().map(tr => ({ tr }))[0];
-  if(near) withBusy(openTrip(near.tr.id)); else showHomeTab('trips');
-}
-
-/* 한 달을 그림 한 장으로 (1080 x 1500). 글은 넣지 않는다. */
-const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-async function monthPicture(y, m){
-  const W = 1080, info = monthInfo(y, m), rows = Math.ceil((info.lead + info.days.length) / 7), H = 420 + rows * 176 + 90;
-  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), disp = v('--display'), body = v('--body');
-  await Promise.all([document.fonts.load('400 90px ' + disp, t('month.title', { m: monthName(y, m) })), document.fonts.load('400 30px ' + body, '0123')]).catch(() => {});
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  const bg = g.createLinearGradient(0, 0, W * .3, H); bg.addColorStop(0, v('--paper')); bg.addColorStop(1, v('--paper-2')); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  const box = (x, yy, w, h, r) => { g.beginPath(); if(g.roundRect) g.roundRect(x, yy, w, h, r); else g.rect(x, yy, w, h); };
-  g.fillStyle = v('--ink'); g.font = '400 92px ' + disp; g.fillText(t('month.title', { m: monthName(y, m) }), 72, 176);
-  g.fillStyle = v('--ink-soft'); g.font = '400 34px ' + body; g.fillText(y + ' · ' + t('month.short', { n: info.filled }), 74, 240);
-  const imgs = {}; await Promise.all([...new Set(info.days.filter(x => x.e).map(x => x.e.s))].map(async s => { imgs[s] = await loadImg(stickerSrc(s)); }));
-  info.days.forEach((x, i) => {
-    const p = info.lead + i, cx = 66 + (p % 7) * 136, cy = 320 + Math.floor(p / 7) * 176, w = 112, h = 134;
-    g.fillStyle = v('--card'); box(cx - 6, cy - 6, w + 12, h + 12, 50); g.fill();
-    g.save(); box(cx, cy, w, h, 45); g.clip();
-    if(x.e) g.drawImage(imgs[x.e.s], 0, 16, 200, 239, cx, cy, w, h); else { g.fillStyle = v('--shade'); g.fillRect(cx, cy, w, h); }
-    g.restore();
-  });
-  g.fillStyle = v('--ink-soft'); g.font = '400 30px ' + body; g.textAlign = 'right'; g.fillText('Travel Template', W - 72, H - 44);
-  return new Promise(ok => c.toBlob(ok, 'image/png'));
-}
-async function saveMonth(){
-  const { y, m } = monthAt, name = 'travel-template-' + y + '-' + pad2(m) + '.png';
-  try{
-    const blob = await monthPicture(y, m), file = new File([blob], name, { type: 'image/png' });
-    if(navigator.canShare && navigator.canShare({ files: [file] })){
-      try{ await navigator.share({ files: [file] }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
-    }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    showToast(t('month.saved'));
-  }catch(e){ console.error('한 달 그림 저장 실패', e); alert(t('month.saveFail')); }
-}
-
-/* ===== 일정 옆의 하늘 띠 =====
-   글 뒤는 종이색 한 가지로 두고, 왼쪽 가는 띠에만 그날의 하늘색을 흘린다.
-   칸마다 자기 몫의 띠를 가지므로 화면을 재지 않아도 되고, 칸별로 찍는 PDF 에도 그대로 나온다. */
-const minOf = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
-function skyDay(d){ // 하루의 칸들: [{ id, min }]. 시각이 없는 칸은 앞 칸 뒤로 어림한다.
-  const known = d.items.map(it => minOf(it.time));
-  let prev = known.find(x => x !== null); prev = prev === undefined ? 600 : Math.min(prev, 600);
-  return d.items.map((it, i) => { if(known[i] !== null) prev = known[i]; else if(i) prev = Math.min(prev + 50, 1380); return { id: it.id, min: prev }; });
-}
-function railBand(from, to, theme){ // 이 칸의 하늘색에서 다음 칸의 하늘색까지. 사이 시각의 색(노을 등)도 지나간다.
-  let gap = to - from; if(gap < 0) gap = gap > -240 ? 0 : gap + 1440;
-  const n = gap > 90 ? 4 : 1, stops = [];
-  for(let i = 0; i <= n; i++) stops.push(railAt(from + gap * i / n, theme) + ' ' + Math.round(100 * i / n) + '%');
-  return 'linear-gradient(' + stops.join(',') + ')';
-}
-function skyPlan(s, theme){ // [{ id, rows:[{ id, min, css, cls }] }]
-  return s.days.map(d => { const rows = skyDay(d), end = rows.length - 1; return { id: d.id, rows: rows.map((r, i) => Object.assign({}, r, {
-    css: railBand(r.min, i < end ? rows[i + 1].min : Math.min(r.min + 60, 1439), theme), cls: (i ? '' : ' first') + (i < end ? '' : ' last') })) }; });
-}
-let skyLater = 0;
-function repaintSky(){ clearTimeout(skyLater); skyLater = setTimeout(paintSky, 250); }
-function paintSky(){
-  const box = document.getElementById('daysContainer'); if(!box) return;
-  skyPlan(state, themeNow()).forEach(day => {
-    const tl = document.querySelector('#day-' + day.id + ' .tl'); if(!tl) return;
-    day.rows.forEach(r => {
-      const el = tl.querySelector('.tl-item[data-item-id="' + r.id + '"]'); if(!el) return;
-      let rail = el.querySelector('.sky-rail');
-      if(!rail){ rail = document.createElement('i'); rail.setAttribute('aria-hidden', 'true'); el.prepend(rail); }
-      rail.className = 'sky-rail' + r.cls; rail.style.background = r.css;
-    });
-  });
-}
-
 /* 일정에 풍경 붙이기 */
 let stickerDay = '';
 function dayStickerHTML(d, first){
   if(!daily || daily.hide || !currentTripId) return '';
   const s = placedSticker(d.id);
   if(s !== null) return `<button class="day-stk" data-action="open-stickers" data-day-id="${d.id}" aria-label="${escapeAttr(t('stk.change', { name: L4(STICKERS[s]) }))}">${stickerImg(s, 'pane')}</button>`;
-  return daily.got.length ? `<button class="stk-add${first ? ' glow-btn' : ''}" data-action="open-stickers" data-day-id="${d.id}" data-noprint>${t('stk.attach')}</button>` : '';
+  return daily.got.length ? `<button class="stk-add${first ? ' first' : ''}" data-action="open-stickers" data-day-id="${d.id}" aria-label="${t('stk.attach')}" data-noprint>${first ? t('stk.attach') : '+'}</button>` : '';
 }
 function renderDayStickers(){
   let first = true;
@@ -591,15 +446,15 @@ function renderWingReward(){
   const done = !!daily && daily.wing === todayLocalStr();
   b.disabled = done || !daily; b.textContent = t(done ? 'wing.doneToday' : 'wing.done');
 }
-// 공유 파일은 혼자서도 열려야 하므로 붙인 풍경을 글자로 바꿔 넣는다. 못 읽은 그림은 뺀다.
+// 공유 파일은 혼자서도 열려야 하므로 그림을 글자로 바꿔 넣는다. 못 읽은 그림은 뺀다('').
+async function dataURI(src){
+  try{
+    const blob = await (await fetch(src)).blob();
+    return await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+  }catch(e){ console.error('그림 읽기 실패(빼고 공유)', e); return ''; }
+}
 async function stickerDataURIs(days){
   const out = {};
-  await Promise.all(days.map(async d => {
-    const s = placedSticker(d.id); if(s === null) return;
-    try{
-      const blob = await (await fetch(stickerSrc(s))).blob();
-      out[d.id] = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
-    }catch(e){ console.error('붙인 풍경 읽기 실패(빼고 공유)', e); }
-  }));
+  await Promise.all(days.map(async d => { const s = placedSticker(d.id), uri = s === null ? '' : await dataURI(stickerSrc(s)); if(uri) out[d.id] = uri; }));
   return out;
 }

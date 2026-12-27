@@ -52,9 +52,10 @@ service cloud.firestore {
         function bagOk() {
           let d = request.resource.data;
           return docId == 'bag'
-            && d.keys().hasOnly(['got', 'placed', 'hide', 'wing', 'start'])
+            && d.keys().hasOnly(['got', 'placed', 'pack', 'hide', 'wing', 'start'])
             && d.get('got', []) is list && d.get('got', []).size() <= 120
             && d.get('placed', {}) is map && d.get('placed', {}).size() <= 200
+            && d.get('pack', {}) is map && d.get('pack', {}).size() <= 200
             && d.get('hide', false) is bool
             && d.get('wing', '') is string && d.get('wing', '').size() <= 10
             && d.get('start', '') is string && d.get('start', '').size() <= 10;

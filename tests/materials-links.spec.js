@@ -16,7 +16,7 @@ test('링크가 자료모음 탭 링크 그룹에 렌더', async ({ page }) => {
   await expect(page.locator('#editView-materials .mat-group-title').first()).toContainText('링크');
   await expect(page.locator('#editView-materials #linksContainer .link-card')).toHaveCount(2);
   await expect(page.locator('#editView-materials')).toContainText('이미지');
-  await expect(page.locator('#attCount')).toHaveText('0 / 20');
+  await expect(page.locator('#attCount')).toHaveText('');
 });
 
 test('링크 추가/삭제가 자료모음에서 동작', async ({ page }) => {

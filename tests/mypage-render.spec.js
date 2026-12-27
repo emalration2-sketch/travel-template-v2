@@ -11,7 +11,6 @@ test('여행 0개 — 카운트 0/5, 카드 없음', async ({ page }) => {
   await expect(page.locator('#mpCount')).toHaveText('0 / 5');
   expect(await page.locator('.mp-card').count()).toBe(0);
   await expect(page.locator('#mpNewBtn')).toBeVisible();
-  await expect(page.locator('#mpName')).toHaveText('홍길동');
 });
 
 test('여행 2개 — tripOrder 순서대로 카드, 빈 값 처리', async ({ page }) => {

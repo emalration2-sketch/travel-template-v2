@@ -251,7 +251,7 @@ test('멤버 활동 기록은 오너에게만 삭제 버튼이 보이고, 삭제
   await page.waitForTimeout(50);
 
   // 비오너(u2) 화면에는 삭제 버튼이 없어야 한다
-  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await page.evaluate(() => setMode('edit'));
   await page.evaluate(() => showEditorTab('notes'));
   let delCount = await page.locator('[data-action="delete-member-log"]').count();
   expect(delCount).toBe(0);
@@ -261,7 +261,7 @@ test('멤버 활동 기록은 오너에게만 삭제 버튼이 보이고, 삭제
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
   await page.evaluate((tid) => openTrip(tid), tripId);
-  await page.click('[data-action="set-mode"][data-mode="edit"]');
+  await page.evaluate(() => setMode('edit'));
   await page.evaluate(() => showEditorTab('notes'));
   delCount = await page.locator('[data-action="delete-member-log"]').count();
   expect(delCount).toBe(1);

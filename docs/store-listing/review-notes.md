@@ -24,7 +24,7 @@ How to access:
 1. Open the app and tap "Continue with Google".
 2. Sign in with the Google account above (2-step verification is off for this account).
 3. The account already has a sample trip, "Kyoto & Osaka in Bloom". Tap it to open.
-All features require sign-in; there is no paid content. An ad appears only if you tap a missed window in “My skies” and choose “Watch and open”.
+All features require sign-in; there is no paid content. An ad appears only if you tap an empty day in the month calendar under “Album” and choose “Watch and fill”.
 
 Second account (optional, to test collaboration):
 Username: 
@@ -47,7 +47,7 @@ SIGN-IN
 Tap "Continue with Google" (or "Sign in with Apple") and use the demo account in the sign-in fields. 2-step verification is off for it. The account already has a sample trip, "Kyoto & Osaka in Bloom".
 
 WHAT TO TRY
-1. Itinerary: tap Edit, add a stop with a time and place, then tap the coin icon to add an expense.
+1. Itinerary: tap Edit, add a stop with a time and place, then tap "Add spending" under it.
 2. Expenses tab: every expense with its date and place, and a total for each currency.
 3. Notes tab: turn a note into a checklist (packing list).
 4. Files tab (in Edit mode): add a link or a photo. Tap the lock button on your photo to make it only-me; other members then cannot see it.
@@ -59,7 +59,7 @@ USER-GENERATED CONTENT
 Trips are private. Only people who receive the owner's invite link can join; there is no public feed, profile, search or chat. The owner can remove any member at any time and lock the trip.
 
 NO PURCHASES, OPTIONAL ADS ONLY
-The app is free. It has no in-app purchases and no tracking. An ad plays only when the user chooses to watch one to open a missed window in “My skies” (up to three a day); every other feature works without it.
+The app is free. It has no in-app purchases and no tracking. An ad plays only when the user chooses to watch one to fill an empty day in “Album” (up to three a day); every other feature works without it.
 ```
 
 > 4.2(최소 기능) 대응: 제출 전에 실제 iOS 빌드에 들어간 네이티브 기능(네이티브 로그인, PDF 공유 시트·파일 저장, 사진 선택기, 오프라인 지속성 등)을 확인하고, 들어갔으면 아래 문단을 「WHAT TO TRY」 앞에 더한다. 들어가지 않은 기능은 적지 않는다.
@@ -84,7 +84,7 @@ The app is free. It has no in-app purchases and no tracking. An ad plays only wh
 1. 앱을 열고 「Google로 계속하기」를 누릅니다.
 2. 위 Google 계정으로 로그인합니다(2단계 인증 꺼 둠).
 3. 예시 여행 「교토·오사카 벚꽃 여행」이 들어 있습니다. 눌러서 엽니다.
-모든 기능은 로그인 후 쓸 수 있고, 유료 콘텐츠는 없습니다. 광고는 「모은 하늘」에서 놓친 창을 누르고 「광고 보고 열기」를 고른 경우에만 나옵니다.
+모든 기능은 로그인 후 쓸 수 있고, 유료 콘텐츠는 없습니다. 광고는 「풍경첩」의 달력에서 빈 날을 누르고 「광고 보고 채우기」를 고른 경우에만 나옵니다.
 
 두 번째 계정(선택, 협업 확인용):
 사용자 이름: 
@@ -97,6 +97,6 @@ The app is free. It has no in-app purchases and no tracking. An ad plays only wh
 Travel Template은 소규모 일행을 위한 여행 플래너입니다. 여행 하나에 날짜별 일정, 일정마다 붙는 지출과 통화별 합계, 메모·체크리스트, 링크·사진이 들어 있고, 소유자가 초대 링크로 부른 사람이 같은 여행을 실시간으로 함께 고칩니다.
 
 - 로그인: 「Google로 계속하기」(또는 「Apple로 로그인」) → 로그인 칸의 심사용 계정. 예시 여행이 들어 있음.
-- 해 볼 것: ① 수정 모드에서 일정 추가, 동전 아이콘으로 지출 추가 ② 지출 탭에서 통화별 합계 ③ 메모를 체크리스트로 ④ 수정 모드의 자료모음에서 링크·사진 추가, 내 사진을 자물쇠 버튼으로 나만보기 ⑤ 위쪽 멤버 아이콘에서 초대 링크 복사·멤버 내보내기·여행 잠금(두 번째 계정이 이미 멤버라 한쪽에서 고치면 다른 쪽에 바로 보임) ⑥ 보기 모드에서 「PDF로 저장」 ⑦ 내 정보 및 옵션 > 계정 삭제(두 번째 계정으로 시험 부탁).
+- 해 볼 것: ① 수정 모드에서 일정 추가, 일정 아래 「지출 적기」로 지출 추가 ② 지출 탭에서 통화별 합계 ③ 메모를 체크리스트로 ④ 수정 모드의 자료모음에서 링크·사진 추가, 내 사진을 자물쇠 버튼으로 나만보기 ⑤ 위쪽 멤버 아이콘에서 초대 링크 복사·멤버 내보내기·여행 잠금(두 번째 계정이 이미 멤버라 한쪽에서 고치면 다른 쪽에 바로 보임) ⑥ 보기 모드에서 「PDF로 저장」 ⑦ 내 정보 및 옵션 > 계정 삭제(두 번째 계정으로 시험 부탁).
 - 사용자 생성 콘텐츠: 여행은 비공개. 초대 링크를 받은 사람만 참여, 공개 피드·프로필·검색·채팅 없음. 소유자가 언제든 멤버를 내보내고 여행을 잠글 수 있음.
-- 무료, 앱 내 구매·추적 없음. 광고는 「모은 하늘」에서 놓친 창을 열 때 스스로 고른 경우에만 한 편 나옴(하루 3번까지, 안 봐도 모든 기능을 쓸 수 있음).
+- 무료, 앱 내 구매·추적 없음. 광고는 「풍경첩」에서 빈 날을 채울 때 스스로 고른 경우에만 한 편 나옴(하루 3번까지, 안 봐도 모든 기능을 쓸 수 있음).
