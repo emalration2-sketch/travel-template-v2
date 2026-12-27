@@ -38,7 +38,7 @@ const ASKS = { // 앞 글자: b 떠나기 전, o 여행 중, a 다녀온 뒤. [�
   a07: ['다시 간다면 빼고 싶은 일정은?', 'If you did it again, what would you leave out?', 'もう一度行くなら、外したい予定は？', '如果再去一次，会去掉哪个安排？'],
   a08: ['이 여행을 낱말 세 개로 말하면?', 'Sum up this trip in three words.', 'この旅を三つの言葉で言うと？', '用三个词形容这次旅行。'],
 };
-const ASK_ID = /^[boa]\d\d$/, ASK_FEW = 4;
+const ASK_ID = /^[boa]\d\d$/, ASK_FEW = 4, ASK_LATE = 3;   // 지난 답은 네 개, 밀린 질문은 세 개까지만 먼저 보인다
 const askNew = () => ({ tid: '', who: null, last: null, texts: {}, now: '', more: false, all: false, edit: '', unsub: null });
 let ask = askNew();
 const askCol = tid => tripsCol().doc(tid).collection('asks');
@@ -164,7 +164,8 @@ function renderAsks(again){
   if(!ask.who) return;
   const next = askNext(), mine = askedAll().filter(askMine).sort((a, b) => askMine(a) < askMine(b) ? 1 : askMine(a) > askMine(b) ? -1 : a < b ? 1 : -1), shown = ask.all ? mine : mine.slice(0, ASK_FEW);
   ask.now = next;
-  const list = [...askWaiting(), ...(next ? [next] : []), ...shown], old = new Map([...box.children].map(el => [el.dataset.q, el]));
+  const typing = q => { const el = box.querySelector(`.ask-card[data-q="${q}"] input`); return !!el && (el === document.activeElement || !!el.value.trim()); };
+  const list = [...askWaiting().filter((q, i) => i < ASK_LATE || typing(q)), ...(next ? [next] : []), ...shown], old = new Map([...box.children].map(el => [el.dataset.q, el]));
   const cards = list.map(q => askCard(q, old.get(q), q === next));
   [...box.children].forEach(el => { if(!cards.includes(el)) el.remove(); });
   const hot = cards.findIndex(el => el.contains(document.activeElement));   // 글을 적고 있는 칸은 옮기지 않는다. 옮기면 자판이 닫힌다

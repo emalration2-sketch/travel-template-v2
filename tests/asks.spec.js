@@ -156,3 +156,18 @@ test('여행을 나와 다른 여행을 열면 앞 여행의 질문이 남아 �
   await page.waitForTimeout(60);
   await expect(tab(page)).not.toHaveClass(/dot/);
 });
+
+test('늦게 들어와 밀린 질문이 많아도 세 개까지만 보이고, 하나 답하면 다음 것이 나온다', async ({ page }) => {
+  const who = Object.fromEntries(['b01', 'b02', 'b03', 'b05', 'b06', 'b07'].map((q, i) => [q, { u2: '2026-12-2' + i }]));
+  await open(page, { who, answers: Object.fromEntries(Object.keys(who).map(q => [q + '/u2', '답 ' + q])) });
+  await tab(page).click();
+  const forms = () => page.locator('.ask-card:has(input)').evaluateAll(x => x.map(e => e.dataset.q));
+  expect((await forms()).slice(0, 3)).toEqual(['b07', 'b06', 'b05']); expect(await forms()).toHaveLength(4);
+  const last = page.locator('.ask-card[data-q="b05"] input'); await last.fill('적는 중');
+  await other(page, 'b12', '홀가분');
+  await expect(page.locator('.ask-card[data-q="b12"]')).toBeVisible();
+  await expect(last, '적던 칸은 밀려나지 않는다').toHaveValue('적는 중');
+  await page.locator('.ask-card[data-q="b07"] input').fill('노래'); await page.keyboard.press('Enter');
+  await expect(page.locator('.ask-card[data-q="b07"]')).toContainText('답 b07');
+  expect((await forms()).slice(0, 3)).toEqual(['b12', 'b06', 'b05']);
+});
