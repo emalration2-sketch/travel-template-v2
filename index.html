@@ -148,6 +148,7 @@
   }
   .landing-title{font-family:var(--display); font-size:clamp(36px,11.4vw,48px); line-height:1.12; margin:0 0 10px;}
   .landing-sub{font-size:calc(16*var(--u)); margin:0;}
+  .land-invite{margin:22px 0 0; text-shadow:0 1px 12px rgba(20,22,50,.6); font:500 calc(19*var(--u))/1.5 var(--display); text-wrap:balance;}
   .landing-feats{list-style:none; padding:0; margin:0 0 20px;}
   .landing-feats li{font-size:calc(15*var(--u)); padding:9px 0; border-top:1px solid rgba(255,255,255,.28);}
   .landing-feats li:first-child{border-top:none;}
@@ -166,11 +167,15 @@
   .mini-toast{
     position:fixed; left:50%; bottom:86px; transform:translate(-50%,8px);
     background:var(--ink); color:var(--card); font-size:calc(14.5*var(--u)); font-weight:600;
-    padding:10px 18px; border-radius:999px; box-shadow:0 10px 24px rgba(0,0,0,.22);
+    padding:10px 18px; border-radius:22px; box-shadow:0 10px 24px rgba(0,0,0,.22);
+    box-sizing:border-box; width:max-content; max-width:min(380px,calc(100vw - 32px)); line-height:1.45; text-wrap:balance;
     z-index:999; opacity:0; pointer-events:none;
     transition:opacity var(--dur-m) var(--ease), transform var(--dur-m) var(--ease);
   }
   .mini-toast.show{ opacity:1; transform:translate(-50%,0); }
+  .mini-toast.has-undo{display:flex; align-items:center; gap:14px; padding:4px 8px 4px 18px; white-space:nowrap;}
+  .mini-toast.has-undo.show{pointer-events:auto;}
+  .mini-toast button{min-height:40px; padding:0 12px; border:none; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
   .mp-new{display:block; width:100%; margin-top:16px; min-height:50px; border:none; border-radius:25px; background:var(--glow); color:var(--on-glow); font-size:calc(16*var(--u)); font-weight:500; cursor:pointer;}
   .mp-load-error{text-align:center; color:var(--ink-soft); font-size:calc(14*var(--u)); line-height:1.7; padding:24px 8px;}
   .mp-load-error button{margin-top:12px; min-height:44px; padding:0 22px; border:none; background:var(--glow); color:var(--on-glow); border-radius:22px; font-size:calc(15*var(--u)); font-weight:500; cursor:pointer;}
@@ -217,7 +222,7 @@
   .blocked-title{font-size:calc(13.5*var(--u)); font-weight:700; color:var(--ink-soft); text-align:left;}
   .member-kick-btn{
     flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-    border-radius:10px; padding:5px 10px; font-size:calc(13*var(--u)); font-weight:700; cursor:pointer;
+    border-radius:16px; min-height:32px; padding:4px 14px; font-size:calc(13*var(--u)); font-weight:700; cursor:pointer;
   }
 
   /* ===== V2 SETTINGS ===== */
@@ -263,7 +268,7 @@
   .lang-card.sel .tck, .size-card.sel .tck{ display:flex; }
   .set-logout{display:block; margin:44px auto 0; min-height:44px; border:none; background:transparent; color:var(--red); padding:0 8px; font-size:calc(15.5*var(--u)); font-weight:500; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
   .set-delete{display:block; margin:14px auto 0; border:none; background:none; color:var(--ink-faint); font-size:calc(13*var(--u)); text-decoration:underline; cursor:pointer; padding:4px 8px;}
-  .acct-del-list{margin:8px 0 10px; padding-left:18px; font-size:calc(13.5*var(--u)); line-height:1.65; color:var(--ink-soft);}
+  .acct-del-list{margin:8px 0 10px; padding-left:18px; text-align:left; font-size:calc(13.5*var(--u)); line-height:1.65; color:var(--ink-soft);}
   .acct-del-list li{margin:2px 0;}
   .acct-del-check{display:flex; gap:8px; align-items:flex-start; font-size:calc(13.5*var(--u)); color:var(--ink); margin-top:6px; cursor:pointer;}
   .acct-del-go{border:none; background:var(--red); color:var(--on-main); border-radius:22px; padding:0 16px; font-size:calc(14*var(--u)); font-weight:700; cursor:pointer;}
@@ -301,6 +306,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div class="landing-brand">
       <h1 class="landing-title">Travel Template</h1>
       <p class="landing-sub" data-i18n="landing.tagline">여행의 모든 순간을 한 곳에</p>
+      <p class="land-invite" id="landInvite" data-i18n="landing.invite" hidden>함께 떠날 여행에 초대받았어요. 로그인하면 그 여행이 바로 열려요.</p>
     </div>
     <div class="landing-cta">
       <ul class="landing-feats">
@@ -571,6 +577,36 @@ function showScreen(name){
   if(name === 'mypage') tickWindow();
 }
 
+/* ===== 휴대폰의 뒤로 가기 =====
+   화면이 바뀌어도 주소는 그대로라서, 그냥 두면 여행을 보다가 뒤로 가기를 눌렀을 때 앱이 닫힌다.
+   첫 화면(창가)이 아닌 곳에 있으면 방문 기록을 한 칸 만들어 두고, 뒤로 가기로 그 칸이 빠지면 맨 위에 열린 것 하나를 닫는다. */
+let backGuard = false;
+function topLayer(){ // 지금 뒤로 가기로 닫을 것. 없으면 첫 화면이다
+  const el = id => document.getElementById(id);
+  if(el('adView')) return () => endHouseAd(false);
+  if(!el('attViewer').hidden) return closeAttachmentViewer;
+  if(!el('v2Modal').hidden) return v2ModalClose;
+  if(el('modalOverlay').style.display === 'flex') return closeExpenseModal;
+  if(currentScreen === 'settings') return leaveSettings;
+  if(currentScreen === 'editor') return goBackToMypage;
+  if(currentScreen === 'mypage' && homeTab !== 'home') return () => showHomeTab('home');
+  return null;
+}
+function keepBack(){ if(!backGuard && topLayer()){ backGuard = true; history.pushState({ tt: 1 }, ''); } }
+function watchBack(){
+  const ob = new MutationObserver(keepBack);
+  ['v2Modal', 'modalOverlay', 'attViewer'].forEach(id => ob.observe(document.getElementById(id), { attributes: true, attributeFilter: ['hidden', 'style'] }));
+  ob.observe(document.body, { attributes: true, attributeFilter: ['data-screen', 'data-pane'], childList: true });
+  window.addEventListener('popstate', () => {
+    if(!backGuard) return;
+    backGuard = false;
+    if(busyDepth){ keepBack(); return; }   // 불러오는 중에는 그대로 있는다
+    const close = topLayer();
+    if(!close){ history.back(); return; }   // 화면 단추로 이미 첫 화면에 와 있었다 — 만들어 둔 칸은 건너뛴다
+    close(); keepBack();
+  });
+}
+
 /* ===== BUSY OVERLAY =====
    여러 비동기 동작(로그인 후 로딩, 여행 열기 등)이 겹칠 수 있어 카운터로 관리한다.
    화면이 빠르게(수백ms 내) 끝나면 깜빡임 없이 지나가도록 표시 자체를 살짝 지연시키고,
@@ -681,14 +717,23 @@ function tripStateToContentDoc(state){
   };
 }
 
+// 둘이 동시에 추가하면 나중에 저장된 순서표에는 먼저 추가된 것이 빠진다. 내용은 서버에 남아 있으므로 맨 뒤에 붙여 살린다.
+// 지운 것에 뒤늦게 글 한 칸만 저장돼 생긴 조각은, 추가할 때 늘 함께 적는 칸(whole)이 없어서 걸러진다.
+// 이 고침 전에 지우거나 초기화한 것이 되살아나지 않도록 그 뒤에 만든 것만 살린다(id 앞 여덟 글자가 만든 때).
+const KEEP_FROM = Date.UTC(2026, 11, 27, 5).toString(36);
+function inOrder(order, map, whole){
+  map = map || {};
+  const ids = (order || []).filter((id, i, all) => map[id] && all.indexOf(id) === i);
+  return ids.concat(Object.keys(map).filter(id => !ids.includes(id) && id.slice(0, 8) >= KEEP_FROM && whole.every(k => k in map[id])).sort());
+}
 function contentDocToTripState(doc){
-  const days = (doc.dayOrder || []).filter(id => doc.days && doc.days[id]).map(id => {
+  const days = inOrder(doc.dayOrder, doc.days, ['label', 'date', 'itemOrder']).map(id => {
     const d = doc.days[id];
-    const items = (d.itemOrder || []).filter(iid => d.items && d.items[iid]).map(iid => Object.assign({ id: iid }, d.items[iid]));
+    const items = inOrder(d.itemOrder, d.items, ['time', 'place', 'memo', 'expenses']).map(iid => Object.assign({ id: iid, time: '', place: '', memo: '', expenses: [] }, d.items[iid]));
     return { id, label: d.label || '', date: d.date || '', items };
   });
-  const notes = (doc.noteOrder || []).filter(id => doc.notes && doc.notes[id]).map(id => Object.assign({ id }, doc.notes[id]));
-  const links = (doc.linkOrder || []).filter(id => doc.links && doc.links[id]).map(id => Object.assign({ id }, doc.links[id]));
+  const notes = inOrder(doc.noteOrder, doc.notes, ['title', 'content']).map(id => Object.assign({ id }, doc.notes[id]));
+  const links = inOrder(doc.linkOrder, doc.links, ['label', 'url']).map(id => Object.assign({ id }, doc.links[id]));
   const memberLog = (doc.memberLogOrder || []).filter(id => doc.memberLog && doc.memberLog[id]).map(id => Object.assign({ id }, doc.memberLog[id]));
   return {
     travelers: (doc.travelers || []).slice(),
@@ -705,10 +750,30 @@ function isEditingField(){
   const el = document.activeElement;
   return !!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'));
 }
+// 아직 보내지 않은(1초 모으는 중이거나 보내지 못한) 내 변경을 방금 받은 내용 위에 다시 얹는다. 얹지 않으면 내가
+// 막 적은 것이 화면에서 사라지고, 사라진 상태로 메모나 지출을 통째로 다시 저장할 때 서버에서도 지워진다.
+function withMyEdits(doc){
+  const out = Object.assign({}, doc), del = firebase.firestore.FieldValue.delete();
+  if(pendingContentPatchTripId === currentTripId) Object.entries(pendingContentPatch).forEach(([path, v]) => {
+    const keys = path.split('.'), last = keys.pop();
+    let at = out;
+    keys.forEach(k => { at[k] = Object.assign({}, at[k]); at = at[k]; });   // 받은 문서는 건드리지 않게 지나가는 길만 베낀다
+    if(v === del || (v && v.isEqual && v.isEqual(del))) delete at[last]; else at[last] = clone(v);
+  });
+  Object.entries(pendingExpenseAdds).forEach(([key, list]) => {
+    const [, dayId, , itemId] = key.split('.'), d = (out.days || {})[dayId], it = d && d.items && d.items[itemId];
+    if(!it) return;
+    const had = it.expenses || [];
+    out.days = Object.assign({}, out.days, { [dayId]: Object.assign({}, d, { items: Object.assign({}, d.items, { [itemId]: Object.assign({}, it, { expenses: had.concat(list.filter(x => !had.some(h => h.id === x.id))) }) }) }) });
+  });
+  if(pendingTravelerAdds.size || pendingTravelerRemoves.size) out.travelers = [...new Set((out.travelers || []).concat(...pendingTravelerAdds))].filter(n => !pendingTravelerRemoves.has(n));
+  return out;
+}
 function applyRemoteContentSnapshot(doc){
   if(!doc) return;
   if(isEditingField()){ pendingRemoteSnapshot = doc; return; }
-  const remote = contentDocToTripState(doc);
+  pendingRemoteSnapshot = null;
+  const remote = contentDocToTripState(withMyEdits(doc));
   state.days = remote.days; state.notes = remote.notes; state.links = remote.links;
   state.travelers = remote.travelers; state.attachments = remote.attachments;
   state.memberLog = remote.memberLog;
@@ -743,8 +808,8 @@ function subscribeTripContent(tripId){
         if(warmOpenTripId === tripId && !fromCache) warmOpenTripId = null;
         applyRemoteContentSnapshot(snap.data());
         refreshWarmSyncUI();
-      }else if(warmOpenTripId === tripId && !fromCache){
-        abandonWarmOpen(tripId);
+      }else if(currentTripId === tripId && !fromCache){
+        abandonWarmOpen(tripId);   // 방장이 지웠다(저장본으로 연 여행이 그새 없어진 경우도)
       }
     },
     err => {
@@ -779,6 +844,8 @@ function applyRemoteMetaSnapshot(meta, fromCache){
       renderHeader();
     }
   }
+  const mine = trips.find(x => x.id === currentTripId);
+  if(mine && Array.isArray(meta.members)) mine.members = meta.members;   // 열어 둔 사이 누가 들어오거나 나갔을 수 있다
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
   document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = !!suspension || (locked && !isOwner); });
@@ -824,7 +891,7 @@ document.addEventListener('focusout', e => {
 /* ===== V2: META ===== */
 function deriveTripMeta(tripState){
   const days = Array.isArray(tripState.days) ? tripState.days : [];
-  const dates = days.map(d => (d && d.date) || '').filter(Boolean).sort();
+  const dates = days.map(d => (d && d.date) || '').filter(isDate).sort();
   return {
     title: (tripState.title || '').trim(),
     startDate: dates[0] || '',
@@ -1047,13 +1114,13 @@ const I18N = {
     'alert.tripCreateFail':'여행을 만드는 데 실패했어요. 잠시 후 다시 시도해주세요.',
     'alert.tripGone':'이 여행을 더 이상 열 수 없어요. 삭제됐거나 멤버에서 빠졌을 수 있어요.',
     'common.busy':'잠시만 기다려 주세요',
-    'alert.loginFail':'로그인에 실패했어요: ','alert.pdfFail':'PDF 생성에 실패했어요. 다시 시도해주세요.',
+    'alert.pdfFail':'PDF 생성에 실패했어요. 다시 시도해주세요.',
     'alert.resetConfirm':'정말 초기화할까요? 모든 내용이 삭제됩니다.',
     'collab.join.notFound':'여행을 찾을 수 없습니다.','collab.join.fail':'여행 참여에 실패했습니다.',
     'collab.join.noteText':'{name}님이 참여했습니다',
     'collab.members.title':'멤버','collab.members.you':'나','collab.members.kick':'내보내기',
     'collab.members.leave':'여행 나가기','collab.members.leaveConfirm':'이 여행에서 나가시겠어요?',
-    'collab.members.kickConfirm':'이 멤버를 내보낼까요? 내보낸 사람은 초대 링크로 다시 들어올 수 없고, 방장만 다시 부를 수 있어요. 지금까지 보낸 초대 링크도 못 쓰게 돼요.','collab.invite.copy':'📋 초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 참여할 수 있어요. 누군가를 내보내면 링크가 바뀌니 새로 복사해 보내 주세요.',
+    'collab.members.kickConfirm':'이 멤버를 내보낼까요? 내보낸 사람은 초대 링크로 다시 들어올 수 없고, 방장만 다시 부를 수 있어요. 지금까지 보낸 초대 링크도 못 쓰게 돼요.','collab.invite.copy':'초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 참여할 수 있어요. 누군가를 내보내면 링크가 바뀌니 새로 복사해 보내 주세요.',
     'collab.members.kickConfirm2':'정말로 내보내시겠어요?',
     'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'방장이 이 여행을 잠갔어요. 보기만 가능해요.','collab.lock.toggleFail':'잠금 상태 변경에 실패했습니다.','collab.lock.forcedView':'방장이 여행을 잠갔어요 — 보기 모드로 전환됩니다.',
     'collab.members.leaveFail':'여행 나가기에 실패했습니다.','collab.members.kickFail':'멤버 내보내기에 실패했습니다.',
@@ -1203,13 +1270,13 @@ const I18N = {
     'alert.tripCreateFail':'Couldn’t create the trip. Please try again.',
     'alert.tripGone':'This trip can no longer be opened. It may have been deleted, or you were removed from it.',
     'common.busy':'Please wait a moment',
-    'alert.loginFail':'Sign-in failed: ','alert.pdfFail':'Couldn’t create the PDF. Please try again.',
+    'alert.pdfFail':'Couldn’t create the PDF. Please try again.',
     'alert.resetConfirm':'Reset everything? All content will be deleted.',
     'collab.join.notFound':'Trip not found.','collab.join.fail':'Failed to join the trip.',
     'collab.join.noteText':'{name} joined the trip',
     'collab.members.title':'Members','collab.members.you':'you','collab.members.kick':'Remove',
     'collab.members.leave':'Leave trip','collab.members.leaveConfirm':'Leave this trip?',
-    'collab.members.kickConfirm':'Remove this member? They can’t come back with an invite link — only you can bring them back. Invite links you’ve already sent will stop working.','collab.invite.copy':'📋 Copy invite link','collab.invite.copied':'Copied','collab.invite.caveat':'Anyone with this link can join. Removing someone changes the link, so copy and send a new one.',
+    'collab.members.kickConfirm':'Remove this member? They can’t come back with an invite link — only you can bring them back. Invite links you’ve already sent will stop working.','collab.invite.copy':'Copy invite link','collab.invite.copied':'Copied','collab.invite.caveat':'Anyone with this link can join. Removing someone changes the link, so copy and send a new one.',
     'collab.members.kickConfirm2':'Are you sure you want to remove them?',
     'collab.lock.label':'Lock trip','collab.lock.lock':'Lock','collab.lock.unlock':'Unlock','collab.lock.lockedNotice':'The owner locked this trip. View only.','collab.lock.toggleFail':'Failed to change the lock state.','collab.lock.forcedView':'The owner locked the trip — switching to view mode.',
     'collab.members.leaveFail':'Failed to leave the trip.','collab.members.kickFail':'Failed to remove the member.',
@@ -1359,13 +1426,13 @@ const I18N = {
     'alert.tripCreateFail':'旅行を作成できませんでした。しばらくしてからもう一度お試しください。',
     'alert.tripGone':'この旅行はもう開けません。削除されたか、メンバーから外された可能性があります。',
     'common.busy':'少々お待ちください',
-    'alert.loginFail':'ログインに失敗しました: ','alert.pdfFail':'PDFの作成に失敗しました。もう一度お試しください。',
+    'alert.pdfFail':'PDFの作成に失敗しました。もう一度お試しください。',
     'alert.resetConfirm':'本当にリセットしますか？すべての内容が削除されます。',
     'collab.join.notFound':'旅行が見つかりません。','collab.join.fail':'旅行への参加に失敗しました。',
     'collab.join.noteText':'{name}さんが参加しました',
     'collab.members.title':'メンバー','collab.members.you':'自分','collab.members.kick':'削除',
     'collab.members.leave':'旅行から抜ける','collab.members.leaveConfirm':'この旅行から抜けますか?',
-    'collab.members.kickConfirm':'このメンバーを削除しますか? 削除した人は招待リンクでは戻れず、オーナーだけが呼び戻せます。これまでに送った招待リンクも使えなくなります。','collab.invite.copy':'📋 招待リンクをコピー','collab.invite.copied':'コピーしました','collab.invite.caveat':'このリンクを知っている人は参加できます。誰かを削除するとリンクが変わるので、新しくコピーして送ってください。',
+    'collab.members.kickConfirm':'このメンバーを削除しますか? 削除した人は招待リンクでは戻れず、オーナーだけが呼び戻せます。これまでに送った招待リンクも使えなくなります。','collab.invite.copy':'招待リンクをコピー','collab.invite.copied':'コピーしました','collab.invite.caveat':'このリンクを知っている人は参加できます。誰かを削除するとリンクが変わるので、新しくコピーして送ってください。',
     'collab.members.kickConfirm2':'本当に削除しますか?',
     'collab.lock.label':'旅行のロック','collab.lock.lock':'ロックする','collab.lock.unlock':'ロック解除','collab.lock.lockedNotice':'オーナーがこの旅行をロックしました。閲覧のみ可能です。','collab.lock.toggleFail':'ロック状態の変更に失敗しました。','collab.lock.forcedView':'オーナーが旅行をロックしました — 閲覧モードに切り替わります。',
     'collab.members.leaveFail':'旅行から抜けるのに失敗しました。','collab.members.kickFail':'メンバーの削除に失敗しました。',
@@ -1515,13 +1582,13 @@ const I18N = {
     'alert.tripCreateFail':'创建旅行失败。请稍后重试。',
     'alert.tripGone':'无法再打开此旅行。它可能已被删除，或您已被移出成员。',
     'common.busy':'请稍候',
-    'alert.loginFail':'登录失败: ','alert.pdfFail':'生成 PDF 失败。请重试。',
+    'alert.pdfFail':'生成 PDF 失败。请重试。',
     'alert.resetConfirm':'确定要重置吗？所有内容都将被删除。',
     'collab.join.notFound':'找不到该行程。','collab.join.fail':'加入行程失败。',
     'collab.join.noteText':'{name}加入了行程',
     'collab.members.title':'成员','collab.members.you':'我','collab.members.kick':'移除',
     'collab.members.leave':'退出行程','collab.members.leaveConfirm':'要退出该行程吗?',
-    'collab.members.kickConfirm':'要移除该成员吗? 被移除的人无法再通过邀请链接加入,只有所有者可以重新邀请。之前发出的邀请链接也会失效。','collab.invite.copy':'📋 复制邀请链接','collab.invite.copied':'已复制','collab.invite.caveat':'知道此链接的人都可以加入。移除成员后链接会更换,请重新复制并发送。',
+    'collab.members.kickConfirm':'要移除该成员吗? 被移除的人无法再通过邀请链接加入,只有所有者可以重新邀请。之前发出的邀请链接也会失效。','collab.invite.copy':'复制邀请链接','collab.invite.copied':'已复制','collab.invite.caveat':'知道此链接的人都可以加入。移除成员后链接会更换,请重新复制并发送。',
     'collab.members.kickConfirm2':'确定要移除吗?',
     'collab.lock.label':'锁定行程','collab.lock.lock':'锁定','collab.lock.unlock':'解除锁定','collab.lock.lockedNotice':'所有者已锁定此行程,仅可查看。','collab.lock.toggleFail':'更改锁定状态失败。','collab.lock.forcedView':'所有者已锁定行程 — 切换为查看模式。',
     'collab.members.leaveFail':'退出行程失败。','collab.members.kickFail':'移除成员失败。',
@@ -2115,6 +2182,10 @@ function renderSettings(){
   const sv = document.getElementById('setStickersVal');
   if(sv) sv.textContent = t(daily && daily.hide ? 'set.off' : 'set.on');
 }
+function leaveSettings(){
+  if(settingsFrom === 'editor'){ showScreen('editor'); growNoteAreas(); fitSchedTail(); }
+  else { renderMypage(); showScreen('mypage'); }
+}
 let pendingAvatar = null;
 function openAvatarModal(){
   pendingAvatar = faceOf(profile.avatarId);
@@ -2165,7 +2236,7 @@ async function openMembersModal(){
   const lockRow = isOwner
     ? `<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
         <span style="font-size:calc(13*var(--u));color:var(--ink-soft)">${t('collab.lock.label')}</span>
-        <button data-action="toggle-lock" class="v2-btn-ghost">${meta.locked ? t('collab.lock.unlock') : t('collab.lock.lock')}</button>
+        <button data-action="toggle-lock" class="member-kick-btn">${meta.locked ? t('collab.lock.unlock') : t('collab.lock.lock')}</button>
       </div>`
     : (meta.locked ? `<div style="margin-top:12px;font-size:calc(13*var(--u));color:var(--ink-soft)">${t('collab.lock.lockedNotice')}</div>` : '');
   document.getElementById('v2ModalBody').innerHTML =
@@ -2400,6 +2471,7 @@ async function confirmDeleteTrip(tripId){
 let flushTimer = null;
 let pendingContentPatch = {};
 let pendingContentPatchTripId = null;
+let pendingExpenseAdds = {};   // { 'days.날.items.일정.expenses': [새 지출…] } 더하기로 보내야 같은 일정에 남이 막 적은 지출을 덮지 않는다
 let pendingTravelerAdds = new Set();
 let pendingTravelerRemoves = new Set();
 
@@ -2409,11 +2481,22 @@ let pendingTravelerRemoves = new Set();
 function queuePatch(patch){
   if(warmSyncing()) return;
   if(pendingContentPatchTripId && pendingContentPatchTripId !== currentTripId){
-    pendingContentPatch = {}; // 다른 여행용으로 남아있던 패치는 폐기(교차 오염 방지)
+    pendingContentPatch = {}; pendingExpenseAdds = {}; // 다른 여행용으로 남아있던 패치는 폐기(교차 오염 방지)
   }
   pendingContentPatchTripId = currentTripId;
+  // 통째로 바꾸거나 지우는 것이 있으면, 그 안의 칸 하나를 고치려고 모아 둔 것은 뺀다(지운 뒤에 글 조각만 다시 생기지 않게).
+  Object.keys(patch).forEach(k => [pendingContentPatch, pendingExpenseAdds].forEach(q => Object.keys(q).forEach(old => { if(old.startsWith(k + '.')) delete q[old]; })));
   Object.assign(pendingContentPatch, patch);
 }
+// 새 지출 하나. 같은 일정의 지출 목록을 통째로 보낼 참이면(방금 고치거나 지웠으면) 거기에 얹는다.
+function queueExpenseAdd(key, list, ex){
+  if(warmSyncing()) return;
+  const mine = pendingContentPatchTripId === currentTripId;
+  if(mine && Array.isArray(pendingContentPatch[key])) return queuePatch({ [key]: list });
+  queuePatch({});
+  (pendingExpenseAdds[key] || (pendingExpenseAdds[key] = [])).push(ex);
+}
+function queueExpenseList(key, list){ delete pendingExpenseAdds[key]; queuePatch({ [key]: list }); }
 function queueTravelerAdd(name){
   if(warmSyncing()) return;
   pendingTravelerRemoves.delete(name); // 같은 디바운스 창 안의 반대 연산은 서로 상쇄
@@ -2445,14 +2528,17 @@ async function flushCloud(){
     // (실제로는 queuePatch 자체가 태그 변경 시점에 먼저 폐기하므로 이 분기는 거의 도달하지
     // 않는 이중 안전장치다.) 이전 여행의 내용 전체는 새 여행을 열 때 UNSAVED_KEY 로 옮겨져 있어
     // 그 여행을 다시 열면 되살아난다.
-    pendingContentPatch = {};
+    pendingContentPatch = {}; pendingExpenseAdds = {};
     pendingContentPatchTripId = null;
   }
-  const patch = pendingContentPatch;
-  pendingContentPatch = {}; pendingContentPatchTripId = null;
+  const patch = pendingContentPatch, expenseAdds = pendingExpenseAdds;
+  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingContentPatchTripId = null;
+  const adds = Object.entries(expenseAdds).map(([key, list]) => [key, firebase.firestore.FieldValue.arrayUnion(...clone(list))]);
   const travelerAdds = Array.from(pendingTravelerAdds); pendingTravelerAdds.clear();
   const travelerRemoves = Array.from(pendingTravelerRemoves); pendingTravelerRemoves.clear();
   const meta = deriveTripMeta(state);
+  // 인터넷이 끊기면 저장은 실패하지 않고 다시 이어질 때까지 끝나지 않는다. 오래 걸리면 아직 저장되지 않았다고 알린다.
+  const slow = setTimeout(() => { if(currentTripId === tid) startUnsyncedTicker(); }, 4000);
   try{
     const writes = [
       tripMetaRef(tid).set({
@@ -2460,7 +2546,7 @@ async function flushCloud(){
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       }, { merge: true }),
     ];
-    if(Object.keys(patch).length) writes.push(tripContentRef(tid).update(patch));
+    if(Object.keys(patch).length || adds.length) writes.push(tripContentRef(tid).update(Object.assign({}, patch, Object.fromEntries(adds))));
     if(travelerAdds.length) writes.push(tripContentRef(tid).update({ travelers: firebase.firestore.FieldValue.arrayUnion(...travelerAdds) }));
     if(travelerRemoves.length) writes.push(tripContentRef(tid).update({ travelers: firebase.firestore.FieldValue.arrayRemove(...travelerRemoves) }));
     await Promise.all(writes);
@@ -2471,15 +2557,16 @@ async function flushCloud(){
     stopUnsyncedTicker();       // Task 16(기존)
   }catch(e){
     pendingContentPatch = Object.assign({}, patch, pendingContentPatch); // 실패한 패치를 그 사이 새로 쌓인 패치 아래로 병합(최신이 우선)
+    Object.entries(expenseAdds).forEach(([key, list]) => { if(!Array.isArray(pendingContentPatch[key])) pendingExpenseAdds[key] = list.concat(pendingExpenseAdds[key] || []); });
     pendingContentPatchTripId = tid;
     travelerAdds.forEach(v => { if(!pendingTravelerRemoves.has(v)) pendingTravelerAdds.add(v); });
     travelerRemoves.forEach(v => { if(!pendingTravelerAdds.has(v)) pendingTravelerRemoves.add(v); });
     startUnsyncedTicker();      // Task 16(기존)
-  }
+  }finally{ clearTimeout(slow); }
 }
 async function forceFlush(){
   const c = cacheRead();
-  if(flushTimer || (c && c.dirty) || Object.keys(pendingContentPatch).length || pendingTravelerAdds.size || pendingTravelerRemoves.size) await flushCloud();
+  if(flushTimer || (c && c.dirty) || Object.keys(pendingContentPatch).length || Object.keys(pendingExpenseAdds).length || pendingTravelerAdds.size || pendingTravelerRemoves.size) await flushCloud();
 }
 let unsyncedTimer = null;
 function startUnsyncedTicker(){
@@ -2572,7 +2659,7 @@ function abandonWarmOpen(tripId){
   unsubscribeTripContent();
   unsubscribeTripMeta();
   clearTimeout(flushTimer); flushTimer = null;
-  pendingContentPatch = {}; pendingContentPatchTripId = null;
+  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingContentPatchTripId = null; pendingRemoteSnapshot = null;
   pendingTravelerAdds.clear(); pendingTravelerRemoves.clear();
   stopUnsyncedTicker();
   warmCacheEvict(tripId);
@@ -2628,7 +2715,10 @@ function loginWithGoogle(){
   initFirebase();
   const provider = new firebase.auth.GoogleAuthProvider();
   return fbAuth.signInWithPopup(provider).catch(e => {
-    alert(e && e.code === 'auth/user-disabled' ? t('account.suspended') : t('alert.loginFail') + e.message);
+    const code = (e && e.code) || '';
+    if(/popup-closed-by-user|cancelled-popup-request/.test(code)) return;   // 스스로 닫았다
+    console.error('로그인 실패', e);
+    alert(t(code === 'auth/user-disabled' ? 'account.suspended' : code === 'auth/popup-blocked' ? 'login.blocked' : code === 'auth/network-request-failed' ? 'login.offline' : 'login.fail'));
   });
 }
 async function logoutUser(){
@@ -2860,7 +2950,7 @@ async function addAttachment(file){
   }
   let out;
   try{ out = await compressImage(file); }
-  catch(e){ alert(t('mat.image.tooBig')); return; }
+  catch(e){ alert(t(e.message === 'unreadable' ? 'mat.image.notImage' : 'mat.image.tooBig')); return; }
   const id = uid();
   const name = file.name.replace(/\.[^.]+$/, '');
   try{
@@ -2929,13 +3019,13 @@ function animateCountUp(el, to, duration=500){
   function step(now){
     const p = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(to * eased).toLocaleString();
+    el.textContent = (p < 1 ? Math.round(to * eased) : to).toLocaleString();   // 마지막에는 소수점 아래까지
     if(p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 let _toastTimer = null;
-function showToast(msg){
+function showToast(msg, undo){ // undo: 주면 '되돌리기' 단추가 함께 나온다
   let el = document.getElementById('miniToast');
   if(!el){
     el = document.createElement('div');
@@ -2944,19 +3034,26 @@ function showToast(msg){
     document.body.appendChild(el);
   }
   el.textContent = msg;
+  el.classList.toggle('has-undo', !!undo);
+  if(undo){
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t('undo.back');
+    b.onclick = () => { el.classList.remove('show'); undo(); };
+    el.append(b);
+  }
   el.classList.add('show');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => el.classList.remove('show'), Math.max(1800, 1000 + msg.length * 70));   // 긴 말은 읽을 만큼 오래
+  _toastTimer = setTimeout(() => el.classList.remove('show'), undo ? 6000 : Math.max(1800, 1000 + msg.length * 70));   // 긴 말은 읽을 만큼 오래
 }
 
 /* ---------- ACTIONS ---------- */
 function addDay(){
   const id = uid();
-  state.days.push({ id, date:'', label:'', items:[{ id:uid(), time:'', place:'', memo:'', expenses:[] }] });
+  state.days.push({ id, date: nextDate((state.days[state.days.length - 1] || {}).date), label:'', items:[{ id:uid(), time:'', place:'', memo:'', expenses:[] }] });
   const d = state.days[state.days.length - 1];
   queuePatch({
     dayOrder: state.days.map(x => x.id),
-    ['days.' + id]: { label: '', date: '', itemOrder: d.items.map(i => i.id), items: Object.fromEntries(d.items.map(i => [i.id, { time:'', place:'', memo:'', expenses:[] }])) },
+    ['days.' + id]: { label: '', date: d.date, itemOrder: d.items.map(i => i.id), items: Object.fromEntries(d.items.map(i => [i.id, { time:'', place:'', memo:'', expenses:[] }])) },
   });
   renderDays(); save();
   flashNew(`#day-${CSS.escape(id)}`);
@@ -2979,14 +3076,29 @@ function addItem(dayId){
   renderDays(); save();
   flashNew(`.tl-item[data-item-id="${CSS.escape(id)}"]`);
 }
+// 잘못 눌러 지웠을 때. 다른 여행으로 갔거나 고칠 수 없게 됐으면 아무것도 하지 않는다.
+function offerUndo(back){
+  const tid = currentTripId;
+  showToast(t('undo.gone'), () => { if(currentTripId === tid && currentMode === 'edit' && !warmSyncing()) back(); });
+}
 function deleteItem(dayId, itemId){
-  const d = state.days.find(d => d.id === dayId); if(!d) return;
+  const d = state.days.find(d => d.id === dayId), at = d ? d.items.findIndex(i => i.id === itemId) : -1; if(at < 0) return;
+  const gone = d.items[at];
   d.items = d.items.filter(i => i.id !== itemId);
   queuePatch({
     ['days.' + dayId + '.itemOrder']: d.items.map(i => i.id),
     ['days.' + dayId + '.items.' + itemId]: firebase.firestore.FieldValue.delete(),
   });
   renderDays(); save();
+  if(!isBlank(gone)) offerUndo(() => {
+    const now = state.days.find(x => x.id === dayId); if(!now || now.items.some(i => i.id === itemId)) return;
+    now.items.splice(at, 0, gone);
+    queuePatch({
+      ['days.' + dayId + '.itemOrder']: now.items.map(i => i.id),
+      ['days.' + dayId + '.items.' + itemId]: { time: gone.time || '', place: gone.place || '', memo: gone.memo || '', expenses: clone(gone.expenses || []) },
+    });
+    renderDays(); save();
+  });
 }
 function moveItem(dayId, itemId, dir){
   const d = state.days.find(d => d.id === dayId); if(!d) return;
@@ -3006,9 +3118,17 @@ function addNote(extra){
   flashNew(`.note-card[data-note-id="${CSS.escape(id)}"]`);
 }
 function deleteNote(id){
+  const at = state.notes.findIndex(n => n.id === id); if(at < 0) return;
+  const gone = state.notes[at];
   state.notes = state.notes.filter(n => n.id !== id);
   queuePatch({ noteOrder: state.notes.map(n => n.id), ['notes.' + id]: firebase.firestore.FieldValue.delete() });
   renderNotes(); save();
+  if((gone.title || '').trim() || (gone.content || '').trim() || noteItemsOf(gone).some(i => i.text)) offerUndo(() => {
+    if(state.notes.some(n => n.id === id)) return;
+    state.notes.splice(at, 0, gone);
+    queuePatch({ noteOrder: state.notes.map(n => n.id), ['notes.' + id]: clone(gone) });
+    renderNotes(); save();
+  });
 }
 function moveNote(noteId, dir){
   const i = state.notes.findIndex(n => n.id === noteId);
@@ -3027,13 +3147,22 @@ function addLink(){
   flashNew(`.link-card[data-link-id="${CSS.escape(id)}"]`);
 }
 function deleteLink(id){
+  const at = state.links.findIndex(l => l.id === id); if(at < 0) return;
+  const gone = state.links[at];
   state.links = state.links.filter(l => l.id !== id);
   queuePatch({ linkOrder: state.links.map(l => l.id), ['links.' + id]: firebase.firestore.FieldValue.delete() });
   renderMaterials(); save();
+  if((gone.label || '').trim() || (gone.url || '').trim()) offerUndo(() => {
+    if(state.links.some(l => l.id === id)) return;
+    state.links.splice(at, 0, gone);
+    queuePatch({ linkOrder: state.links.map(l => l.id), ['links.' + id]: { label: gone.label || '', url: gone.url || '' } });
+    renderMaterials(); save();
+  });
 }
 function addTraveler(){
   const inp = document.getElementById('newTravelerInput');
   const v = inp.value.trim(); if(!v) return;
+  if(state.travelers.includes(v)){ showToast(t('sched.travelers.dup')); return; }   // 서버는 같은 이름을 하나로 합친다
   state.travelers.push(v);
   queueTravelerAdd(v);
   renderTravelers(); save();
@@ -3170,33 +3299,49 @@ function saveExpense(){
     }
   }
   const note = document.getElementById('mNote').value.trim();
-  if(!name || !amount) return;
+  if(!name || !amount){ showToast(t(name ? 'expense.need.amount' : 'expense.need.name')); document.getElementById(name ? 'mAmount' : 'mName').focus(); return; }
+  catchUpExpenses(modalDayId, modalItemId);
   const d = state.days.find(d => d.id === modalDayId);
-  const it = d.items.find(i => i.id === modalItemId);
+  const it = d.items.find(i => i.id === modalItemId), key = 'days.' + modalDayId + '.items.' + modalItemId + '.expenses';
   if(editingExpenseId){
     const ex = it.expenses.find(e => e.id === editingExpenseId);
     if(ex){ ex.name = name; ex.amount = amount; ex.currency = currency; ex.note = note; }
     editingExpenseId = null;
     document.getElementById('saveExpenseBtn').textContent = t('expense.modal.add');
+    queueExpenseList(key, it.expenses);
   } else {
-    it.expenses.push({ id:uid(), name, amount, currency, note });
+    const ex = { id:uid(), name, amount, currency, note };
+    it.expenses.push(ex);
+    queueExpenseAdd(key, it.expenses, ex);
   }
   setExpLine(modalDayId, modalItemId);
-  queuePatch({ ['days.' + modalDayId + '.items.' + modalItemId + '.expenses']: it.expenses });
   document.getElementById('mName').value = '';
   document.getElementById('mAmount').value = '';
   document.getElementById('mNote').value = '';
   document.getElementById('mName').focus();
   renderModalEntries(); renderExpenseTab(); save();
 }
+// 칸에 글을 적는 동안에는 남의 변경을 화면에 바로 넣지 않고 미뤄 둔다. 지출 목록을 고치기 직전에 그 일정의 지출만 먼저 맞춘다.
+function catchUpExpenses(dayId, itemId){
+  if(!pendingRemoteSnapshot) return;
+  const d = (withMyEdits(pendingRemoteSnapshot).days || {})[dayId], now = d && d.items && d.items[itemId], it = findItem(dayId, itemId);
+  if(it && now && Array.isArray(now.expenses)) it.expenses = clone(now.expenses);
+}
+const findItem = (dayId, itemId) => { const d = state.days.find(d => d.id === dayId); return d && d.items.find(i => i.id === itemId); };
 function deleteExpenseEntry(dayId, itemId, expId){
-  const d = state.days.find(d => d.id === dayId); if(!d) return;
-  const it = d.items.find(i => i.id === itemId); if(!it) return;
+  catchUpExpenses(dayId, itemId);
+  const it = findItem(dayId, itemId), at = it ? it.expenses.findIndex(e => e.id === expId) : -1;
+  if(at < 0) return;
+  const gone = it.expenses[at], paint = () => { setExpLine(dayId, itemId); if(modalDayId === dayId && modalItemId === itemId) renderModalEntries(); renderExpenseTab(); save(); };
   it.expenses = it.expenses.filter(e => e.id !== expId);
-  setExpLine(dayId, itemId);
-  queuePatch({ ['days.' + dayId + '.items.' + itemId + '.expenses']: it.expenses });
-  if(modalDayId === dayId && modalItemId === itemId) renderModalEntries();
-  renderExpenseTab(); save();
+  queueExpenseList('days.' + dayId + '.items.' + itemId + '.expenses', it.expenses);
+  paint();
+  offerUndo(() => {
+    const now = findItem(dayId, itemId); if(!now || now.expenses.some(e => e.id === expId)) return;
+    now.expenses.splice(at, 0, gone);
+    queueExpenseList('days.' + dayId + '.items.' + itemId + '.expenses', now.expenses);
+    paint();
+  });
 }
 function applyModeLock(){
   const locked = currentMode === 'view' || warmSyncing();
@@ -3261,7 +3406,7 @@ function buildStaticGuideHTML(s, stickers = {}, pic = ''){
     const itemsHTML = items.map((it, i) => `<div class="s-item${i === items.length - 1 ? ' last' : ''}"><div class="s-in">
         <span class="s-time">${escapeHTML(it.time||'')}</span>
         <div class="s-what"><div class="s-place">${escapeHTML(it.place||'')}</div>
-        ${it.memo ? `<div class="s-memo">${escapeHTML(it.memo)}</div>` : ''}
+        ${it.memo ? `<div class="s-memo">${linkify(it.memo)}</div>` : ''}
         ${it.expenses.length ? `<div class="s-exp">${it.expenses.map(ex => escapeHTML((ex.name || '') + ' ' + money(ex.amount, ex.currency))).join(', ')}</div>` : ''}</div>
       </div></div>`).join('');
     return `<section class="s-day">
@@ -3275,7 +3420,7 @@ function buildStaticGuideHTML(s, stickers = {}, pic = ''){
       const line = it => `<div class="s-chk${it.done ? ' done' : ''}">${it.done ? '☑' : '☐'} ${escapeHTML(it.text || '')}</div>`;
       return items.filter(i => !i.done).map(line).join('') + items.filter(i => i.done).map(line).join('');
     }
-    return `<div class="s-note-content">${escapeHTML(n.content||'')}</div>`;
+    return `<div class="s-note-content">${linkify(n.content||'')}</div>`;
   };
   const notesHTML = s.notes.length
     ? `<section class="s-block"><div class="s-title">${t('share.notes')}</div>${s.notes.map(n => `<div class="s-note"><div class="s-note-title">${escapeHTML(n.title||'')}</div>${noteBody(n)}</div>`).join('')}</section>`
@@ -3482,8 +3627,15 @@ async function shareGuide(){
 }
 
 function resetAll(){
-  if(!confirm(t('alert.resetConfirm'))) return;
-  state = defaultState(); rebuildAll(); setMode('edit'); save();
+  const together = ((trips.find(x => x.id === currentTripId) || {}).members || []).length > 1;
+  if(!confirm(t('alert.resetConfirm') + (together ? '\n' + t('reset.together') : ''))) return;
+  const tid = currentTripId, photos = state.attachments || [];
+  state = Object.assign(defaultState(), { ownerUid: state.ownerUid, memberLog: state.memberLog || [] });
+  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingRemoteSnapshot = null;
+  pendingTravelerAdds.clear(); pendingTravelerRemoves.clear();
+  queuePatch(tripStateToContentDoc(state));   // 서버의 내용도 통째로 바꾼다. 화면만 비우면 다시 열 때 되살아난다
+  rebuildAll(); setMode('edit'); save(); flushCloud();
+  photos.forEach(a => { delete attachmentsCache[a.id]; attRemove(tid, a.id).catch(e => console.error('초기화한 사진 지우기 실패(무시)', a.id, e)); });
 }
 
 /* ---------- EVENT DELEGATION ---------- */
@@ -3583,10 +3735,7 @@ document.addEventListener('click', e => {
   else if(a === 'back-to-mypage') goBackToMypage();
   else if(a === 'retry-load') withBusy(handleAuthChange(currentUser));
   else if(a === 'go-settings'){ settingsFrom = currentScreen; forceFlush(); renderSettings(); showScreen('settings'); }
-  else if(a === 'settings-back'){
-    if(settingsFrom === 'editor'){ showScreen('editor'); growNoteAreas(); fitSchedTail(); }
-    else { renderMypage(); showScreen('mypage'); }
-  }
+  else if(a === 'settings-back') leaveSettings();
   else if(a === 'open-avatar') openAvatarModal();
   else if(a === 'open-theme') openThemeModal();
   else if(a === 'open-lang') openLangModal();
@@ -3634,6 +3783,10 @@ function handleFieldChange(e){
       if(field === 'date'){
         val = formatDateDigits(val);
         el.value = val;
+        if(val && !isDate(val)){   // 적는 중이거나 없는 날짜 — 저장하지 않는다. 다 적고 나갔는데도 그러면 알려 주고 되돌린다
+          if(e.type === 'change'){ showToast(t('sched.date.bad')); el.value = d.date || ''; }
+          return;
+        }
       }
       d[field] = val;
       queuePatch({ ['days.' + d.id + '.' + field]: val });
@@ -3652,6 +3805,7 @@ function handleFieldChange(e){
       if(field === 'hour' || field === 'minute'){
         const group = el.closest('.tl-time-edit');
         const selects = group.querySelectorAll('select');
+        if(field === 'hour') selects[1].value = selects[0].value ? selects[1].value || '00' : '';   // 시만 골라도 정각으로 저장한다
         const h = selects[0].value, m = selects[1].value;
         it.time = (h && m) ? (h + ':' + m) : '';
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.time']: it.time });
@@ -3711,6 +3865,8 @@ document.addEventListener('change', e => { handleFieldChange(e); handleAuxChange
 /* ---------- INIT ---------- */
 langFonts();
 applyI18n(document);
+watchBack();
+document.getElementById('landInvite').hidden = !new URLSearchParams(location.search).get('join');
 rebuildAll();
 setMode(currentMode);
 showEditorTab('schedule');

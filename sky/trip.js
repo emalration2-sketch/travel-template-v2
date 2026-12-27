@@ -84,12 +84,12 @@ function renderTravelers(){
 /* ---------- 일정 ---------- */
 const isBlank = it => !(it.time || (it.place || '').trim() || (it.memo || '').trim() || it.expenses.length);
 function hourOptions(sel){
-  let out = '<option value="">--</option>';
+  let out = `<option value="">${t('sched.hour')}</option>`;
   for(let h=0; h<24; h++){ const v=String(h).padStart(2,'0'); out += `<option value="${v}"${sel===v?' selected':''}>${v}</option>`; }
   return out;
 }
 function minuteOptions(sel){
-  let out = '<option value="">--</option>';
+  let out = `<option value="">${t('sched.minute')}</option>`;
   for(let m=0; m<60; m++){ const v=String(m).padStart(2,'0'); out += `<option value="${v}"${sel===v?' selected':''}>${v}</option>`; }
   return out;
 }

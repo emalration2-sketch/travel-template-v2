@@ -164,6 +164,7 @@ body:not(.mode-edit) .exp-line:not(.has){display:none;}
 .day-empty{display:none; padding:0 22px 10px;}
 .empty-day .day-empty{display:block;}
 .day-empty p{margin:0; font-size:calc(14.5*var(--u)); line-height:1.5; color:var(--ink-soft); text-wrap:pretty;}
+.empty-day ~ .empty-day .day-empty p{display:none;}   /* 빈 날이 이어지면 안내는 한 번만 */
 .day-empty .line-btn{margin:0; min-height:38px; padding-left:0;}
 /* 고칠 때: 일정 하나가 카드 한 장 */
 body.mode-edit .tl-item{display:block; margin:0 14px 7px; padding:1px 4px 6px 14px; border-radius:16px; background:var(--card);}

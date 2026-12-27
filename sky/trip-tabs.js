@@ -44,6 +44,8 @@ function writeNote(){
 }
 function writePackNote(){ // 꾸리가 챙기는 열두 가지를 미리 적어 둔 준비물 목록. 고쳐 쓰라고 메모로 만든다
   if(!startEdit()) return;
+  const had = state.notes.find(n => n.mode === 'checklist' && n.title === t('note.packTitle'));
+  if(had){ showToast(t('note.packHad')); flashNew(`.note-card[data-note-id="${CSS.escape(had.id)}"]`); return; }
   addNote({ title: t('note.packTitle'), mode: 'checklist', items: PACK.map((_, i) => ({ id: uid(), text: t('pack.i' + i), done: false })) });
 }
 

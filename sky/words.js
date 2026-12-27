@@ -133,4 +133,18 @@ const WORDS = {
   'mat.image.empty': ['탑승권이나 예약 확인 화면을 캡처해 넣어 두면 인터넷 없이도 찾기 쉬워요.', 'Add screenshots of boarding passes or bookings so they’re easy to find.', '搭乗券や予約確認の画面を入れておくと、すぐ見つかります。', '把登机牌或预订确认的截图放进来，找起来很方便。'],
   'mat.image.write': ['사진 넣기', 'Add a photo', '写真を入れる', '添加图片'],
   'wing.tip': ['계획에 없던 작은 일을 날마다 두 가지 골라 드려요. 하나라도 해 보면 풍경을 한 장 받아요.', 'Two small unplanned things to try, new every day. Do one and you get a view.', '予定にない小さなことを毎日ふたつ選びます。ひとつでもやってみると風景が一枚もらえます。', '每天挑两件计划外的小事给你。做了其中一件，就能得到一张风景。'],
+  /* 써 보고 고친 것들 */
+  'undo.gone': ['지웠어요', 'Deleted', '削除しました', '已删除'],
+  'undo.back': ['되돌리기', 'Undo', '元に戻す', '撤销'],
+  'reset.together': ['함께하는 사람들 화면에서도 모두 지워지고 되돌릴 수 없어요.', 'It will be cleared for everyone on this trip and can’t be undone.', '一緒に使っている人の画面からもすべて消え、元に戻せません。', '同行的人那里也会全部清空，且无法恢复。'],
+  'sched.travelers.dup': ['이미 있는 이름이에요', 'That name is already here', 'すでにある名前です', '这个名字已经有了'],
+  'sched.date.bad': ['없는 날짜예요. 20270403처럼 적거나 달력에서 골라 주세요.', 'That date doesn’t exist. Type it like 20270403 or pick it from the calendar.', 'その日付はありません。20270403のように入力するか、カレンダーから選んでください。', '没有这个日期。请像20270403这样输入，或从日历中选择。'],
+  'expense.need.name': ['무엇에 썼는지 적어 주세요', 'Add what it was for', '何に使ったか書いてください', '请写下花在了哪里'],
+  'expense.need.amount': ['얼마를 썼는지 숫자로 적어 주세요', 'Add the amount as a number', '金額を数字で書いてください', '请用数字写下金额'],
+  'mat.image.notImage': ['이 파일은 사진으로 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', 'This file can’t be opened as a photo. Please choose a JPG or PNG.', 'このファイルは写真として開けません。JPGかPNGの写真を選んでください。', '这个文件无法作为图片打开。请选择JPG或PNG图片。'],
+  'note.packHad': ['준비물 목록이 이미 있어요', 'You already have a packing list', '持ち物リストはもうあります', '已经有行李清单了'],
+  'landing.invite': ['함께 떠날 여행에 초대받았어요. 로그인하면 그 여행이 바로 열려요.', 'You’re invited to a trip. Sign in and it opens right away.', '旅行に招待されています。ログインするとその旅行がすぐに開きます。', '你收到了旅行邀请。登录后会直接打开那次旅行。'],
+  'login.blocked': ['브라우저가 로그인 창(팝업)을 막았어요. 팝업을 허용하고 다시 눌러 주세요.', 'Your browser blocked the sign-in pop-up. Allow pop-ups and try again.', 'ブラウザがログイン画面（ポップアップ）をブロックしました。許可してからもう一度お試しください。', '浏览器拦截了登录弹窗。请允许弹窗后再试。'],
+  'login.offline': ['인터넷에 연결되어 있지 않은 것 같아요. 연결을 확인하고 다시 눌러 주세요.', 'You seem to be offline. Check your connection and try again.', 'インターネットに接続されていないようです。接続を確認してもう一度お試しください。', '似乎没有连接网络。请检查网络后再试。'],
+  'login.fail': ['로그인하지 못했어요. 잠시 뒤에 다시 눌러 주세요.', 'Couldn’t sign in. Please try again in a moment.', 'ログインできませんでした。少し待ってからもう一度お試しください。', '登录失败。请稍后再试。'],
 };

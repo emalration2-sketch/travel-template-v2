@@ -151,12 +151,16 @@ function cityPool(now, theme = themeNow(), min = 2){
 }
 const cityFits = (c, now) => { const th = themeNow(), ph = THEME_SKY[th]; return ph === 'day' || ph === 'night' ? cityPhase(c, now) === ph : sunGap(c, now, th) <= 220; };
 function pickCity(now, notId, min){
-  const pool = cityPool(now, themeNow(), min), other = pool.filter(c => c.id !== notId);
+  const pool = cityPool(now, themeNow(), min), other = pool.filter(c => ![].concat(notId).includes(c.id));
   return (other.length ? other : pool)[Math.floor(Math.random() * (other.length || pool.length))];
 }
 
 /* ===== 날짜 ===== */
-const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(new Date(s + 'T12:00:00'));
+const isDate = s => { // 2월 30일처럼 없는 날은 날짜로 치지 않는다
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+  const d = new Date(s + 'T12:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s;
+};
+const nextDate = s => isDate(s) ? new Date(Date.parse(s + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10) : '';
 const LOCALE = () => ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' })[curLang] || 'en-US';
 function dateRangeText(a, b){ // 올해가 아니면 연도도 붙인다
   if(!isDate(a)) return a || '';
@@ -331,11 +335,16 @@ function paintNav(){
 }
 function renderSky(justFilled){ if(!daily) return; renderDaily(justFilled); if(homeTab === 'sky') renderMonth(); renderNextTrip(justFilled); }
 // how: 'next' 다른 도시로, 'tick' 보고 있는 도시를 되도록 그대로, 없으면 테마에 맞는지 보고 아니면 새로 고른다
+let winSeen = [];
 function renderWindow(how){
   const now = new Date();
   if(how === 'next' || !winCity || !(how === 'tick' ? cityFits(winCity, now) : cityPool(now).includes(winCity))){
     let last = ''; try{ last = localStorage.getItem('ttv2-city') || ''; }catch(e){}
-    winCity = pickCity(now, winCity ? winCity.id : last, how === 'next' ? 2 : 1);
+    if(how === 'next' && winCity){ // 한 바퀴 다 돌 때까지 본 도시는 빼고 고른다
+      winSeen.push(winCity.id);
+      if(cityPool(now, themeNow(), 2).every(c => winSeen.includes(c.id))) winSeen = [winCity.id];
+    }
+    winCity = pickCity(now, how === 'next' ? winSeen : winCity ? winCity.id : last, how === 'next' ? 2 : 1);
     winTurn = storyTurn(winCity.id);
     try{ localStorage.setItem('ttv2-city', winCity.id); }catch(e){}
   }
