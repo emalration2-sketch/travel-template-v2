@@ -89,16 +89,3 @@ test('마이페이지 카드: user-select none', async ({ page }) => {
     || getComputedStyle(document.querySelector('.mp-card')).webkitUserSelect);
   expect(us).toBe('none');
 });
-
-test('수정하기 단추 하나로 고치기와 마치기를 오간다', async ({ page }) => {
-  await openTrip1(page);
-  await page.evaluate(() => setMode('view'));
-  const view = page.locator('.mode-seg-opt[data-mode="view"]'), edit = page.locator('.mode-seg-opt[data-mode="edit"]');
-  await expect(edit).toBeVisible();
-  await expect(view).toBeHidden();
-  await edit.click();
-  expect(await page.evaluate(() => document.body.classList.contains('mode-edit'))).toBe(true);
-  await expect(edit).toBeHidden();
-  await view.click();
-  expect(await page.evaluate(() => document.body.classList.contains('mode-view'))).toBe(true);
-});

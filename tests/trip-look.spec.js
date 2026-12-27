@@ -133,25 +133,6 @@ test('하루짜리 여행에는 날짜 칩을 띄우지 않는다', async ({ pag
   await expect(page.locator('#dayRail')).toBeHidden();
 });
 
-test('아래로 내리면 탭 줄에 뒤로 가기가 나타난다', async ({ page }) => {
-  await open(page);
-  await expect(page.locator('#tabBack')).toBeHidden();
-  await page.evaluate(() => scrollToDay('d3'));
-  await expect(page.locator('#tabBack')).toBeVisible();
-  await page.click('#tabBack');
-  await expect(page.locator('#paneTrips')).toBeVisible();
-});
-
-test('수정하기와 마치기는 떠 있는 단추 하나로 오간다', async ({ page }) => {
-  await open(page);
-  const seg = page.locator('.mode-seg-opt:visible');
-  await expect(seg).toHaveText(['수정하기']);
-  await seg.click();
-  await expect(seg).toHaveText(['다 고쳤어요']);
-  await seg.click();
-  await expect(page.locator('body')).toHaveClass(/mode-view/);
-});
-
 test('여행 칸의 아래 메뉴는 색 띠가 아니라 종이 바탕 그대로다', async ({ page }) => {
   await list(page);
   const same = () => page.evaluate(() => {

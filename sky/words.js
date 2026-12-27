@@ -103,8 +103,9 @@ const WORDS = {
   'left.none': ['언제 떠날지 정하면 남은 날을 세어 드려요', 'Set a date and we’ll count the days', '出発日を決めると、残りの日数を数えます', '定好日期，就帮你数着还剩几天'],
 
   /* 여행 하나 */
-  'mode.edit': ['수정하기', 'Edit', '編集する', '编辑'],
-  'mode.done': ['다 고쳤어요', 'Done editing', '編集を終える', '改好了'],
+  'mode.view': ['보기', 'View', '表示', '查看'], 'mode.edit': ['수정', 'Edit', '編集', '编辑'], 'mode.aria': ['보기와 수정', 'View or edit', '表示と編集', '查看或编辑'],
+  'set.size': ['글자 크기', 'Text size', '文字の大きさ', '文字大小'], 'size.tip': ['고르는 대로 바로 바뀌어요. 이 기기에만 적용돼요.', 'Changes as you choose, on this device only.', '選ぶとすぐに変わります。この端末だけに適用されます。', '选好即生效，只用于这台设备。'],
+  'size.s': ['작게', 'Small', '小さく', '小'], 'size.m': ['보통', 'Standard', '標準', '标准'], 'size.l': ['크게', 'Large', '大きく', '大'], 'size.xl': ['아주 크게', 'Extra large', 'とても大きく', '特大'],
   'tab.winging': ['즉흥', 'Whim', '気まま', '随性'],
   'row.up': ['위로', 'Move up', '上へ', '上移'], 'row.down': ['아래로', 'Move down', '下へ', '下移'],
   'sched.hour': ['시', 'Hour', '時', '时'], 'sched.minute': ['분', 'Minute', '分', '分'],

@@ -189,8 +189,9 @@ function startEdit(){
 }
 
 /* ---------- 탭 줄, 날짜 칩, 스크롤 ---------- */
-function navOffset(){ // 위에 붙어 있는 것(탭 줄 + 날짜 칩)의 높이
-  const h = document.querySelector('nav.tabs').offsetHeight || 52, rail = document.getElementById('dayRail'), all = h + (rail.hidden ? 0 : rail.offsetHeight);
+const barH = () => document.getElementById('navSync').offsetHeight;
+function navOffset(){ // 위에 붙어 있는 것(맨 위 줄 + 탭 줄 + 날짜 칩)의 높이
+  const h = document.querySelector('nav.tabs').offsetHeight || 44, rail = document.getElementById('dayRail'), all = barH() + h + (rail.hidden ? 0 : rail.offsetHeight);
   const css = document.documentElement.style; css.setProperty('--nav-h', h + 'px'); css.setProperty('--stick-h', all + 'px');
   return all;
 }
@@ -226,7 +227,8 @@ window.addEventListener('scroll', () => {
   if(scrollRaf || currentScreen !== 'editor') return;
   scrollRaf = requestAnimationFrame(() => {
     scrollRaf = 0;
-    document.querySelector('nav.tabs').classList.toggle('stuck', sheetTop() < 1);
+    document.getElementById('navSync').classList.toggle('on', window.scrollY > 6);   // 내려가면 제목이 비치지 않게 색을 채운다
+    document.querySelector('nav.tabs').classList.toggle('stuck', sheetTop() < barH() + 1);
     if(currentEditorTab === 'schedule') syncRailActive();
   });
 }, { passive: true });
@@ -242,7 +244,8 @@ function showEditorTab(name){
   document.body.dataset.etab = name;
   document.querySelectorAll('[id^="editView-"]').forEach(v => { v.hidden = v.id !== 'editView-' + name; });
   document.querySelectorAll('#editTabs .tab').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('active', on); if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if(currentScreen === 'editor' && sheetTop() < 0) window.scrollTo(0, window.scrollY + sheetTop());   // 내려가 있었으면 새 칸의 처음부터. 탭 줄은 제자리에 있다
+  const past = sheetTop() - barH();
+  if(currentScreen === 'editor' && past < 0) window.scrollTo(0, window.scrollY + past);   // 내려가 있었으면 새 칸의 처음부터. 탭 줄은 제자리에 있다
   if(name === 'winging') renderWinging(true);
   if(name === 'materials') ensureAttachmentsLoaded();
   growNoteAreas();
