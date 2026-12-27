@@ -403,7 +403,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   <div class="trip-sky" id="tripSky" aria-hidden="true"></div><div class="trip-veil"></div>
   <div class="trip-name"><div class="trip-shade"></div>
     <textarea id="inputTitle" class="h-title" rows="1" data-scope="header" data-field="title" placeholder="여행 제목을 입력하세요" data-i18n-ph="sched.header.ph"></textarea>
-    <p class="trip-dates" id="tripDates"></p>
+    <p class="trip-dates"><span id="tripDates"></span><button class="edit-only" id="datesBtn" data-action="open-dates" data-noprint></button></p>
     <div class="h-travelers" id="travelersWrap"></div>
   </div>
 </header>
@@ -423,6 +423,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div id="daysContainer"></div>
     <div class="sched-end">
       <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">새로운 일차 추가</button>
+      <button class="line-btn view-only" id="twinBtn" data-action="twin-open" data-i18n="twin.open" data-noprint hidden>여행 창 모음 보기</button>
       <button class="reset-link edit-only" data-action="reset" data-i18n="sched.reset">초기화</button>
     </div>
   </div>
@@ -446,7 +447,9 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div class="section-title" data-i18n="expense.section">지출</div>
     <p class="pane-tip" data-i18n="exp.tip" data-noprint>일정마다 쓴 돈을 적으면 날짜별로 모아 더해 드려요.</p>
     <div id="expenseSummary" class="exp-summary"></div>
+    <div id="settleBox"></div>
     <div id="expenseList"></div>
+    <div id="settleAlone"></div>
   </section>
 </div>
 
@@ -510,6 +513,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
       </div>
       <input id="mCurrencyCustom" type="text" placeholder="화폐 단위 직접 입력 (예: 바트)" style="display:none;" data-i18n-ph="expense.modal.currency.ph">
       <input id="mNote" type="text" placeholder="메모 (선택)" data-i18n-ph="expense.modal.memo.ph">
+      <div id="mPeople" hidden><p id="mByName" data-i18n="settle.who">낸 사람</p><div class="who-row" id="mBy" role="group" aria-labelledby="mByName"></div><p id="mWhoName" data-i18n="settle.for">나눌 사람</p><div class="who-row" id="mWho" role="group" aria-labelledby="mWhoName"></div></div>
     </div>
     <div class="modal-actions edit-only">
       <button class="btn-ghost" data-action="close-modal" data-i18n="common.close">닫기</button>
@@ -548,6 +552,9 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <script src="sky/album.js"></script>
 <script src="sky/trip.js"></script>
 <script src="sky/trip-tabs.js"></script>
+<script src="sky/dates.js"></script>
+<script src="sky/settle.js"></script>
+<script src="sky/trip-windows.js"></script>
 <script src="sky/kuri-talk.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -845,7 +852,10 @@ function applyRemoteMetaSnapshot(meta, fromCache){
     }
   }
   const mine = trips.find(x => x.id === currentTripId);
-  if(mine && Array.isArray(meta.members)) mine.members = meta.members;   // 열어 둔 사이 누가 들어오거나 나갔을 수 있다
+  if(mine && Array.isArray(meta.members)){   // 열어 둔 사이 누가 들어오거나 나갔을 수 있다
+    const was = hostName(); mine.members = meta.members; mine.memberNames = meta.memberNames || {};
+    if(hostName() !== was){ renderTravelers(); renderExpenseTab(); }
+  }
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
   document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = !!suspension || (locked && !isOwner); });
@@ -1776,6 +1786,7 @@ async function listTrips(){
       updatedAt: d.updatedAt || null,
       ownerUid: d.ownerUid || '',
       members: d.members || [],
+      memberNames: d.memberNames || {},
     });
   });
   return out;
@@ -3161,18 +3172,21 @@ function deleteLink(id){
 }
 function addTraveler(){
   const inp = document.getElementById('newTravelerInput');
-  const v = inp.value.trim(); if(!v) return;
-  if(state.travelers.includes(v)){ showToast(t('sched.travelers.dup')); return; }   // 서버는 같은 이름을 하나로 합친다
+  const v = inp.value.trim(); if(v) joinTraveler(v);
+}
+function joinTraveler(v){
+  if(state.travelers.includes(v)){ showToast(t('sched.travelers.dup')); return false; }   // 서버는 같은 이름을 하나로 합친다
   state.travelers.push(v);
   queueTravelerAdd(v);
-  renderTravelers(); save();
+  renderTravelers(); renderExpenseTab(); save();
+  return true;
 }
 function deleteTraveler(idxStr){
   const idx = parseInt(idxStr, 10);
   const removed = state.travelers[idx];
   state.travelers.splice(idx, 1);
   queueTravelerRemove(removed);
-  renderTravelers(); save();
+  renderTravelers(); renderExpenseTab(); save();
 }
 const CURRENCIES = [
   { symbol:'원', label:'KRW' },
@@ -3212,6 +3226,8 @@ function populateCurrencySelect(selected){
   }
 }
 function handleAuxChange(e){
+  if(e.target.id === 'twinWords'){ paintTwin(); return; }
+  if(e.target.id === 'datesFrom' || e.target.id === 'datesTo'){ datesInput(e.target); return; }
   if(e.target.id === 'mWhere') spendAt(e.target.value);
   if(e.target.id === 'mCurrency'){
     document.getElementById('mCurrencyCustom').style.display = (e.target.value === '__custom__') ? '' : 'none';
@@ -3249,6 +3265,7 @@ function openExpenseModal(dayId, itemId){
   document.getElementById('mCurrencyCustom').value = '';
   populateCurrencySelect(curTag.last);
   document.getElementById('saveExpenseBtn').textContent = t('expense.modal.add');
+  modalPeople();
   document.getElementById('modalOverlay').style.display = 'flex';
 }
 function editExpense(dayId, itemId, expId){
@@ -3261,6 +3278,7 @@ function editExpense(dayId, itemId, expId){
   document.getElementById('mAmount').value = ex.amount || '';
   document.getElementById('mNote').value = ex.note || '';
   populateCurrencySelect(ex.currency || '');
+  modalPeople(ex);
   document.getElementById('saveExpenseBtn').textContent = t('expense.modal.saveEdit');
 }
 function closeExpenseModal(){
@@ -3305,12 +3323,12 @@ function saveExpense(){
   const it = d.items.find(i => i.id === modalItemId), key = 'days.' + modalDayId + '.items.' + modalItemId + '.expenses';
   if(editingExpenseId){
     const ex = it.expenses.find(e => e.id === editingExpenseId);
-    if(ex){ ex.name = name; ex.amount = amount; ex.currency = currency; ex.note = note; }
+    if(ex){ ex.name = name; ex.amount = amount; ex.currency = currency; ex.note = note; putPeople(ex); }
     editingExpenseId = null;
     document.getElementById('saveExpenseBtn').textContent = t('expense.modal.add');
     queueExpenseList(key, it.expenses);
   } else {
-    const ex = { id:uid(), name, amount, currency, note };
+    const ex = { id:uid(), name, amount, currency, note }; putPeople(ex);
     it.expenses.push(ex);
     queueExpenseAdd(key, it.expenses, ex);
   }
@@ -3318,6 +3336,7 @@ function saveExpense(){
   document.getElementById('mName').value = '';
   document.getElementById('mAmount').value = '';
   document.getElementById('mNote').value = '';
+  modalPeople();
   document.getElementById('mName').focus();
   renderModalEntries(); renderExpenseTab(); save();
 }
@@ -3440,7 +3459,7 @@ function buildStaticGuideHTML(s, stickers = {}, pic = ''){
   return `<!DOCTYPE html><html lang="${curLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHTML(s.title || t('share.defaultTitle'))}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
 <style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--night','--head','--display','--num','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
-<header class="s-header"${sky}><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1>${meta.startDate ? `<p>${escapeHTML(tripDatesLabel(meta))}</p>` : ''}<p>${s.travelers.map(escapeHTML).join(', ')}</p></div></header>
+<header class="s-header"${sky}><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1>${meta.startDate ? `<p>${escapeHTML(tripDatesLabel(meta))}</p>` : ''}<p>${s.travelers.map(personName).map(escapeHTML).join(', ')}</p></div></header>
 <main>${daysHTML}<div class="s-in">${notesHTML}${linksHTML}${expHTML}<div class="s-foot">Travel Template</div></div></main>
 </body></html>`;
 }
@@ -3681,6 +3700,19 @@ document.addEventListener('click', e => {
   if(a === 'write-link'){ writeLink(); return; }
   if(a === 'write-image'){ if(startEdit()) document.getElementById('attFileInput').click(); return; }
   if(a === 'spend'){ openSpend(); return; }
+  if(a === 'open-dates'){ openDates(); return; }
+  if(a === 'twin-open'){ withBusy(openTwin(btn.dataset.tripId)); return; }
+  if(a === 'twin-save'){ withBusy(saveTwin()); return; }
+  if(a === 'open-payers'){ openPayers(); return; }
+  if(a === 'payer'){ pickPayer(btn); return; }
+  if(a === 'payer-all'){ pickPayerAll(btn.dataset.p); return; }
+  if(a === 'pick-by'){ pickBy(btn.dataset.p); return; }
+  if(a === 'pick-who'){ pickWho(btn.dataset.p); return; }
+  if(a === 'settle-send'){ sendSettle(); return; }
+  if(a === 'open-people'){ openPeople(); return; }
+  if(a === 'people-add'){ addPerson(btn.dataset.p); return; }
+  if(a === 'people-type'){ addPerson(document.getElementById('peopleInput').value); return; }
+  if(a === 'dates-apply'){ applyDates(); return; }
   if(a === 'reroll-winging'){ rerollWinging(); return; }
   if(a === 'jump-day'){ scrollToDay(btn.dataset.dayId); return; }
   if(a === 'add-day') addDay();
@@ -3766,6 +3798,7 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.matches('.h-title, .tl-place') && !e.isComposing){ e.preventDefault(); e.target.blur(); }   // 길면 줄이 바뀌지만 한 줄로 적는 칸
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.mp-card[data-action]')){ e.preventDefault(); e.target.click(); }
   if(e.key === 'Enter' && e.target.id === 'newTravelerInput'){ e.preventDefault(); addTraveler(); }
+  if(e.key === 'Enter' && e.target.id === 'peopleInput' && !e.isComposing){ e.preventDefault(); addPerson(e.target.value); }
   if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); dailyFill(e.target.value); }
   if(e.key === 'Enter' && e.target.id === 'askText' && !e.isComposing){ e.preventDefault(); askFill(); }
 });

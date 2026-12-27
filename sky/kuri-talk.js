@@ -117,6 +117,6 @@ function openLook(tr){
   const places = st ? st.days.reduce((n, d) => n + d.items.filter(x => (x.place || '').trim()).length, 0) : 0, sums = st ? Object.entries(tripTotals(st)) : [];
   const told = [t(days === 1 ? 'look.day1' : 'look.days', { n: days }), st && t('look.places', { n: places }), st && (sums.length ? t('look.spent', { m: sums.map(([cur, n]) => money(n, cur)).join(' + ') }) : t('look.spent0'))].filter(Boolean);
   const mine = daily && daily.got.length;
-  openSheet(`<div class="sheet-top">${tripImg(tr, 'big')}<div><h3 class="pop-h">${escapeHTML(t('look.title', { p: tripPlace(tr) }))}</h3>${told.map(x => `<p class="look">${escapeHTML(x)}</p>`).join('')}</div></div>${mine ? `<p class="pop-p">${t('look.stick')}</p>` : ''}`,
+  openSheet(`<div class="sheet-top">${tripImg(tr, 'big')}<div><h3 class="pop-h">${escapeHTML(t('look.title', { p: tripPlace(tr) }))}</h3>${told.map(x => `<p class="look">${escapeHTML(x)}</p>`).join('')}</div></div>${mine ? `<p class="pop-p">${t('look.stick')}</p>` : ''}${tripFilled(tr).length ? `<button class="line-btn" data-action="twin-open" data-trip-id="${escapeAttr(tr.id)}">${t('twin.open')}</button>` : ''}`,
     closeBtn() + (mine ? `<button class="v2-btn-solid" data-action="attach-trip" data-trip-id="${escapeAttr(tr.id)}">${t('stk.attach')}</button>` : openTripBtn(tr)));
 }

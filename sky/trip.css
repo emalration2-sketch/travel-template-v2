@@ -73,8 +73,15 @@ section[data-screen="editor"]{background:var(--paper);}
 body.mode-edit .h-title{border-bottom-color:rgba(255,255,255,.5);}
 .h-title:focus{outline:none; border-bottom-color:var(--glow);}
 .h-title::placeholder, .chip-add input::placeholder{color:rgba(255,255,255,.82);}
-.trip-dates:empty{display:none;}
-.trip-dates{margin:0; font-size:calc(14.5*var(--u));}
+.trip-dates{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 .7em; margin:0; font-size:calc(14.5*var(--u));}
+.trip-dates button{min-height:34px; padding:0; border:none; background:none; color:var(--glow); font-size:calc(14.5*var(--u)); text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
+.date-row{display:flex; flex-wrap:wrap; gap:14px 20px; margin-top:18px;}
+.date-pick{flex:1 1 140px; min-width:0; font-size:calc(14*var(--u)); color:var(--ink-soft);}
+.date-pick input{display:block; width:100%; min-height:46px; margin-top:2px; padding:6px 0; border:none; border-bottom:1px solid var(--line); border-radius:0; background:none; color:var(--ink); font-family:var(--body); font-size:calc(16*var(--u));}
+.date-pick input:focus{outline:none; border-bottom-color:var(--teal);}
+.dates-say{min-height:4.6em; margin:14px 0 0; font-size:calc(15*var(--u)); line-height:1.55; text-wrap:pretty;}
+.dates-say.bad{color:var(--teal);}
+.v2-btn-solid:disabled{opacity:.45; cursor:default;}
 .h-travelers{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 .35em; font-size:calc(14.5*var(--u));}
 body:not(.mode-edit) .chip:not(:nth-last-child(2))::after{content:",";}
 .chip{display:inline-flex; align-items:center;}
@@ -230,6 +237,39 @@ input.chk-box::before{content:""; position:absolute; inset:-7px -12px;} /* 손�
 .sum-amt{font:300 calc(46*var(--u))/1 var(--num); font-variant-numeric:lining-nums; letter-spacing:-.03em;}
 .sum-card:not(:only-child) .sum-amt{font-size:calc(34*var(--u));}
 .exp-day{margin-top:18px;}
+/* 정산: 보낼 돈만 크게, 셈한 까닭은 펼쳐서 */
+.settle{margin:2px 0 18px; padding:12px 0 6px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.settle h3{margin:0 0 4px; font-family:var(--display); font-weight:400; font-size:calc(17*var(--u)); line-height:1.4;}
+.settle p, .settle-alone p{margin:0; font-size:calc(14.5*var(--u)); line-height:1.55; color:var(--ink-soft); text-wrap:pretty;}
+.settle .line-btn, .settle-alone .line-btn{margin:0; padding-left:0; min-height:40px;}
+.settle-list{list-style:none; margin:0; padding:0;}
+.settle-list li{display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; padding:3px 0; font-size:calc(16*var(--u)); line-height:1.5; overflow-wrap:anywhere;}
+.settle-list .ic{width:18px; height:18px; color:var(--ink-faint);}
+.settle-list b{margin-left:auto; font:500 calc(20*var(--u))/1.4 var(--num); font-variant-numeric:lining-nums; white-space:nowrap;}
+.settle-how{margin-top:4px; font-size:calc(14*var(--u)); color:var(--ink-soft);}
+.settle-how summary{display:inline-flex; align-items:center; min-height:36px; cursor:pointer; list-style-position:inside;}
+.settle-how table{width:100%; margin:2px 0 8px; border-collapse:collapse;}
+.settle-how :is(th,td){padding:4px 0; text-align:right; font-weight:400; font-variant-numeric:tabular-nums;}
+.settle-how td{border-top:1px solid var(--line); color:var(--ink);}
+.settle-how td:first-child{text-align:left; overflow-wrap:anywhere;}
+.settle-go{display:flex; flex-wrap:wrap; gap:0 24px;}
+.settle-alone{margin-top:20px; padding-top:12px; border-top:1px solid var(--line);}
+.exp-by span{margin-left:.6em;}
+.who-row{display:flex; flex-wrap:wrap; gap:7px;}
+.who-chip{max-width:100%; min-height:38px; padding:5px 14px; border:none; border-radius:19px; background:none; box-shadow:inset 0 0 0 1px var(--line); color:var(--ink-soft); font-size:calc(15*var(--u)); line-height:1.4; overflow-wrap:anywhere; cursor:pointer;}
+.who-chip[aria-pressed="true"]{background:var(--fill-strong); color:#fff; box-shadow:none;}
+#mPeople p, .payer-all p, .people-add p{margin:10px 0 5px; font-size:calc(14*var(--u)); color:var(--ink-soft);}
+#mPeople{margin-bottom:6px;}
+.payer-all{margin-top:8px; padding-bottom:14px; border-bottom:1px solid var(--line);}
+.payer-row{padding:12px 0; border-bottom:1px solid var(--line);}
+.payer-row p{display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin:0 0 7px; font-size:calc(16*var(--u)); line-height:1.45;}
+.payer-row p span{min-width:0; overflow-wrap:anywhere;}
+.payer-row small{display:block; font-size:calc(13.5*var(--u)); color:var(--ink-faint);}
+.payer-row b{flex:none; font:500 calc(19*var(--u))/1.3 var(--num); font-variant-numeric:lining-nums;}
+.people-now{margin:14px 0 0; font-family:var(--display); font-size:calc(18*var(--u)); line-height:1.5; overflow-wrap:anywhere;}
+.people-line{display:flex; align-items:center; gap:14px; margin-top:12px;}
+.people-line input{flex:1; min-width:0; min-height:46px; padding:6px 0; border:none; border-bottom:1px solid var(--line); border-radius:0; background:none; color:var(--ink); font-size:calc(16*var(--u));}
+.people-line .line-btn{margin:0; flex:none;}
 .exp-day h3{display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin:0 0 5px; font-family:var(--display); font-size:calc(17*var(--u)); line-height:1.4;}
 .exp-daysum{flex:none; max-width:58%; font-weight:400; font-size:calc(14.5*var(--u)); text-align:right; color:var(--ink-soft);}
 .exp-day > .bar{margin-bottom:4px;}

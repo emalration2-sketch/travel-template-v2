@@ -65,11 +65,12 @@ function renderExpenseTab(){
       <h3><span>${escapeHTML(dayName(d, i))}</span><b class="exp-daysum">${escapeHTML(sums.map(([c, n]) => money(n, c)).join(', '))}</b></h3>
       ${one && days.length > 1 ? `<span class="bar"><i style="width:${Math.max(2, Math.round(sums[0][1] / most * 100))}%"></i></span>` : ''}
       ${rows.map(({ ex, it }) => { const at = `data-day-id="${d.id}" data-item-id="${it.id}" data-exp-id="${ex.id}"`; return `<div class="exp-row">
-        <div class="exp-what"><span>${escapeHTML(ex.name||'')}</span>${it.place ? `<small>${escapeHTML(it.place)}</small>` : ''}${ex.note ? `<small class="exp-note">${escapeHTML(ex.note)}</small>` : ''}</div>
+        <div class="exp-what"><span>${escapeHTML(ex.name||'')}</span>${it.place ? `<small>${escapeHTML(it.place)}</small>` : ''}${ex.note ? `<small class="exp-note">${escapeHTML(ex.note)}</small>` : ''}${paidBy(ex)}</div>
         <span class="exp-amt">${escapeHTML(money(ex.amount, ex.currency))}</span>
         <div class="exp-actions edit-only"><button class="exp-edit" data-action="edit-expense" ${at}>${t('common.edit')}</button><button class="exp-del" data-action="delete-expense" ${at}>${t('common.delete')}</button></div>
       </div>`; }).join('')}
     </section>`).join('');
+  renderSettle();
 }
 let spendFromView = false;   // 보던 중에 적으러 왔으면 닫을 때 보기로 돌려보낸다
 function openSpend(){

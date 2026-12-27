@@ -18,7 +18,7 @@ function tripTotals(st){
 const money = (n, cur) => Number(n || 0).toLocaleString() + (/^[a-z]/i.test(cur || '') ? ' ' : '') + (cur === '-' ? '' : cur || '');
 const ICON = {
   pen: '<path d="M4.500 19.500l1-4L16.300 4.700a2 2 0 0 1 3 3L8.500 18.500z"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
-  up: '<path d="M6.500 14.500l5.500-5.500 5.500 5.500"/>', down: '<path d="M6.500 9.500l5.500 5.500 5.500-5.500"/>', back: '<path d="M14.500 5.500L8 12l6.500 6.500"/>',
+  up: '<path d="M6.500 14.500l5.500-5.500 5.500 5.500"/>', down: '<path d="M6.500 9.500l5.500 5.500 5.500-5.500"/>', to: '<path d="M4.500 12h14.500M13.500 6.500L19 12l-5.500 5.500"/>', back: '<path d="M14.500 5.500L8 12l6.500 6.500"/>',
   x: '<path d="M7.500 7.500l9 9M16.500 7.500l-9 9"/>', go: '<path d="M9 6.500h8.500V15M17.500 6.500L7 17"/>',
   shut: '<rect x="6" y="11" width="12" height="8.500" rx="2"/><path d="M8.500 11V8.500a3.500 3.500 0 0 1 7 0V11"/>', open: '<rect x="6" y="11" width="12" height="8.500" rx="2"/><path d="M8.500 11V8.500a3.500 3.500 0 0 1 6.700-1.400"/>',
 };
@@ -69,6 +69,7 @@ function renderHeader(){
 function renderTop(){
   const m = deriveTripMeta(state), src = tripPic(state.title, currentTripId), sky = document.getElementById('tripSky'), id = (/city\/(\w+)-/.exec(src) || [])[1];
   document.getElementById('tripDates').textContent = tripDatesLabel(m);
+  document.getElementById('datesBtn').textContent = t(m.startDate ? 'dates.change' : 'dates.set');
   sky.style.backgroundImage = `url("${src}")`;
   sky.classList.toggle('city', !!id);
   sky.style.setProperty('--tx', PANE_X[id] ? '72%' : '50%');
@@ -77,7 +78,7 @@ let topLater = 0;
 const topSoon = () => { clearTimeout(topLater); topLater = setTimeout(renderTop, 250); };   // 적는 동안 그림이 깜빡이지 않게
 function renderTravelers(){
   document.getElementById('travelersWrap').innerHTML = state.travelers.map((name, i) =>
-    `<span class="chip"><span>${escapeHTML(name)}</span><button data-action="delete-traveler" data-idx="${i}" aria-label="${t('common.delete')}">${icon('x')}</button></span>`
+    `<span class="chip"><span>${escapeHTML(personName(name))}</span><button data-action="delete-traveler" data-idx="${i}" aria-label="${t('common.delete')}">${icon('x')}</button></span>`
   ).join('') + `<span class="chip-add"><input id="newTravelerInput" type="text" placeholder="${t('sched.travelers.add.ph')}"><button data-action="add-traveler" aria-label="${t('sched.travelers.add.ph')}">＋</button></span>`;
 }
 
@@ -163,7 +164,7 @@ function renderRail(){
 function renderDays(){
   document.getElementById('daysContainer').innerHTML = state.days.map(dayCardHTML).join('');
   renderRail(); renderTop();
-  renderDayStickers();
+  renderDayStickers(); paintTwinBtn();
   markBlank();
   applyModeLock();
   growNoteAreas();
@@ -180,10 +181,14 @@ function writeDay(dayId){
 }
 function focusField(sel){ const el = document.querySelector(sel); if(!el) return; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); }
 // 보던 중에 '적기'를 누르면 수정으로 바꾼다. 못 고치는 여행이면 까닭을 알려 준다
-function startEdit(){
+function mayEdit(){
   if(suspension){ showSuspendedModal(); return false; }
   if(document.querySelector('.mode-seg-opt[data-mode="edit"]').disabled){ showToast(t('collab.lock.lockedNotice')); return false; }
   if(warmSyncing()){ showToast(t('sync.checking')); return false; }
+  return true;
+}
+function startEdit(){
+  if(!mayEdit()) return false;
   if(currentMode !== 'edit') setMode('edit');
   return true;
 }

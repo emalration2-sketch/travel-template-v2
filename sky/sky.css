@@ -176,6 +176,14 @@ button.port{cursor:pointer;}
 .shade::after{content:""; position:absolute; left:32%; right:32%; bottom:14%; height:3px; border-radius:2px; background:var(--port-edge);}
 .shade.half{bottom:44%; box-shadow:0 2px 4px rgba(34,48,76,.35);}
 .shade.half::after{background:var(--teal);}
+.twin{padding:22px 0 26px;}
+.twin h2{margin:0 0 4px; font-family:var(--display); font-weight:400; font-size:calc(22*var(--u));}
+.twin .pane-tip{margin:0 0 6px;}
+.twin-pic{margin-top:14px; min-height:200px;}
+.twin-pic img{display:block; width:100%; border-radius:14px;}
+.twin-pic img:not([src]){visibility:hidden;}
+.twin-opt{display:flex; align-items:center; gap:10px; min-height:44px; margin-top:8px; font-size:calc(15*var(--u)); cursor:pointer;}
+.twin-opt input{width:20px; height:20px; margin:0; accent-color:var(--teal);}
 .got{background:var(--night); color:#fff; padding:22px 0 26px;}
 .got-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;}
 .got h2{margin:0; font-family:var(--display); font-weight:400; font-size:calc(22*var(--u));}

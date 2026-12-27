@@ -221,7 +221,7 @@ async function dailyLoadYear(year){
   daily.years.push(year); const uid = daily.uid;
   try{
     const s = await dailyRef(year).get();
-    if(daily && daily.uid === uid && s.exists){ dailyTakeYear(year, (s.data() || {}).days); dailyKeep(); renderMonth(); }
+    if(daily && daily.uid === uid && s.exists){ dailyTakeYear(year, (s.data() || {}).days); dailyKeep(); renderMonth(); paintTwinBtn(); }
   }catch(e){ console.error('지난해 기록 읽기 실패', e); if(daily) daily.years = daily.years.filter(y => y !== year); }
 }
 async function dailySend(){

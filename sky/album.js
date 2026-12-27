@@ -44,7 +44,7 @@ function renderMonth(){
     <div class="month-grid" id="monthGrid"><div style="grid-column:span ${info.lead || 1}"${info.lead ? '' : ' hidden'}></div>${info.days.map(dayCell).join('')}</div>
     ${missRow(info.missed)}
     <button class="line-btn" data-action="month-save"${info.filled ? '' : ' hidden'}>${t('month.save')}</button></div>
-    ${gotPart()}`;
+    ${twinPart()}${gotPart()}`;
 }
 function toggleGot(){ gotAll = !gotAll; renderMonth(); if(!gotAll) document.querySelector('.got').scrollIntoView({ block: 'start' }); }
 function monthGo(by){
@@ -115,15 +115,19 @@ async function monthPicture(y, m){
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 async function saveMonth(){
-  const { y, m } = monthAt, name = 'travel-template-' + y + '-' + pad2(m) + '.png';
+  const { y, m } = monthAt; let blob;
+  try{ blob = await monthPicture(y, m); }catch(e){ console.error('한 달 그림 만들기 실패', e); alert(t('month.saveFail')); return; }
+  await savePicture(blob, 'travel-template-' + y + '-' + pad2(m) + '.png');
+}
+async function savePicture(blob, name){ // 휴대폰에서는 공유 창, 아니면 파일로
   try{
-    const blob = await monthPicture(y, m), file = new File([blob], name, { type: 'image/png' });
+    const file = new File([blob], name, { type: 'image/png' });
     if(navigator.canShare && navigator.canShare({ files: [file] })){
       try{ await navigator.share({ files: [file] }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     showToast(t('month.saved'));
-  }catch(e){ console.error('한 달 그림 저장 실패', e); alert(t('month.saveFail')); }
+  }catch(e){ console.error('그림 저장 실패', e); alert(t('month.saveFail')); }
 }
 
