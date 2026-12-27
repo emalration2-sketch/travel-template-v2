@@ -23,7 +23,7 @@ test('즉흥 탭을 누르면 서로 다른 할 일 두 가지가 나오고, 무
   await expect(page.locator('#editView-winging')).toBeVisible();
   await expect(page.locator('#editView-schedule')).toBeHidden();
   await expect(wing(page)).toHaveClass(/active/);
-  await expect(page.locator('#editView-winging .pane-tip')).toContainText('풍경');
+  await expect(page.locator('#editView-winging .pane-tip')).toContainText('수집품');
 
   const t1 = await page.locator('#wingText1').textContent();
   const t2 = await page.locator('#wingText2').textContent();

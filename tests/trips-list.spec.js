@@ -17,6 +17,7 @@ async function open(page, n, size = { width: 390, height: 844 }) {
 const clear = (page, s) => page.locator(s).evaluate(e => { const r = e.getBoundingClientRect(), nav = document.getElementById('homeNav').getBoundingClientRect(); return r.top >= 0 && r.bottom <= nav.top && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('button') === e; });
 
 test('새 여행 버튼은 여행이 몇 개든 목록을 내리지 않고 보인다', async ({ page }) => {
+  test.setTimeout(40000);   // 앱을 여덟 번 연다
   for (const n of [0, 1, 3, 5]) for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
     await open(page, n, size);
     await expect(page.locator('#mpNewBtn')).toHaveText(/새 여행/);

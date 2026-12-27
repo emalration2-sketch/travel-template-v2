@@ -32,7 +32,7 @@ service cloud.firestore {
         && ownedTripsOk();
       allow delete: if mine() && (resource == null || allGone(resource.data.get('ownedTrips', [])));   // null: 끊긴 계정 삭제를 이어서 할 때
 
-      // 하루 한 칸: {연도} 문서에 날짜별 칸, bag 문서에 받은 풍경과 붙인 자리. 본인만 보고 쓴다.
+      // 하루 한 칸: {연도} 문서에 날짜별 칸, bag 문서에 받은 것과 붙인 자리, 다녀온 도시의 도장. 본인만 보고 쓴다.
       // 바꾸는 날짜를 last 에 적게 해서 그 칸의 글 길이와 항목을 검사한다(한 번에 하루만).
       match /daily/{docId} {
         function yearOk() {
@@ -52,8 +52,9 @@ service cloud.firestore {
         function bagOk() {
           let d = request.resource.data;
           return docId == 'bag'
-            && d.keys().hasOnly(['got', 'placed', 'pack', 'hide', 'wing', 'start'])
-            && d.get('got', []) is list && d.get('got', []).size() <= 120
+            && d.keys().hasOnly(['got', 'placed', 'pack', 'stamps', 'hide', 'wing', 'start'])
+            && d.get('got', []) is list && d.get('got', []).size() <= 1000   // 물건 번호는 0~999
+            && d.get('stamps', {}) is map && d.get('stamps', {}).size() <= 200
             && d.get('placed', {}) is map && d.get('placed', {}).size() <= 200
             && d.get('pack', {}) is map && d.get('pack', {}).size() <= 200
             && d.get('hide', false) is bool

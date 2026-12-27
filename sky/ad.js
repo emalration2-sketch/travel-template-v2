@@ -11,7 +11,7 @@ function openAd(day){ // '2026-12-25'
   if(!adDayOk(day)) return;
   adTarget = day; const left = adLeft();
   v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${left ? `<button class="v2-btn-solid" data-action="ad-go">${t('month.fill')}</button>` : ''}`);
-  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><div class="ad-ask"><span class="daily-port big"><i class="shade"></i></span>${kuriMini(left ? 'open' : 'sleep')}</div><h3>${escapeHTML(t('ad.day', { d: dateText(day) }))}</h3><p>${t(left ? 'ad.why' : 'ad.over')}</p>${left ? `<small>${t('ad.left', { n: left })}</small>` : ''}</div>`;
+  document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><div class="ad-ask"><span class="daily-port big"><i class="shade"></i></span>${kuriMini(left ? 'open' : 'sleep')}</div><h3>${escapeHTML(t('ad.day', { d: dateText(day) }))}</h3><p>${left ? escapeHTML(thingSay(dayGift(day), 'ad.whyCity', 'ad.whyDay', 'ad.why')) : t('ad.over')}</p>${left ? `<small>${t('ad.left', { n: left })}</small>` : ''}</div>`;
 }
 async function goAd(){
   const target = adTarget, btn = document.querySelector('[data-action="ad-go"]'); if(!target || !btn || btn.disabled || !adLeft()) return;
@@ -26,10 +26,7 @@ function adGive(day){
   const today = todayLocalStr();
   if(!daily || !adLeft() || !adDayOk(day)) return;
   daily.ad = { d: today, n: AD.perDay - adLeft() + 1 };
-  const s = nextSticker();
-  daily.days[day] = { q: 0, s, t: '', a: true };
-  if(!daily.pend.days.includes(day)) daily.pend.days.push(day);
-  giveSticker(s); dailyKeep(); renderSky(); dailySend(); openMonthDay(day);
+  putDay(day, { q: 0, s: dayGift(day), t: '', a: true }); dailyKeep(); renderSky(); dailySend(); openMonthDay(day);
   document.querySelector('#v2ModalBody .day-pop').classList.add('just');
 }
 

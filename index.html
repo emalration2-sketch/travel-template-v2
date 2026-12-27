@@ -336,7 +336,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <img id="winBg" class="win-bg" alt=""><div class="win-veil"></div>
     <div class="win-in">
       <div class="win-top"><div class="win-when"><span id="winDate"></span><small class="win-by" translate="no">by. pixel room</small></div><button class="win-store" id="storeBtn" data-action="open-store" data-i18n="store.btn">스토어</button><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar"></span></button></div>
-      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><button id="winSay" class="win-say" data-action="win-say"></button><div class="win-links"><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button><button data-action="win-city" data-i18n="city.more">이 도시 더 보기</button></div></div>
+      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><button id="winSay" class="win-say" data-action="win-say"></button><p id="winMark" class="win-mark" hidden></p><div class="win-links"><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button><button data-action="win-city" data-i18n="city.more">이 도시 더 보기</button></div></div>
       <div class="win-low"><div id="dailyBox"></div><div id="nextTrip"></div></div>
     </div>
   </div>
@@ -427,6 +427,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-schedule">
   <nav class="day-rail" id="dayRail" aria-label="일차 이동" data-i18n-aria="sched.dayRail.aria"></nav>
   <div class="wrap">
+    <button class="have-row" id="haveRow" data-action="have-open" data-noprint hidden></button>
     <div id="daysContainer"></div>
     <div class="sched-end">
       <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">새로운 일차 추가</button>
@@ -477,7 +478,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-winging" hidden>
   <section class="wrap wing-body">
     <h2 class="wing-title" data-i18n="winging.title">정해진 길을 잠시 벗어나 볼 시간</h2>
-    <p class="pane-tip" data-i18n="wing.tip">계획에 없던 작은 일을 날마다 두 가지 골라 드려요. 하나라도 해 보면 풍경을 한 장 받아요.</p>
+    <p class="pane-tip" data-i18n="wing.tip">계획에 없던 작은 일을 날마다 두 가지 골라 드려요. 하나라도 해 보면 수집품을 하나 받아요.</p>
     <div class="wing-note wing-a"><p id="wingText1"></p></div>
     <div class="wing-note wing-b"><p id="wingText2"></p></div>
     <div class="wing-acts">
@@ -560,11 +561,13 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <script src="sky/cities.js"></script>
 <script src="sky/stories.js"></script>
 <script src="sky/daily.js"></script>
+<script src="sky/items.js"></script>
 <script src="sky/winging.js"></script>
 <script src="sky/kuri.js"></script>
 <script src="sky/faces.js"></script>
 <script src="sky/ad.js"></script>
 <script src="sky/sky.js"></script>
+<script src="sky/loop.js"></script>
 <script src="sky/album.js"></script>
 <script src="sky/trip.js"></script>
 <script src="sky/trip-tabs.js"></script>
@@ -1017,7 +1020,7 @@ const I18N = {
     'nav.main.aria':'주 메뉴',
     'landing.feat.daily':'하루 한 칸씩 채우며 모으는 하늘',
     'settings.back.home':'← 창가',
-    'account.delete.itemDaily':'하루 한 칸에 적은 글과 모은 풍경',
+    'account.delete.itemDaily':'하루 한 칸에 적은 글과 수집품',
     'sky.other':'다른 도시 보기',
     'sky.am':'오전', 'sky.pm':'오후',
     'daily.line':'오늘의 한 줄',
@@ -1056,15 +1059,15 @@ const I18N = {
     'ad.open':'빈 날 채우기',
     'ad.quit':'그만 보기',
     'ad.mine':'광고를 보고 채운 날이에요',
-    'stk.title':'이날에 붙일 풍경',
-    'stk.mine':'붙인 풍경은 나에게만 보여요. PDF나 파일로 공유하면 함께 나가요.',
-    'stk.change':'붙인 풍경 {name}, 바꾸기',
+    'stk.title':'이날에 붙일 수집품',
+    'stk.mine':'붙인 수집품은 나에게만 보여요. PDF나 파일로 공유하면 함께 나가요.',
+    'stk.change':'붙인 수집품 {name}, 바꾸기',
     'stk.remove':'떼기',
-    'set.stickers':'일정에 붙인 풍경',
+    'set.stickers':'일정에 붙인 수집품',
     'set.on':'보이기',
     'set.off':'숨기기',
     'wing.done':'미션 하나 해냈어요',
-    'wing.doneToday':'오늘 풍경을 받았어요',
+    'wing.doneToday':'오늘 하나 받았어요',
     'wing.got':'‘{name}’ 풍경을 받았어요',
     'wing.nice':'잘했어요. 오늘도 길에서 살짝 벗어났네요.',
     'sched.dayN':'{n}일째',
@@ -1173,7 +1176,7 @@ const I18N = {
     'nav.main.aria':'Main menu',
     'landing.feat.daily':'Fill one small square a day, collect a sky',
     'settings.back.home':'← Window',
-    'account.delete.itemDaily':'What you wrote in the daily square and the skies you collected',
+    'account.delete.itemDaily':'What you wrote in the daily square and your collection',
     'sky.other':'See another city',
     'sky.am':'AM', 'sky.pm':'PM',
     'daily.line':'One line for today',
@@ -1212,15 +1215,15 @@ const I18N = {
     'ad.open':'Fill the day',
     'ad.quit':'Stop watching',
     'ad.mine':'Filled with an ad',
-    'stk.title':'Pick a sky for this day',
+    'stk.title':'Pick a keepsake for this day',
     'stk.mine':'Only you see it here. It is included when you share a PDF or file.',
     'stk.change':'{name}, change',
     'stk.remove':'Remove',
-    'set.stickers':'Skies on your plans',
+    'set.stickers':'Keepsakes on your plans',
     'set.on':'Shown',
     'set.off':'Hidden',
     'wing.done':'I did one',
-    'wing.doneToday':'Today’s sky received',
+    'wing.doneToday':'Received for today',
     'wing.got':'You received “{name}”',
     'wing.nice':'Well done. A small step off the path today.',
     'sched.dayN':'Day {n}',
@@ -1329,7 +1332,7 @@ const I18N = {
     'nav.main.aria':'メインメニュー',
     'landing.feat.daily':'一日ひとマス、空を集める',
     'settings.back.home':'← 窓辺',
-    'account.delete.itemDaily':'一日ひとマスに書いた文と集めた空',
+    'account.delete.itemDaily':'一日ひとマスに書いた文とコレクション',
     'sky.other':'別の街を見る',
     'sky.am':'午前', 'sky.pm':'午後',
     'daily.line':'今日のひとこと',
@@ -1368,15 +1371,15 @@ const I18N = {
     'ad.open':'空いた日を埋める',
     'ad.quit':'やめる',
     'ad.mine':'広告を見て埋めた日です',
-    'stk.title':'この日に貼る空',
-    'stk.mine':'貼った空は自分にだけ見えます。PDFやファイルで共有すると一緒に入ります。',
+    'stk.title':'この日に貼るもの',
+    'stk.mine':'貼ったものは自分にだけ見えます。PDFやファイルで共有すると一緒に入ります。',
     'stk.change':'{name}、変更する',
     'stk.remove':'はがす',
-    'set.stickers':'予定に貼った空',
+    'set.stickers':'予定に貼ったコレクション',
     'set.on':'表示',
     'set.off':'非表示',
     'wing.done':'ひとつやってみた',
-    'wing.doneToday':'今日の空を受け取りました',
+    'wing.doneToday':'今日の分は受け取りました',
     'wing.got':'「{name}」を受け取りました',
     'wing.nice':'いいですね。今日も少しだけ寄り道できました。',
     'sched.dayN':'{n}日目',
@@ -1485,7 +1488,7 @@ const I18N = {
     'nav.main.aria':'主菜单',
     'landing.feat.daily':'每天填一格，收集一片天空',
     'settings.back.home':'← 窗边',
-    'account.delete.itemDaily':'每日一格里写的话和收集的天空',
+    'account.delete.itemDaily':'每日一格里写的话和收藏',
     'sky.other':'看看别的城市',
     'sky.am':'上午', 'sky.pm':'下午',
     'daily.line':'今天的一句话',
@@ -1524,15 +1527,15 @@ const I18N = {
     'ad.open':'补上这一天',
     'ad.quit':'不看了',
     'ad.mine':'看广告补上的一天',
-    'stk.title':'为这一天选一张风景',
-    'stk.mine':'贴上的风景只有你能看到，分享 PDF 或文件时会一起发出。',
+    'stk.title':'为这一天选一件收藏',
+    'stk.mine':'贴上的收藏只有你能看到，分享 PDF 或文件时会一起发出。',
     'stk.change':'{name}，更换',
     'stk.remove':'取下',
-    'set.stickers':'行程上的风景',
+    'set.stickers':'行程上的收藏',
     'set.on':'显示',
     'set.off':'隐藏',
     'wing.done':'我完成了一个',
-    'wing.doneToday':'今天的风景已收到',
+    'wing.doneToday':'今天的已收到',
     'wing.got':'收到了“{name}”',
     'wing.nice':'做得好，今天也稍稍偏离了路线。',
     'sched.dayN':'第{n}天',
@@ -3099,13 +3102,13 @@ function deleteDay(id){
   queuePatch({ dayOrder: state.days.map(x => x.id), ['days.' + id]: firebase.firestore.FieldValue.delete() });
   renderDays(); save();
 }
-function addItem(dayId){
+function addItem(dayId, given){   // given: 모아 둔 것에서 골라 넣을 때의 { place, memo }
   const d = state.days.find(d => d.id === dayId); if(!d) return;
-  const id = uid();
-  d.items.push({ id, time:'', place:'', memo:'', expenses:[] });
+  const id = uid(), put = Object.assign({ time:'', place:'', memo:'', expenses:[] }, given);
+  d.items.push({ id, ...clone(put) });
   queuePatch({
     ['days.' + dayId + '.itemOrder']: d.items.map(i => i.id),
-    ['days.' + dayId + '.items.' + id]: { time:'', place:'', memo:'', expenses:[] },
+    ['days.' + dayId + '.items.' + id]: put,
   });
   renderDays(); save();
   flashNew(`.tl-item[data-item-id="${CSS.escape(id)}"]`);
@@ -3697,7 +3700,19 @@ document.addEventListener('click', e => {
   if(a === 'win-city'){ openCity(); return; }
   if(a === 'open-store'){ openStore(); return; }
   if(a === 'tidy-go'){ v2ModalClose(); tidying = true; renderTrips(); window.scrollTo(0, 0); return; }
-  if(a === 'daily-fill'){ dailyFill(document.getElementById('dailyText').value); return; }
+  if(a === 'daily-fill'){ fillHome(document.getElementById('dailyText').value); return; }
+  if(a === 'sub-tab'){ showSub(btn.dataset.sub); return; }
+  if(a === 'city-page'){ v2ModalClose(); openCityPage(btn.dataset.city); return; }
+  if(a === 'city-go'){ v2ModalClose(); goWindow(btn.dataset.city); return; }
+  if(a === 'city-all'){ cityAll = !cityAll; renderMonth(); return; }
+  if(a === 'five-why'){ showToast(t('loop.why', { p: L4(cityBy(btn.dataset.city).name) })); return; }
+  if(a === 'day-item'){ showToast(btn.dataset.say); return; }
+  if(a === 'stamp'){ stampCity(btn.dataset.city); return; }
+  if(a === 'stamp-why'){ showToast(t('stamp.why', { p: L4(cityBy(btn.dataset.city).name) })); return; }
+  if(a === 'have-open'){ openHave(); return; }
+  if(a === 'have-trip'){ withBusy(haveTrip(btn.dataset.tripId)); return; }
+  if(a === 'have-day'){ haveDay = btn.dataset.dayId; openHave(); return; }
+  if(a === 'have-put'){ havePut(Number(btn.dataset.s)); return; }
   if(a === 'daily-edit'){ dailyEditing = true; renderDaily(); document.getElementById('dailyText').focus(); return; }
   if(a === 'daily-swap'){ dailySwap(); return; }
   if(a === 'month-go'){ monthGo(Number(btn.dataset.by)); return; }
@@ -3828,7 +3843,7 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.id === 'newTravelerInput'){ e.preventDefault(); addTraveler(); }
   if(e.key === 'Enter' && !e.isComposing && e.target.closest && e.target.closest('.ask-row')){ e.preventDefault(); withBusy(sendAsk(e.target.closest('.ask-card').dataset.q)); }
   if(e.key === 'Enter' && e.target.id === 'peopleInput' && !e.isComposing){ e.preventDefault(); addPerson(e.target.value); }
-  if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); dailyFill(e.target.value); }
+  if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); fillHome(e.target.value); }
   if(e.key === 'Enter' && e.target.id === 'askText' && !e.isComposing){ e.preventDefault(); askFill(); }
 });
 function handleFieldChange(e){
@@ -3874,7 +3889,7 @@ function handleFieldChange(e){
         const viewEl = el.closest('.tl-item').querySelector('.tl-time-view');
         if(viewEl) viewEl.textContent = it.time || '';
       } else {
-        if(field === 'place') autoGrowArea(el);
+        if(field === 'place'){ autoGrowArea(el); if(e.type === 'change' && el.value.trim()) tripTreat(tripCity(state), 400); }   // 가 볼 곳을 적으면 오늘의 한 칸
         it[field] = el.value;
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.' + field]: el.value });
         if(field === 'memo'){

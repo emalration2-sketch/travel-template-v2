@@ -25,13 +25,13 @@ test('탭 이름은 수집품이고, 무엇을 하는 곳인지 한 줄로 알�
 
 test('아직 안 채운 오늘을 누르면 창가로 튀지 않고, 오늘의 질문과 적는 칸이 그 자리에 뜬다', async ({ page }) => {
   await open(page);
-  const task = await page.evaluate(() => L4(DAILY_TASKS[dailyTaskNo()]));
+  const task = await page.evaluate(() => taskText(dayPlan().q, dayPlan().s));
   await page.click('.port.today');
   await expect(page.locator('#paneSky')).toBeVisible();
   await expect(page.locator('#v2ModalBody')).toContainText(task);
   await page.fill('#askText', '파란 대문');
   await page.click('[data-action="ask-fill"]');
-  await expect(page.locator('#v2ModalBody .day-pop.just')).toContainText('파란 대문');
+  await expect(page.locator('#v2ModalBody .just')).toContainText('파란 대문');
   await expect(page.locator('.port.today')).toHaveClass(/open/);
   await expect.poll(() => page.evaluate(() => (window.__test.dump()['users/u1/daily/2026'].days['12-27'] || {}).t)).toBe('파란 대문');
 });
@@ -41,7 +41,7 @@ test('오늘의 칸 팝업에서 엔터로도 남길 수 있다', async ({ page 
   await page.click('.port.today');
   await page.fill('#askText', '엔터');
   await page.press('#askText', 'Enter');
-  await expect(page.locator('#v2ModalBody .day-pop.just')).toContainText('엔터');
+  await expect(page.locator('#v2ModalBody .just')).toContainText('엔터');
 });
 
 test('앞으로 올 날과 쓰기 전 날을 누르면 왜 닫혀 있는지 말해 준다', async ({ page }) => {
@@ -110,7 +110,7 @@ test('여행에 붙이기를 누르면 어느 여행인지 먼저 묻는다', as
   await expect(page.locator('#v2ModalBody [data-action="attach-trip"]')).toHaveCount(2);
   await page.click('#v2ModalBody [data-action="attach-trip"] >> nth=1');
   await expect(page.locator('#inputTitle')).toHaveValue('제주');
-  await expect(page.locator('#miniToast')).toContainText('풍경 붙이기');
+  await expect(page.locator('#miniToast')).toContainText('수집품 붙이기');
 });
 
 test('붙일 여행이 없으면 그렇다고 말하고 여행을 만들게 해 준다', async ({ page }) => {
@@ -124,7 +124,7 @@ test('붙일 여행이 없으면 그렇다고 말하고 여행을 만들게 해 
 
 test('광고로 채우는 단추는 달력에서도 창에서도 같은 말을 쓴다', async ({ page }) => {
   await page.goto('/');
-  const r = await page.evaluate(() => ['ko', 'en', 'ja', 'zh'].map(l => { localStorage.setItem('ttv2-lang', l); if (typeof setLang === 'function') setLang(l); daily = Object.assign(daily || { days: {}, got: [], pend: { days: [] } }, { start: '2026-01-01' }); openAd('2026-01-02'); return [document.querySelector('[data-action="ad-go"]').textContent, t('month.fill'), t('ad.why')]; }));
+  const r = await page.evaluate(() => ['ko', 'en', 'ja', 'zh'].map(l => { localStorage.setItem('ttv2-lang', l); if (typeof setLang === 'function') setLang(l); daily = Object.assign(dailyBlank('u1'), { start: '2026-01-01' }); openAd('2026-01-02'); return [document.querySelector('[data-action="ad-go"]').textContent, t('month.fill'), t('ad.why')]; }));
   r.forEach(([btn, fill]) => expect(btn).toBe(fill));
   expect(new Set(r.map(x => x[2])).size).toBe(4);
 });

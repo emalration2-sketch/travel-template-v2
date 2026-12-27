@@ -76,7 +76,7 @@ function renderTop(){
   document.getElementById('tripDates').textContent = tripDatesLabel(m);
   document.getElementById('datesBtn').textContent = t(m.startDate ? 'dates.change' : 'dates.set');
   sky.style.backgroundImage = `url("${src}")`;
-  sky.classList.toggle('city', !!id);
+  sky.classList.toggle('city', !!id); paintHaveRow();
   sky.style.setProperty('--tx', PANE_X[id] ? '72%' : '50%');
 }
 let topLater = 0;
@@ -168,7 +168,7 @@ function renderRail(){
 }
 function renderDays(){
   document.getElementById('daysContainer').innerHTML = state.days.map(dayCardHTML).join('');
-  renderRail(); renderTop();
+  renderRail(); renderTop(); paintHaveRow();
   renderDayStickers(); paintTwinBtn();
   markBlank();
   applyModeLock();

@@ -92,12 +92,13 @@ function openPack(tr){
 }
 function packToggle(btn){
   if(!daily || !packTrip) return;
-  const v = packMask(packTrip) ^ (1 << +btn.dataset.i), p = daily.pend.bag;
+  const v = packMask(packTrip) ^ (1 << +btn.dataset.i), p = daily.pend.bag, tr = trips.find(x => x.id === packTrip);
   (daily.pack || (daily.pack = {}))[packTrip] = v; (p.pack || (p.pack = {}))[packTrip] = v;
   dailyKeep(); dailySend();
   btn.setAttribute('aria-pressed', !!(v >> +btn.dataset.i & 1));
   const top = document.querySelector('.pack-top'); top.innerHTML = packHead(); top.querySelector('.kuri-mini').classList.add('cheer');
   renderNextTrip();
+  if(tr && packCount(packTrip) === PACK.length) tripTreat(tripCity(tr), 401);   // 다 챙겼으면 오늘의 한 칸
 }
 
 /* 내일 떠나거나 여행 중일 때: 그날 일정. 이 기기에 저장된 사본에서만 읽는다 */
@@ -117,6 +118,6 @@ function openLook(tr){
   const places = st ? st.days.reduce((n, d) => n + d.items.filter(x => (x.place || '').trim()).length, 0) : 0, sums = st ? Object.entries(tripTotals(st)) : [];
   const told = [t(days === 1 ? 'look.day1' : 'look.days', { n: days }), st && t('look.places', { n: places }), st && (sums.length ? t('look.spent', { m: sums.map(([cur, n]) => money(n, cur)).join(' + ') }) : t('look.spent0'))].filter(Boolean);
   const mine = daily && daily.got.length;
-  openSheet(`<div class="sheet-top">${tripImg(tr, 'big')}<div><h3 class="pop-h">${escapeHTML(t('look.title', { p: tripPlace(tr) }))}</h3>${told.map(x => `<p class="look">${escapeHTML(x)}</p>`).join('')}</div></div>${mine ? `<p class="pop-p">${t('look.stick')}</p>` : ''}${tripFilled(tr).length ? `<button class="line-btn" data-action="twin-open" data-trip-id="${escapeAttr(tr.id)}">${t('twin.open')}</button>` : ''}`,
+  openSheet(`<div class="sheet-top">${tripImg(tr, 'big')}<div><h3 class="pop-h">${escapeHTML(t('look.title', { p: tripPlace(tr) }))}</h3>${told.map(x => `<p class="look">${escapeHTML(x)}</p>`).join('')}</div></div>${stampAsk(tripCity(tr))}${mine ? `<p class="pop-p">${t('look.stick')}</p>` : ''}${tripFilled(tr).length ? `<button class="line-btn" data-action="twin-open" data-trip-id="${escapeAttr(tr.id)}">${t('twin.open')}</button>` : ''}`,
     closeBtn() + (mine ? `<button class="v2-btn-solid" data-action="attach-trip" data-trip-id="${escapeAttr(tr.id)}">${t('stk.attach')}</button>` : openTripBtn(tr)));
 }

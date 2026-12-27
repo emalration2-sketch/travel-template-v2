@@ -58,6 +58,16 @@ async function main() {
   await test('풍경 100장을 다 모아도 담긴다', async () => {
     await assertSucceeds(db('me').doc('users/me/daily/bag').set({ got: Array.from({ length: 100 }, (_, i) => i) }, M));
   });
+  await test('도시 물건과 특별한 날까지 모두 모아도 담긴다', async () => {
+    await assertSucceeds(db('me').doc('users/me/daily/bag').set({ got: Array.from({ length: 480 }, (_, i) => i) }, M));
+  });
+  await test('다녀온 도시의 도장을 남길 수 있다', async () => {
+    const bag = db('me').doc('users/me/daily/bag');
+    await assertSucceeds(bag.set({ stamps: { kyoto: '2026-12-20' } }, M));
+    await assertFails(bag.set({ stamps: 'kyoto' }, M));
+    await assertFails(db('you').doc('users/you/daily/bag').set({ stamps: Object.fromEntries(Array.from({ length: 201 }, (_, i) => ['c' + i, '2026-12-20'])) }, M));
+    await assertFails(db('you').doc('users/me/daily/bag').set({ stamps: { kyoto: '2026-12-20' } }, M));
+  });
   await test('가방 문서에는 정해진 항목만 담을 수 있다', async () => {
     const bag = db('me').doc('users/me/daily/bag');
     await assertSucceeds(bag.set({ got: [3], start: '2026-12-27' }, M));
@@ -66,7 +76,7 @@ async function main() {
     await assertSucceeds(bag.set({ pack: { t1: 9 } }, M));
     await assertFails(bag.set({ pack: 'x' }, M));
     await assertFails(bag.set({ pack: Object.fromEntries(Array.from({ length: 201 }, (_, i) => ['t' + i, 1])) }, M));
-    await assertFails(bag.set({ got: Array.from({ length: 200 }, (_, i) => i) }, M));
+    await assertFails(bag.set({ got: Array.from({ length: 1001 }, (_, i) => i) }, M));
     await assertFails(bag.set({ hide: 'yes' }, M));
     await assertFails(bag.set({ note: 'x' }, M));
   });

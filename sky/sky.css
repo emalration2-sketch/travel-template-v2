@@ -334,3 +334,109 @@ body.mode-edit .day-stk, body.mode-edit .day-stk .stk{width:36px; height:49px;}
 .look{margin:2px 0 0; font-size:calc(15.5*var(--u)); color:var(--ink-soft);}
 .sheet .sheet-top + .pop-p{margin-top:16px;}
 @media (max-width:350px){.sheet .v2-modal{padding-left:16px; padding-right:16px;} .trip-pane.big{width:68px;} .sheet-top{gap:12px;}}
+
+/* ---------- 도시를 도는 한 바퀴 (loop.js) ---------- */
+:root{--seal:#b3333d;}
+:root[data-theme="d"]{--seal:#f0a49c;} /* 밤은 종이가 어두워 잉크를 밝게 */
+/* 도장: 그림은 모양만 있고 색은 여기서 입힌다. 아직 안 찍었으면 점선 동그라미 */
+.stamp{display:block; flex:none; width:76px; aspect-ratio:1; border-radius:50%; background:currentColor; color:var(--seal); -webkit-mask:center/contain no-repeat; mask:center/contain no-repeat; transform:rotate(-8deg);}
+.stamp:not(.on){-webkit-mask-image:none !important; mask-image:none !important; background:none; border:1.6px dashed var(--ink-faint); transform:none;}
+.stamp.can{border-color:var(--seal);}
+.stamp.press{animation:stampIn .42s cubic-bezier(.3,0,.2,1) backwards;}
+@keyframes stampIn{from{transform:rotate(-14deg) scale(1.7); opacity:0;} 60%{transform:rotate(-8deg) scale(.95); opacity:1;}}
+/* 다섯 가지를 모으는 작은 창 다섯 */
+.five{display:inline-flex; gap:6px; flex:none;}
+.five i{display:block; width:20px; aspect-ratio:200/272; border-radius:44%/32.4%; overflow:hidden; box-shadow:inset 0 0 0 1.3px currentColor; opacity:.62;}
+.five i.on{box-shadow:0 0 0 1.5px var(--port); opacity:1;}
+.five-line{display:flex; align-items:center; gap:12px; width:100%; min-height:44px; margin-top:8px; padding:0; border:none; background:none; color:#fff; font-size:calc(14*var(--u)); line-height:1.4; text-align:left; cursor:pointer;}
+.five-line > span:last-child{flex:1; min-width:0; text-decoration:underline; text-underline-offset:4px;}
+.next-city{margin-top:12px;}
+.next-city p{margin:0; font-size:calc(15*var(--u)); line-height:1.5; word-break:keep-all; text-wrap:balance;}
+.next-city > div{display:flex; justify-content:center; gap:26px; margin-top:12px;}
+.next-city button{display:flex; flex-direction:column; align-items:center; gap:7px; min-width:56px; padding:0; border:none; background:none; color:inherit; font-size:calc(13.5*var(--u)); cursor:pointer;}
+.next-city .pane{width:44px;}
+#dailyDone ~ .next-city > div{justify-content:flex-start;}
+.gift .daily-port{margin:2px 0 14px;}
+.sheet .gift{display:flex; flex-direction:column; align-items:center; text-align:center;}
+.gift h3{margin:0; font-family:var(--display); font-weight:400; font-size:calc(22*var(--u)); line-height:1.4; text-wrap:balance;}
+.gift .daily-said{margin-top:12px; color:var(--ink); font-size:calc(17*var(--u));}
+.gift p{margin:4px 0 0; max-width:21em; font-size:calc(15*var(--u)); line-height:1.6; color:var(--ink-soft); text-wrap:balance;}
+.gift .daily-port{width:128px; height:174px; border-radius:56px; box-shadow:0 0 0 3px var(--port), 0 0 0 4px var(--port-edge), 0 16px 26px -10px rgba(var(--night-rgb),.4);}
+.gift .five{margin-top:18px; color:var(--ink-faint);}
+.gift .five i{width:26px;}
+.gift .five i.on{box-shadow:0 0 0 1.5px var(--port), 0 0 0 2.3px var(--port-edge);}
+.gift .gift-n{margin-top:8px; font-size:calc(14*var(--u));}
+.gift .line-btn{margin-top:4px;}
+.gift .next-city p{margin-top:10px; color:var(--ink);}
+/* 창가: 다녀온 도시라면 도장과 그때 남긴 한 줄 */
+.win-mark{display:flex; align-items:center; justify-content:center; gap:10px; margin:6px auto 0; max-width:21em; font-size:calc(14*var(--u)); line-height:1.45; text-align:left;}
+.win-mark[hidden]{display:none;}
+.win-mark .stamp{width:44px; color:#fff;}
+.win-mark b{display:block; font-weight:500;}
+.win-mark span{overflow-wrap:anywhere; word-break:keep-all;}
+/* 수집품 안의 세 보기 */
+.sub-tabs{position:sticky; top:0; z-index:3; display:flex; gap:22px; max-width:640px; margin:0 auto; padding:calc(env(safe-area-inset-top,0px) + 8px) 24px 0; background:var(--paper);}
+.sub-tabs button{min-height:46px; padding:0; border:none; border-bottom:2px solid transparent; background:none; color:var(--ink-faint); font-family:var(--display); font-size:calc(17*var(--u)); cursor:pointer;}
+.sub-tabs [aria-current]{color:var(--ink); border-color:var(--teal);}
+.sub-tabs + .month.month{padding-top:14px;}
+.city-tab{padding:14px 24px 28px; min-height:calc(100vh - 108px);}
+.win:has(.next-city){--sky-gap:16px;} /* 다음 도시까지 한눈에 */
+.city-tab .pane-tip{margin:0 0 16px;}
+.city-tab h2{margin:26px 0 4px; font-family:var(--display); font-weight:400; font-size:calc(20*var(--u));}
+.city-tab .line-btn{margin:10px 0 0; padding:0;}
+.city-page header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px;}
+.city-page h1{margin:0; font-family:var(--display); font-weight:400; font-size:calc(30*var(--u)); line-height:1.2;}
+.city-page header span{font-size:calc(14*var(--u)); color:var(--teal); font-weight:500; text-align:right;}
+.city-five{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 12px; margin-top:18px;}
+.city-five > *{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:0; border:none; background:none; color:var(--ink); text-align:center; cursor:pointer;}
+.city-five > span{cursor:default;}
+.city-five .stk{width:min(78px,84%); margin-bottom:9px; box-shadow:0 0 0 3.5px var(--port), 0 1px 0 4.5px var(--port-edge), 0 10px 16px -8px rgba(var(--night-rgb),.38);}
+.city-tab .stk.none{position:relative; background:none; box-shadow:inset 0 0 0 1.4px var(--line);}
+.city-five .stk.none::after, .day-grid .stk.none::after{content:""; position:absolute; left:32%; right:32%; bottom:14%; height:2px; border-radius:2px; background:var(--line);}
+.city-five b{font-weight:500; font-size:calc(14.5*var(--u)); line-height:1.35; word-break:keep-all; overflow-wrap:anywhere;}
+.city-five [data-action="five-why"] b, .city-five [data-action="stamp-why"] b{font-weight:400; color:var(--ink-faint);}
+.city-five small{font-size:calc(13*var(--u)); color:var(--ink-soft);}
+.city-five .stamp{width:min(92px,96%); margin:7px 0 14px;}
+.city-five [data-action="stamp"] b{color:var(--seal); text-decoration:underline; text-underline-offset:4px;}
+.city-acts{display:flex; flex-wrap:wrap; gap:0 22px; margin-top:8px;}
+.city-row{display:flex; align-items:center; gap:14px; width:100%; min-height:62px; padding:6px 0; border:none; border-top:1px solid var(--line); background:none; color:var(--ink); text-align:left; cursor:pointer;}
+.city-row .pane{width:32px; flex:none; margin-left:4px;}
+.city-row b{flex:1; min-width:0; font-family:var(--display); font-weight:400; font-size:calc(17*var(--u)); overflow-wrap:anywhere;}
+.city-row .stamp{width:38px;}
+.pips{display:flex; gap:5px; flex:none;}
+.pips i{width:9px; height:12px; border-radius:44%/32.4%; box-shadow:inset 0 0 0 1.3px var(--ink-faint);}
+.pips i.on{background:var(--teal); box-shadow:none;}
+.day-top{display:flex; justify-content:space-between; align-items:baseline; gap:14px; font-size:calc(14.5*var(--u));}
+.day-top p{margin:0; color:var(--teal); font-weight:500; line-height:1.5; word-break:keep-all;}
+.day-top span{flex:none; color:var(--ink-soft); font-size:calc(14*var(--u));}
+.day-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px 6px; margin-top:16px;}
+.day-grid button{display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0; padding:0; border:none; background:none; color:var(--ink-faint); font-size:calc(13*var(--u)); line-height:1.3; text-align:center; word-break:keep-all; cursor:pointer;}
+.day-grid .on{color:var(--ink);}
+.day-grid .stk{width:min(50px,86%);}
+.day-grid .on .stk{box-shadow:0 0 0 2.5px var(--port), 0 1px 0 3.5px var(--port-edge);}
+/* 다녀온 여행을 돌아볼 때 도장 */
+.stamp-ask{display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+.stamp-ask p{flex:1 1 9em; min-width:0; margin:0; font-size:calc(15*var(--u)); line-height:1.5;}
+.stamp-ask .line-btn{flex:none; margin:0;}
+.stamp-ask .stamp:not(.on){width:52px;}
+/* 여행 일정: 모아 둔 것에서 고르기 */
+.have-row{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; margin:0 0 6px; padding:0 22px; border:none; background:none; color:var(--teal); font-size:calc(14.5*var(--u)); font-weight:500; text-align:left; cursor:pointer;}
+.have-row[hidden]{display:none;}
+.have-row > span:last-child{text-decoration:underline; text-underline-offset:4px;}
+.have-row .five i{box-shadow:0 0 0 1.5px var(--port), 0 0 0 2.3px var(--port-edge);}
+.have-days{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.have-days button{min-height:42px; padding:0 14px; border:none; border-radius:21px; background:none; box-shadow:inset 0 0 0 1.3px var(--line); color:var(--ink); font-size:calc(14.5*var(--u)); cursor:pointer;}
+.have-days small{font-size:calc(13*var(--u)); color:var(--ink-soft);}
+.have-days [aria-pressed="true"]{background:var(--teal); box-shadow:none; color:var(--paper);}
+.have-days [aria-pressed="true"] small{color:inherit;}
+.sheet .have{margin-top:14px;}
+.have li{display:flex; align-items:center; gap:14px; padding:11px 0; border-top:1px solid var(--line);}
+.have .stk{width:46px; flex:none; margin-left:4px; box-shadow:0 0 0 2.5px var(--port), 0 1px 0 3.5px var(--port-edge);}
+.have div{flex:1; min-width:0;}
+.have b{font-family:var(--display); font-weight:400; font-size:calc(17*var(--u)); line-height:1.4;}
+.have p{margin:1px 0 0; font-size:calc(13.5*var(--u)); line-height:1.5; color:var(--ink-soft);}
+.have .line-btn, .have li > span{flex:none; margin:0; font-size:calc(14.5*var(--u));}
+.have li > span{color:var(--ink-faint);}
+.have + .pop-p{margin-top:12px;}
+:root:is(:lang(ja),:lang(zh)) :is(.city-tab, .five-line, .next-city, .win-mark, .gift, .have, .have-row) *{word-break:normal;}
+@media (prefers-reduced-motion:reduce){.stamp.press{animation:none;}}

@@ -3,7 +3,7 @@ let winBack = [];   // 방금까지 본 도시들. 오른쪽으로 밀면 되돌
 function cityNext(){ winBack.push(winCity.id); if(winBack.length > 20) winBack.shift(); renderWindow('next'); }
 function cityPrev(){
   const c = CITIES.find(x => x.id === winBack[winBack.length - 1]); if(!c) return cityNext();
-  winBack.pop(); winCity = c; winTurn = storyTurn(c.id); drawWindow();
+  winBack.pop(); winCity = c; winTurn = storyTurn(c.id); drawWindow(); cityTurned();
 }
 function sayNext(){
   const el = document.getElementById('winSay'); winTurn = storyTurn(winCity.id); drawWindow();

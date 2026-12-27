@@ -39,7 +39,7 @@ async function tripPicture(tr, words){
   const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), disp = v('--display'), body = v('--body'), src = tripPic(tr.title, tr.id);
   const all = title + dates + days.map(x => dateText(x.k) + (x.e.t || '')).join('');
   await Promise.all([document.fonts.load('400 80px ' + disp, title), document.fonts.load('400 30px ' + body, all)]).catch(() => {});
-  const imgs = {}; await Promise.all([...new Set(days.map(x => x.e.s))].map(async s => { imgs[s] = await loadImg(stickerSrc(s)); }));
+  const imgs = await paneImgs(days.map(x => x.e.s));
   const sky = await loadImg(src), c = document.createElement('canvas'), g = c.getContext('2d');
   const cols = days.length === 1 ? 1 : days.length === 2 || days.length === 4 ? 2 : 3, w = [0, 380, 320, 248][cols], h = Math.round(w * 1.195), cell = (W - 120) / cols;
   g.font = '400 76px ' + disp; const head = wrapText(g, title, W - 160, 2), top = 470 + (head.length - 1) * 92;
@@ -60,7 +60,7 @@ async function tripPicture(tr, words){
     r.forEach((x, i) => {
       const mid = W / 2 + (i - (r.length - 1) / 2) * cell, px = mid - w / 2;
       g.save(); g.shadowColor = `rgba(${night},.28)`; g.shadowBlur = 34; g.shadowOffsetY = 16; g.fillStyle = v('--port') || '#fff'; box(px - 11, y - 11, w + 22, h + 22, w * .44); g.fill(); g.restore();
-      g.save(); box(px, y, w, h, w * .4); g.clip(); g.drawImage(imgs[x.e.s], 0, 16, 200, 239, px, y, w, h); g.restore();
+      g.save(); box(px, y, w, h, w * .4); g.clip(); if(imgs[x.e.s]) drawPane(g, imgs[x.e.s], px, y, w, h); g.restore();
       g.fillStyle = v('--ink-soft'); g.font = '400 27px ' + body; g.fillText(new Date(x.k + 'T12:00:00').toLocaleDateString(LOCALE(), { month: 'long', day: 'numeric', weekday: 'short' }), mid, y + h + 54);
       g.fillStyle = v('--ink'); g.font = '400 30px ' + body; x.say.forEach((s, j) => g.fillText(s, mid, y + h + 100 + j * 42));
     });

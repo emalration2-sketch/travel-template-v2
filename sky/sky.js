@@ -115,7 +115,7 @@ function festOn(rule, c, now){ // 규칙 적는 법은 stories.js 맨 위
   return lo <= hi ? at >= lo && at <= hi : at >= lo || at <= hi;
 }
 function storiesNow(c, now){
-  const b = storyBook(c.id), ph = THEME_SKY[themeNow()], m = (+cityDate(c, now).slice(5, 7) + (c.lat < 0 ? 6 : 0)) % 12;   // 남반구는 계절이 반대
+  const b = storyBook(c.id), ph = skyOf(c, now), m = (+cityDate(c, now).slice(5, 7) + (c.lat < 0 ? 6 : 0)) % 12;   // 남반구는 계절이 반대
   const own = [...b[['winter', 'spring', 'summer', 'autumn'][Math.floor(m / 3)]], ...b[ph], c.say[ph]], any = b.any || [];   // 지금 이야기와 언제나 이야기를 하나씩 번갈아
   return { fest: Object.keys(b).filter(k => /\d/.test(k) && festOn(k, c, now)).flatMap(k => b[k]), rest: Array.from({ length: Math.max(own.length, any.length) }, (_, i) => [own[i], any[i]]).flat().filter(Boolean) };
 }
@@ -192,19 +192,19 @@ function dateText(dateStr){
 }
 
 /* ===== 하루 기록 저장 =====
-   서버: users/{uid}/daily/{연도} = { days:{ 'MM-DD':{ q:할 일, s:풍경, t:한 줄 } }, last }, users/{uid}/daily/bag = { got, placed, pack, hide, wing, start }.
+   서버: users/{uid}/daily/{연도} = { days:{ 'MM-DD':{ q:할 일, s:받은 것, t:한 줄 } }, last }, users/{uid}/daily/bag = { got, placed, pack, stamps, hide, wing, start }.
    기기: 같은 내용의 사본 + 아직 못 보낸 것(pend). 못 읽거나 못 보내도 화면은 그대로 쓰이고, 다음에 다시 보낸다. */
 const DAILY_LS = 'ttv2-daily';
 const DAILY_OUT = new Set([1, 2, 5, 10, 12, 17, 25, 37, 42, 45, 52, 66, 73, 80, 83, 84, 111, 118]); // 밖에 나가야 하는 할 일
 let daily = null, dailySending = false, dailyFailed = false;
-const dailyBlank = uid => ({ uid, days: {}, got: [], placed: {}, pack: {}, hide: false, wing: '', start: '', swap: null, ad: null, years: [], pend: { days: [], bag: {} } });
+const dailyBlank = uid => ({ uid, days: {}, got: [], placed: {}, pack: {}, stamps: {}, hide: false, wing: '', start: '', swap: null, ad: null, years: [], pend: { days: [], bag: {} } });
 function dailyLocal(uid){
   try{ const v = JSON.parse(localStorage.getItem(DAILY_LS)); if(v && v.uid === uid) return Object.assign(dailyBlank(uid), v); }catch(e){}
   return dailyBlank(uid);
 }
 function dailyKeep(){ try{ localStorage.setItem(DAILY_LS, JSON.stringify(daily)); }catch(e){} }
 const dailyRef = id => fbDb.collection('users').doc(daily.uid).collection('daily').doc(id);
-const uniq = a => [...new Set(a.filter(x => Number.isInteger(x) && x >= 0 && x < STICKERS.length))];
+const uniq = a => [...new Set(a.filter(x => thing(x)))];
 function dailyTakeYear(year, days){
   Object.keys(daily.days).forEach(k => { if(k.startsWith(year + '-') && !daily.pend.days.includes(k)) delete daily.days[k]; });
   Object.keys(days || {}).forEach(k => { const f = year + '-' + k; if(!daily.pend.days.includes(f)) daily.days[f] = days[k]; });
@@ -216,6 +216,7 @@ function dailyTakeBag(b){
   daily.placed = clone(b.placed || {});
   Object.keys(p.placed || {}).forEach(tr => { daily.placed[tr] = Object.assign({}, daily.placed[tr], p.placed[tr]); });
   daily.pack = Object.assign({}, b.pack, p.pack);
+  daily.stamps = Object.assign({}, b.stamps, p.stamps);
   ['hide', 'wing', 'start'].forEach(k => { if(!(k in p) && b[k] !== undefined) daily[k] = b[k]; });
 }
 async function dailyLoad(){
@@ -227,7 +228,7 @@ async function dailyLoad(){
     .catch(e => console.error('하루 기록 읽기 실패(기기 사본 사용)', id, e));
   await Promise.all([read('bag', dailyTakeBag), read(year, d => dailyTakeYear(year, d.days))]);
   if(!daily || daily.uid !== uid) return;
-  dailyKeep(); renderSky(); dailySend();
+  dailyKeep(); renderSky(); dailySend(); paintMark(); paintHaveRow();
 }
 async function dailyLoadYear(year){
   if(!daily || daily.years.includes(year)) return;
@@ -270,43 +271,32 @@ async function deleteDailyData(uid){
 }
 window.addEventListener('online', () => dailySend());
 
-/* 오늘의 할 일과 풍경 */
+/* 오늘의 할 일과 받는 것 (무엇을 줄지는 loop.js 의 dayPlan) */
 const dayNo = s => Math.round(Date.parse(s + 'T00:00:00Z') / DAY_MS);
-function dailyTaskNo(){
-  const today = todayLocalStr(), done = daily.days[today];
-  if(done) return done.q % DAILY_TASKS.length;
-  if(daily.swap && daily.swap.d === today) return daily.swap.q;
-  return Math.max(0, dayNo(today) - dayNo(daily.start || today)) % DAILY_TASKS.length;
-}
-function dailySwap(){
-  if(!daily || daily.days[todayLocalStr()]) return;
-  const now = dailyTaskNo(); let q = (now + 60) % DAILY_TASKS.length;
-  while(DAILY_OUT.has(q) || q === now) q = (q + 1) % DAILY_TASKS.length;   // 바꾼 할 일은 늘 집에서도 할 수 있는 것
-  daily.swap = { d: todayLocalStr(), q }; dailyKeep(); renderDaily();
-}
-// 사람마다 다른 순서로 한 장씩. 100장을 다 받은 뒤에는 가장 오래전에 받은 풍경이 다시 온다.
+// 풍경 100장을 사람마다 다른 순서로 한 장씩. 다 받았으면 아직 없는 도시 물건, 그것도 없으면 가장 오래전에 받은 것이 다시 온다.
 function nextSticker(){
   let h = 7; for(const ch of daily.uid) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const order = STICKERS.map((_, i) => i);
   for(let i = order.length - 1; i > 0; i--){ h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 8) % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
   const fresh = order.find(i => !daily.got.includes(i));
   if(fresh !== undefined) return fresh;
+  const more = CITIES.flatMap(cityLeft); if(more.length) return more[h % more.length];
   const last = {}; Object.keys(daily.days).sort().forEach(k => { last[daily.days[k].s] = k; });
-  return order.slice().sort((a, b) => (last[a] || '') < (last[b] || '') ? -1 : 1)[0];
+  return daily.got.slice().sort((a, b) => (last[a] || '') < (last[b] || '') ? -1 : 1)[0];
 }
 function giveSticker(s){
   if(daily.got.includes(s)) return;
   daily.got.push(s); daily.pend.bag.got = uniq([...(daily.pend.bag.got || []), s]);
 }
-function dailyFill(text){
-  if(!daily) return;
-  const today = todayLocalStr(), prev = daily.days[today], q = dailyTaskNo(), s = prev ? prev.s : nextSticker();
-  daily.days[today] = { q, s, t: String(text || '').trim().slice(0, 40) };
-  giveSticker(s);
-  if(!daily.pend.days.includes(today)) daily.pend.days.push(today);
+function dailyFill(text){ // 처음 채웠으면 받은 것의 번호, 고쳐 썼으면 null
+  if(!daily) return null;
+  const today = todayLocalStr(), prev = daily.days[today], { q, s } = dayPlan(today);
+  putDay(today, { q, s, t: String(text || '').trim().slice(0, 40) });
   if(!prev) daily.pend.bag.start = daily.start;
   dailyEditing = false; dailyKeep(); renderSky(!prev); dailySend();
-  if(!prev) try{ firebase.analytics().logEvent('daily_fill'); }catch(e){}   // 채웠다는 횟수만. 적은 글은 보내지 않는다.
+  if(prev) return null;
+  try{ firebase.analytics().logEvent('daily_fill'); }catch(e){}   // 채웠다는 횟수만. 적은 글은 보내지 않는다.
+  return s;
 }
 function placeSticker(tripId, dayId, s){
   if(!daily || !tripId) return;
@@ -317,20 +307,20 @@ function placeSticker(tripId, dayId, s){
 }
 function placedSticker(dayId){
   const s = daily && !daily.hide && currentTripId && (daily.placed[currentTripId] || {})[dayId];
-  return Number.isInteger(s) && STICKERS[s] ? s : null;
+  return thing(s) ? s : null;
 }
 function setStickersHidden(v){ if(!daily) return; daily.hide = !!v; daily.pend.bag.hide = !!v; dailyKeep(); dailySend(); }
-// 즉흥 모드에서 미션을 했으면 하루 한 번 풍경 한 장
+// 즉흥 모드에서 미션을 했으면 하루 한 번. 그 여행의 도시 물건이 남았으면 그것부터
 function wingingDone(){
   if(!daily || daily.wing === todayLocalStr()) return;
-  const s = nextSticker(), isNew = !daily.got.includes(s);
+  const c = tripCity(state), s = (c && cityLeft(c)[0]) ?? nextSticker(), isNew = !has(s);
   giveSticker(s); daily.wing = daily.pend.bag.wing = todayLocalStr(); dailyKeep(); dailySend(); renderWingReward();
-  showToast(isNew ? t('wing.got', { name: L4(STICKERS[s]) }) : t('wing.nice'));
+  paintHaveRow(); showToast(isNew ? giftLine(s) : t('wing.nice'));
 }
 
 /* ===== 화면: 창가 ===== */
-const stickerSrc = s => 'sky/st/' + pad2(s) + '.webp';
-const stickerImg = (s, cls, alt) => `<img class="stk ${cls || ''}" src="${stickerSrc(s)}" alt="${alt === '' ? '' : escapeAttr(L4(STICKERS[s]))}" width="200" height="272" loading="lazy" decoding="async">`;
+const stickerSrc = s => (thing(s) || {}).src || '';
+const stickerImg = (s, cls, alt) => thing(s) ? `<img class="stk ${cls || ''}" src="${stickerSrc(s)}" data-s="${s}" alt="${alt === '' ? '' : escapeAttr(thingName(s))}" width="200" height="272" loading="lazy" decoding="async">` : `<i class="stk none ${cls || ''}"></i>`;
 let homeTab = 'home', winCity = null, winTurn = 0, dailyEditing = false, monthAt = null;
 function showHomeTab(name){
   homeTab = name;
@@ -347,12 +337,13 @@ function paintNav(){
   paintBar();
 }
 function renderSky(justFilled){ if(!daily) return; renderDaily(justFilled); if(homeTab === 'sky') renderMonth(); renderNextTrip(justFilled); }
-// how: 'next' 다른 도시로, 'tick' 보고 있는 도시를 되도록 그대로, 없으면 테마에 맞는지 보고 아니면 새로 고른다
+// how: 'next' 다른 도시로, 'tick' 보고 있는 도시를 되도록 그대로, 'back' 돌아왔을 때. 없으면 테마에 맞는지 보고 아니면 새로 고른다
 let winSeen = [];
 function renderWindow(how){
   const now = new Date();
   const near = cityPool(now), wide = cityWide(now);
-  if(how === 'next' || !winCity || !(near.includes(winCity) || winSeen.length && wide.includes(winCity) || how === 'tick' && cityFits(winCity, now))){
+  const stay = winCity && (winAsked.has(winCity.id) || (how === 'tick' || how === 'back') && dailyTyping());   // 직접 고른 도시, 글을 적는 중
+  if(how === 'next' || !winCity || !(stay || near.includes(winCity) || winSeen.length && wide.includes(winCity) || how === 'tick' && cityFits(winCity, now))){
     let last = ''; try{ last = localStorage.getItem('ttv2-city') || ''; }catch(e){}
     if(how === 'next' && winCity){ // 한 바퀴 다 돌 때까지 본 도시는 빼고 고른다
       winSeen.push(winCity.id);
@@ -360,15 +351,17 @@ function renderWindow(how){
     }
     // 지금 딱 그때인 도시부터, 다 보면 가까운 곳까지 넓혀 간다
     const left = [near, wide].map(p => p.filter(c => !winSeen.includes(c.id))).find(p => p.length);
-    winCity = how === 'next' ? left[Math.floor(Math.random() * left.length)] : pickCity(now, winCity ? winCity.id : last, 1);
+    winCity = how === 'next' ? left[Math.floor(Math.random() * left.length)] : !winCity && firstCity(now) || pickCity(now, winCity ? winCity.id : last, 1);
     winTurn = storyTurn(winCity.id);
     try{ localStorage.setItem('ttv2-city', winCity.id); }catch(e){}
+    cityTurned();
   }
   drawWindow(now);
 }
 const cityPic = (id, theme) => 'sky/city/' + id + '-' + THEME_SKY[theme] + '.webp';
 function drawWindow(now = new Date()){
-  const src = cityPic(winCity.id, themeNow()), img = document.getElementById('winBg');
+  const sky = skyOf(winCity, now), src = skyPic(winCity.id, sky), img = document.getElementById('winBg');
+  document.getElementById('paneHome').dataset.sky = sky;
   if(img.getAttribute('src') !== src){
     img.classList.remove('on'); img.onload = () => img.classList.add('on'); img.src = src;
   }
@@ -379,6 +372,7 @@ function drawWindow(now = new Date()){
   head.style.setProperty('--em', (name === en ? en.length * .5 : name.length + 1 + en.length * .5).toFixed(1));
   drawArc(now);
   document.getElementById('winSay').textContent = L4(cityStory(winCity, now, winTurn));
+  paintMark();
 }
 // 비행기 창 윗선을 닮은 곡선. 해나 달이 지금 자리에 떠 있다
 function drawArc(now){
@@ -397,7 +391,7 @@ function themeSky(){
 let winDay = '';
 function tickWindow(back){
   if(document.hidden || currentScreen !== 'mypage' || homeTab !== 'home') return;
-  renderWindow(back ? '' : 'tick');
+  renderWindow(back ? 'back' : 'tick');
   if(daily && winDay && winDay !== todayLocalStr() && document.activeElement !== document.getElementById('dailyText')) renderSky();
 }
 setInterval(() => tickWindow(), 30000);
@@ -407,19 +401,19 @@ function renderDaily(justFilled){
   const box = document.getElementById('dailyBox'); if(!box || !daily) return;
   const typed = document.getElementById('dailyText'), keep = typed && winDay === todayLocalStr() ? typed.value : null;
   winDay = todayLocalStr();
-  const e = daily.days[winDay], task = escapeHTML(L4(DAILY_TASKS[dailyTaskNo()]));
+  const e = daily.days[winDay], { q, s } = dayPlan(winDay), task = escapeHTML(taskText(q, s));
   const wait = e && dailyFailed ? `<p class="daily-wait">${t('daily.wait')}</p>` : '';
   if(e && !dailyEditing){
     box.innerHTML = `<div id="dailyDone" class="daily-done${justFilled ? ' just' : ''}">
       <span class="daily-port">${stickerImg(e.s)}</span>
       <div><h2 id="dailyTask">${task}</h2>${e.t ? `<p class="daily-said">${escapeHTML(e.t)}</p>` : ''}
-      <p class="daily-got">${t('daily.got', { name: escapeHTML(L4(STICKERS[e.s])) })} <button data-action="daily-edit">${t(e.t ? 'daily.edit' : 'daily.write')}</button></p>${wait}</div></div>`;
+      <p class="daily-got">${escapeHTML(giftLine(s))} <button data-action="daily-edit">${t(e.t ? 'daily.edit' : 'daily.write')}</button></p>${wait}</div></div>${doneMore(s)}`;
     return;
   }
-  const s = e ? e.s : nextSticker(), swapped = e || (daily.swap && daily.swap.d === winDay);
+  const swapped = e || (daily.swap && daily.swap.d === winDay);
   box.innerHTML = `<h2 id="dailyTask">${task}</h2>
     <div class="daily-row"><input id="dailyText" type="text" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${t('daily.line')}" placeholder="${t('daily.ph')}" value="${escapeAttr(keep !== null && keep !== '' ? keep : e ? e.t : '')}"><button class="glow-btn" data-action="daily-fill">${t('daily.fill')}</button></div>
-    <p class="daily-hint">${stickerImg(s, '', '')}<span>${t('daily.gift', { name: escapeHTML(L4(STICKERS[s])) })}</span>${swapped ? '' : `<button data-action="daily-swap">${t('daily.swap')}</button>`}</p>${wait}`;
+    <p class="daily-hint">${stickerImg(s, '', '')}<span>${escapeHTML(thingSay(s, 'loop.gift', 'loop.giftDay', 'daily.gift'))}</span>${swapped ? '' : `<button data-action="daily-swap">${t('daily.swap')}</button>`}</p>${wait}`;
 }
 
 /* ===== 가장 가까운 여행 ===== (꾸리가 하는 말은 kuri-talk.js) */
@@ -453,7 +447,7 @@ let stickerDay = '';
 function dayStickerHTML(d, first){
   if(!daily || daily.hide || !currentTripId) return '';
   const s = placedSticker(d.id);
-  if(s !== null) return `<button class="day-stk" data-action="open-stickers" data-day-id="${d.id}" aria-label="${escapeAttr(t('stk.change', { name: L4(STICKERS[s]) }))}">${stickerImg(s, 'pane')}</button>`;
+  if(s !== null) return `<button class="day-stk" data-action="open-stickers" data-day-id="${d.id}" aria-label="${escapeAttr(t('stk.change', { name: thingName(s) }))}">${stickerImg(s, 'pane')}</button>`;
   return daily.got.length ? `<button class="stk-add${first ? ' first' : ''}" data-action="open-stickers" data-day-id="${d.id}" aria-label="${t('stk.attach')}" data-noprint>${first ? t('stk.attach') : '+'}</button>` : '';
 }
 function renderDayStickers(){
@@ -463,7 +457,7 @@ function renderDayStickers(){
 function openStickers(dayId){
   stickerDay = dayId; const cur = placedSticker(dayId);
   v2ModalOpen('', `${cur !== null ? `<button class="v2-btn-ghost" data-action="pick-sticker" data-s="">${t('stk.remove')}</button>` : ''}<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>`);
-  document.getElementById('v2ModalBody').innerHTML = `<h3 class="pop-h">${t('stk.title')}</h3><p class="pop-p">${t('stk.mine')}</p><div class="got-grid pick">${daily.got.slice().reverse().map(s => `<button data-action="pick-sticker" data-s="${s}"${s === cur ? ' aria-pressed="true"' : ''}>${stickerImg(s, 'pane', '')}${escapeHTML(L4(STICKERS[s]))}</button>`).join('')}</div>`;
+  document.getElementById('v2ModalBody').innerHTML = `<h3 class="pop-h">${t('stk.title')}</h3><p class="pop-p">${t('stk.mine')}</p><div class="got-grid pick">${daily.got.slice().reverse().map(s => `<button data-action="pick-sticker" data-s="${s}"${s === cur ? ' aria-pressed="true"' : ''}>${stickerImg(s, 'pane', '')}${escapeHTML(thingName(s))}</button>`).join('')}</div>`;
 }
 function pickSticker(v){ placeSticker(currentTripId, stickerDay, v === '' ? null : Number(v)); v2ModalClose(); renderDayStickers(); }
 function renderWingReward(){
