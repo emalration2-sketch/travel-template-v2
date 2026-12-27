@@ -26,7 +26,7 @@ test('스위치를 켜면 즉흥 모드가 뜨고 끄면 원래 탭으로 돌아
 
   const t1 = await page.locator('#wingText1').textContent();
   const t2 = await page.locator('#wingText2').textContent();
-  const inPool = await page.evaluate(([a, b]) => WINGING_PROMPTS.includes(a) && WINGING_PROMPTS.includes(b), [t1, t2]);
+  const inPool = await page.evaluate(([a, b]) => WINGING_PROMPTS.some(x => x[0] === a) && WINGING_PROMPTS.some(x => x[0] === b), [t1, t2]);
   expect(inPool).toBe(true);
   expect(t1).not.toBe(t2);
 
@@ -74,7 +74,7 @@ test('다시 뽑기를 누르면 미션이 계정 프로필에도 저장된다',
   await page.locator('[data-action="reroll-winging"]').click();
   const t1 = await page.locator('#wingText1').textContent();
   const t2 = await page.locator('#wingText2').textContent();
-  const inPool = await page.evaluate(([a, b]) => WINGING_PROMPTS.includes(a) && WINGING_PROMPTS.includes(b), [t1, t2]);
+  const inPool = await page.evaluate(([a, b]) => WINGING_PROMPTS.some(x => x[0] === a) && WINGING_PROMPTS.some(x => x[0] === b), [t1, t2]);
   expect(inPool).toBe(true);
 
   const saved = await page.evaluate(() => window.__test.dump()['users/u1']);

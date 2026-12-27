@@ -228,6 +228,7 @@ test('편집기 ⚙ 버튼 → 설정, 마이페이지 이름 탭은 설정 안 
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 
   // 이름/아바타 탭은 더 이상 설정으로 안 감
+  await page.locator('#homeNav [data-tab="trips"]').click();
   await page.locator('#mpName').click();
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await expect(page.locator('section[data-screen="settings"]')).toBeHidden();
@@ -249,7 +250,7 @@ test('마이페이지 → 설정 → 뒤로 → 마이페이지', async ({ page 
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
   await page.locator('#mpSettingsRow').click();
   await expect(page.locator('section[data-screen="settings"]')).toBeVisible();
-  await expect(page.locator('#setBack')).toHaveText('← 내 여행');
+  await expect(page.locator('#setBack')).toHaveText('← 창가');
   await page.locator('#setBack').click();
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
 });

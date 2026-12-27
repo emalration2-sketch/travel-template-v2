@@ -51,7 +51,7 @@ test('멤버 행의 내보내기 버튼은 배경색이 명시되어 있다(테�
     members: firebase.firestore.FieldValue.arrayUnion('u2'),
     ['memberNames.u2']: '멤버2',
   }), tripId);
-  await page.evaluate(() => applyTheme('d')); // 아쿠아마린(다크)
+  await page.evaluate(() => applyTheme('d')); // 밤(어두운 화면)
   await page.evaluate((tid) => openTrip(tid), tripId);
   await page.click('#tripMembersBtn');
   const { btnBg, cardToken } = await page.evaluate(() => ({
@@ -59,9 +59,9 @@ test('멤버 행의 내보내기 버튼은 배경색이 명시되어 있다(테�
     cardToken: getComputedStyle(document.documentElement).getPropertyValue('--card').trim(),
   }));
   expect(btnBg).not.toBe('rgba(0, 0, 0, 0)'); // 배경이 명시돼 있어야(브라우저 기본 투명/버튼색 아님)
-  // --card 토큰(#131E30) 이 실제로 적용됐는지까지 확인 — rgb(19, 30, 48)
-  expect(btnBg.replace(/\s/g, '')).toBe('rgb(19,30,48)');
-  expect(cardToken).toBe('#131E30');
+  // --card 토큰(#19243c) 이 실제로 적용됐는지까지 확인 — rgb(25, 36, 60)
+  expect(btnBg.replace(/\s/g, '')).toBe('rgb(25,36,60)');
+  expect(cardToken).toBe('#19243c');
 });
 
 test('owner 가 아닌 멤버는 "여행 나가기" 버튼을 볼 수 있고, 누르면 members 에서 자기 자신이 빠지고 마이페이지로 이동한다', async ({ page }) => {

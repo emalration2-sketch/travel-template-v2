@@ -278,6 +278,7 @@ test('I8: 내 여행 5개 + 초대로 참여한 1개 → 카운터는 5 / 5, 새
   await expect(page.locator('.mp-card[data-trip-id="shared"] .mp-del')).toHaveCount(0);
 
   // 이미 내 여행이 5개이므로 생성은 차단된다
+  await page.locator('#homeNav [data-tab="trips"]').click();
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('#v2Modal')).toBeVisible();
   await expect(page.locator('#v2ModalBody')).toContainText('여행계획은 최대 5개까지 저장할 수 있어요.');
@@ -298,6 +299,7 @@ test('I8: 내 여행 4개 + 초대로 참여한 2개면 6번째가 아니라 5�
   });
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
   await expect(page.locator('#mpCount')).toHaveText('4 / 5');
+  await page.locator('#homeNav [data-tab="trips"]').click();
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
   await expect(page.locator('#v2Modal')).toBeHidden();

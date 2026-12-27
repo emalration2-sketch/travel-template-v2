@@ -22,6 +22,7 @@ test('정지된 계정으로 열면 안내와 이유가 뜨고, 이유는 글자
 test('정지된 계정은 새 여행을 못 만들고, 여행은 보기 모드로만 열린다', async ({ page }) => {
   const id = await suspended(page, {});
   await page.evaluate(() => v2ModalClose());
+  await page.click('#homeNav [data-tab="trips"]');
   await page.click('#mpNewBtn');
   await expect(page.locator('#v2ModalBody')).toContainText('이용이 정지된 계정이에요');
   await page.evaluate(() => v2ModalClose());

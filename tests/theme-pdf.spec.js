@@ -30,6 +30,6 @@ test('exportPDF 는 현재 테마로 캡처한다 (강제 라이트 없음)', as
   // 캡처는 활성 테마(d)에서 일어나고, 이후에도 d 로 유지된다
   await expect.poll(() => page.evaluate(() => window.__themeAtCapture)).toBe('d');
   await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe('d');
-  // html2canvas 배경색이 테마 d 의 --paper (#0C1524)
-  expect(await page.evaluate(() => window.__bgAtCapture)).toBe('#0C1524');
+  // html2canvas 배경색이 테마 d 의 --paper (#121b30)
+  expect(await page.evaluate(() => window.__bgAtCapture)).toBe('#121b30');
 });

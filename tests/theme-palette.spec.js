@@ -1,48 +1,25 @@
 const { test, expect } = require('./support/fixtures');
 
-// --fill-strong 는 5개 테마 모두 배너 계열 그라디언트.
-// --mode-edit: a/c 차콜 #33383E, b 딥틸그린 #33534E, d 아이스 #DCE7EC, e 웜그레이 #7A7069
-const EXPECT = {
-  a: { paper:'rgb(241, 246, 244)', teal:'rgb(28, 122, 111)',  modeEdit:'rgb(51, 56, 62)',    modeView:'rgb(28, 122, 111)' },
-  b: { paper:'rgb(244, 243, 241)', teal:'rgb(86, 92, 100)',   modeEdit:'rgb(51, 83, 78)',    modeView:'rgb(86, 92, 100)' },
-  c: { paper:'rgb(242, 244, 249)', teal:'rgb(53, 82, 143)',   modeEdit:'rgb(51, 56, 62)',    modeView:'rgb(53, 82, 143)' },
-  d: { paper:'rgb(12, 21, 36)',    teal:'rgb(51, 214, 192)',  modeEdit:'rgb(220, 231, 236)', modeView:'rgb(51, 214, 192)' },
-  e: { paper:'rgb(254, 243, 236)', teal:'rgb(232, 102, 62)',  modeEdit:'rgb(122, 112, 105)', modeView:'rgb(232, 102, 62)' },
-};
+const lum = c => { const v = c.map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 
-test('5개 테마 토큰이 data-theme 로 적용된다', async ({ page }) => {
-  await page.goto('/');
-  for(const [id, exp] of Object.entries(EXPECT)){
-    const got = await page.evaluate((t) => {
-      document.documentElement.dataset.theme = t;
-      // css var 원시값은 hex 라 비교용으로 실제 렌더 색을 뽑는다
-      const probe = document.createElement('div');
-      probe.style.cssText = 'color:var(--paper)';
-      document.body.appendChild(probe);
-      const rgb = k => { probe.style.color = 'var(' + k + ')'; return getComputedStyle(probe).color; };
-      const out = { paper:rgb('--paper'), teal:rgb('--teal'),
-                    fillStrong:getComputedStyle(document.documentElement).getPropertyValue('--fill-strong').trim(),
-                    modeEdit:rgb('--mode-edit'), modeView:rgb('--mode-view') };
-      probe.remove();
-      return out;
-    }, id);
-    expect(got.paper, id+' paper').toBe(exp.paper);
-    expect(got.teal, id+' teal').toBe(exp.teal);
-    expect(got.fillStrong, id+' fill-strong').toContain('linear-gradient');
-    expect(got.modeEdit, id+' mode-edit').toBe(exp.modeEdit);
-    expect(got.modeView, id+' mode-view').toBe(exp.modeView);
-  }
-});
+// 글자가 실제로 놓이는 짝들. 어느 테마에서든 4.5 이상이어야 읽힌다.
+const PAIRS = [['--ink', '--paper'], ['--ink', '--paper-2'], ['--ink', '--card'], ['--ink-soft', '--paper'], ['--ink-soft', '--card'],
+  ['--ink-faint', '--paper'], ['--ink-faint', '--paper-2'], ['--ink-faint', '--card'], ['--teal', '--paper'], ['--teal', '--paper-2'], ['--teal', '--card'],
+  ['--red', '--paper'], ['--red', '--card'], ['--on-main', '--teal'], ['--on-main', '--red'], ['--on-glow', '--glow'], ['--glow', '--night'],
+  ['--on-sky', '--night'], ['--on-sky', '--head'], ['--glow', '--head']];
 
-test('5개 테마 배너가 모두 그라디언트 (일차 헤더와 동일 계열)', async ({ page }) => {
+test('다섯 테마 모두 글자가 바탕에서 또렷하다', async ({ page }) => {
   await page.goto('/');
-  const kind = await page.evaluate(() => {
-    const r = {};
-    for(const t of ['a','b','c','d','e']){
-      document.documentElement.dataset.theme = t;
-      r[t] = getComputedStyle(document.documentElement).getPropertyValue('--banner-bg').includes('gradient');
-    }
-    return r;
-  });
-  expect(kind).toEqual({ a:true, b:true, c:true, d:true, e:true });
+  const got = await page.evaluate(pairs => {
+    const probe = document.body.appendChild(document.createElement('div')), out = {};
+    const rgb = k => { probe.style.color = 'var(' + k + ')'; return getComputedStyle(probe).color.match(/\d+/g).slice(0, 3).map(Number); };
+    for (const t of ['a', 'b', 'c', 'd', 'e']) { document.documentElement.dataset.theme = t; out[t] = pairs.map(p => p.map(rgb)); }
+    return out;
+  }, PAIRS);
+  const low = [];
+  for (const [t, list] of Object.entries(got)) list.forEach(([a, b], i) => { const c = contrast(a, b); if (c < 4.5) low.push(`${t} ${PAIRS[i].join(' on ')} ${c.toFixed(2)}`); });
+  expect(low).toEqual([]);
+  for (const t of Object.keys(got)) expect(contrast(...got[t][0]), t + ' 일정 글자').toBeGreaterThan(9);   // 일정은 가장 또렷하게
+  expect(new Set(Object.values(got).map(l => l[0].join())).size).toBe(5);   // 테마마다 색이 다르다
 });

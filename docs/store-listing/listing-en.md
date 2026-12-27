@@ -64,7 +64,7 @@ Travel Template keeps your itinerary, expenses, notes and bookings in one trip, 
 ■ ALSO
 • Five color themes, including a dark one
 • English, Korean, Japanese and Simplified Chinese
-• Free, with no ads
+• Free. You see an ad only if you choose to watch one to open a window you missed
 
 ■ GOOD TO KNOW
 • Sign in with your Google account. Everything you enter is saved to your account automatically

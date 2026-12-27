@@ -7,58 +7,58 @@
 <meta name="apple-mobile-web-app-title" content="Travel Template">
 <meta name="application-name" content="Travel Template">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F1F6F4">
+<meta name="theme-color" content="#22304c">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <link rel="icon" href="icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* 다섯 하늘: a 새벽, b 안개, c 한낮, d 밤(어두운 화면), e 노을.
+     night 는 화면 위아래의 짙은 하늘(night-rgb 는 같은 색), head 와 horizon 은 여행 머리가 종이색으로 밝아지는 길목, glow 는 그 위의 불빛색. */
   :root{
-    --ink:#16302D; --ink-soft:#47635E; --ink-faint:#8AA39D;
-    --red:#E0556E; --gold:#E3A63C; --teal:#1C7A6F; --day-idx:var(--gold);
-    --paper:#F1F6F4; --paper-2:#E1EDE9; --line:#CEDFD9; --card:#FFFFFF; --nav-bg:rgba(241,246,244,.94); --rail-glass:rgba(241,246,244,.68);
-    --fill-strong:linear-gradient(115deg,#123F39 0%,#1C7A6F 100%);
-    --mode-edit:#33383E; --mode-view:#1C7A6F; --on-main:#FFFFFF; --on-edit:#FFFFFF;
-    --accent:var(--teal); --on-accent:var(--on-main);
-    --banner-bg:linear-gradient(115deg,#123F39 0%,#1C7A6F 100%); --banner-fg:#FFFFFF;
-    --note-bg:#E1F0EC;
+    --ink:#2a2d4c; --ink-soft:#4d4f6c; --ink-faint:#5f607b;
+    --red:#a8322c; --gold:#8f5420; --teal:#a13d52;
+    --paper:#f7f0ef; --paper-2:#ebe3ea; --line:#dbd0d8; --card:#fdf9f8; --rail-glass:rgba(247,240,239,.72);
+    --night:#3a3d66; --night-rgb:58,61,102; --head:#6d5a86; --horizon:#ecb9a8; --glow:#ffdfcb; --on-glow:#2a2d4c; --on-sky:#ffffff;
+    --port:#fcf8f7; --port-edge:#cfc3cc; --port-lit:#ffffff; --shade:#e4dae2;
+    --fill-strong:linear-gradient(115deg,#3a3d66 0%,#75608c 100%); --on-main:#ffffff; --note-bg:#fdf9f8;
+
+    --display:'Gowun Batang','Nanum Myeongjo',serif; --num:'Cormorant Garamond','Gowun Batang',serif; --body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   }
+  html[lang="ja"]{ --display:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif; --body:'Hiragino Sans','Yu Gothic UI','Noto Sans JP','IBM Plex Sans KR',sans-serif; }
+  html[lang="zh"]{ --display:'Noto Serif SC','Songti SC',serif; --body:'PingFang SC','Microsoft YaHei','Noto Sans SC','IBM Plex Sans KR',sans-serif; }
   :root[data-theme="b"]{
-    --ink:#1E2124; --ink-soft:#55585C; --ink-faint:#9A9CA0;
-    --red:#C6506A; --gold:#DE9A34; --teal:#565C64;
-    --paper:#F4F3F1; --paper-2:#E9E7E3; --line:#DAD8D3; --card:#FFFFFF; --nav-bg:rgba(244,243,241,.94); --rail-glass:rgba(244,243,241,.68);
-    --fill-strong:linear-gradient(115deg,#1E2124 0%,#3C4147 100%);
-    --mode-edit:#33534E; --mode-view:#565C64;
-    --banner-bg:linear-gradient(115deg,#1E2124 0%,#3C4147 100%); --banner-fg:#FFFFFF;
-    --note-bg:#E7E8EA;
+    --ink:#2a3238; --ink-soft:#48525a; --ink-faint:#586269;
+    --red:#a03a35; --gold:#75571f; --teal:#3a6170;
+    --paper:#eef0ef; --paper-2:#dce1e2; --line:#c9d0d2; --card:#f8f9f8; --rail-glass:rgba(238,240,239,.72);
+    --night:#4b5b67; --night-rgb:75,91,103; --head:#5d6d79; --horizon:#b7c2c5; --glow:#f5f2eb; --on-glow:#2a3238;
+    --port:#f7f8f7; --port-edge:#bfc7c9; --port-lit:#ffffff; --shade:#d9dedf;
+    --fill-strong:linear-gradient(115deg,#4b5b67 0%,#647683 100%); --on-main:#ffffff; --note-bg:#f8f9f8;
   }
   :root[data-theme="c"]{
-    --ink:#1B2340; --ink-soft:#4A5178; --ink-faint:#8A90AE;
-    --red:#E0475F; --gold:#DE9A34; --teal:#35528F;
-    --paper:#F2F4F9; --paper-2:#E6EAF4; --line:#D6DCEA; --card:#FFFFFF; --nav-bg:rgba(242,244,249,.94); --rail-glass:rgba(242,244,249,.68);
-    --fill-strong:linear-gradient(115deg,#1B2340 0%,#33406E 100%);
-    --mode-edit:#33383E; --mode-view:#35528F;
-    --banner-bg:linear-gradient(115deg,#1B2340 0%,#33406E 100%); --banner-fg:#FFFFFF;
-    --note-bg:#E4E9F5;
+    --ink:#10324c; --ink-soft:#33526b; --ink-faint:#48647a;
+    --red:#b03443; --gold:#77560f; --teal:#0f5f97;
+    --paper:#f2f9fd; --paper-2:#d6ebf7; --line:#bcd8e8; --card:#fdfeff; --rail-glass:rgba(242,249,253,.72);
+    --night:#14639c; --night-rgb:20,99,156; --head:#1d6fa8; --horizon:#a4d6ef; --glow:#fff0b3; --on-glow:#10324c;
+    --port:#fbfdfe; --port-edge:#afcfe0; --port-lit:#ffffff; --shade:#cfe4f0;
+    --fill-strong:linear-gradient(115deg,#14639c 0%,#2a7bb0 100%); --on-main:#ffffff; --note-bg:#fdfeff;
   }
   :root[data-theme="d"]{
-    --ink:#EAF2F4; --ink-soft:#9FB2BE; --ink-faint:#61748A;
-    --red:#FF6B85; --gold:#E3A63C; --teal:#33D6C0;
-    --paper:#0C1524; --paper-2:#182335; --line:#29374D; --card:#131E30; --nav-bg:rgba(12,21,36,.92); --rail-glass:rgba(19,30,48,.66);
-    --fill-strong:linear-gradient(125deg,#0F1C3E 0%,#123E5E 52%,#0C4F4A 100%);
-    --mode-edit:#DCE7EC; --mode-view:#33D6C0; --on-main:#0C1524; --on-edit:#0C1524;
-    --banner-bg:linear-gradient(125deg,#0F1C3E 0%,#123E5E 52%,#0C4F4A 100%); --banner-fg:#FFFFFF;
-    --note-bg:#123330;
+    --ink:#eef1f8; --ink-soft:#bcc6da; --ink-faint:#97a4bf;
+    --red:#ff9a8f; --gold:#ffcf9f; --teal:#ffc894;
+    --paper:#121b30; --paper-2:#1d2944; --line:#33415f; --card:#19243c; --rail-glass:rgba(18,27,48,.72);
+    --night:#0d1528; --night-rgb:13,21,40; --head:#1e2c50; --horizon:#26365f; --glow:#ffdcbd; --on-glow:#16213a;
+    --port:#2b3857; --port-edge:#0b1222; --port-lit:#44547a; --shade:#1f2b47;
+    --fill-strong:linear-gradient(115deg,#1c2a4a 0%,#33456f 100%); --on-main:#16213a; --note-bg:#19243c;
   }
   :root[data-theme="e"]{
-    --ink:#43202F; --ink-soft:#8A5560; --ink-faint:#BE93A0;
-    --red:#B23A32; --gold:#E89A3C; --teal:#E8663E; --day-idx:#F7DFB0;
-    --paper:#FEF3EC; --paper-2:#FBE3D5; --line:#F1D2C0; --card:#FFFFFF; --nav-bg:rgba(254,243,236,.94); --rail-glass:rgba(254,243,236,.68);
-    --fill-strong:linear-gradient(120deg,#E8663E 0%,#EF8A3C 55%,#E8A54A 100%);
-    --mode-edit:#7A7069; --mode-view:#E8663E;
-    --banner-bg:linear-gradient(120deg,#E8663E 0%,#EF8A3C 55%,#E8A54A 100%); --banner-fg:#FFFFFF;
-    --note-bg:#FBE3D6;
+    --ink:#45202c; --ink-soft:#6b404c; --ink-faint:#7d525c;
+    --red:#a5302f; --gold:#8a4f10; --teal:#a83c20;
+    --paper:#fdf0e6; --paper-2:#f8dccb; --line:#ebc9b6; --card:#fffaf5; --rail-glass:rgba(253,240,230,.72);
+    --night:#5e2b49; --night-rgb:94,43,73; --head:#96454c; --horizon:#f3a97a; --glow:#ffd9a8; --on-glow:#45202c;
+    --port:#fffaf4; --port-edge:#e0b9a5; --port-lit:#ffffff; --shade:#f3d5c4;
+    --fill-strong:linear-gradient(115deg,#5e2b49 0%,#a04c50 100%); --on-main:#ffffff; --note-bg:#fffaf5;
   }
   :root{ --ease:cubic-bezier(.4,0,.2,1); --dur-s:120ms; --dur-m:200ms; }
   @media (prefers-reduced-motion: reduce){
@@ -73,278 +73,184 @@
   button:not(:disabled):active{ transform:scale(.95); }
   @media (hover:hover) and (pointer:fine){
     button:not(:disabled):hover{ filter:brightness(.96); }
-    .tab:not(.active):hover{ background:var(--line); }
-    .mode-seg-opt:hover{ background:var(--line); }
-    .icon-btn:hover{ background:var(--paper-2); border-radius:50%; }
-    .mp-card:hover{ border-color:var(--teal); box-shadow:0 6px 16px rgba(0,0,0,.08); }
+    .mp-card:hover{ border-color:var(--teal); }
     .set-row:hover{ background:var(--paper-2); }
-    .mp-new:hover{ box-shadow:0 4px 12px rgba(0,0,0,.1); transform:translateY(-1px); }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:'Noto Sans KR', -apple-system, sans-serif;
+    font-family:var(--body); font-synthesis:none; font-variant-numeric:tabular-nums;
+    line-height:1.5; word-break:keep-all; overflow-wrap:break-word;
     padding-bottom:60px;
   }
-  input,textarea,button{font-family:inherit; color:inherit;}
+  h1,h2,h3{font-weight:400;}
+  option{color:#22304c; background:#ffffff;}
+  input,textarea,button,select{font-family:inherit; color:inherit;}
   .wrap{max-width:640px; margin:0 auto; padding:0 16px;}
 
   /* ---------- NAV ---------- */
   nav.tabs{
     position:sticky; top:0; z-index:50;
-    background:var(--nav-bg);
-    backdrop-filter:blur(6px);
-    border-bottom:4px solid var(--mode-edit);
-    transition:border-color var(--dur-m) var(--ease);
+    background:var(--night); color:#fff;
+    padding-top:env(safe-area-inset-top,0px);
   }
   .nav-title{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
-    flex-wrap:wrap; row-gap:6px;
-    padding-top:10px; padding-bottom:8px;
-    max-width:640px; margin:0 auto;
+    padding:4px 20px 0; max-width:640px; margin:0 auto;
   }
-  .nav-left{display:flex; align-items:center; gap:8px; flex:none; min-width:0;}
-  .nav-right{display:flex; align-items:center; gap:8px; flex:none;}
+  .nav-left{display:flex; align-items:center; gap:10px; flex:0 1 auto; min-width:0;}
+  .nav-right{display:flex; align-items:center; flex:none;}
   .nav-left .sync-btn{white-space:nowrap;}
-  .nav-left .sync-status{font-size:10.5px; color:var(--red); font-weight:600; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis;}
+  .nav-left .sync-status{font-size:12px; color:var(--glow); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .nav-left .sync-status:empty{display:none;}
-  .icon-btn{border:none; background:transparent; padding:4px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
-  .icon-btn svg{width:19px; height:19px; stroke:var(--ink-soft); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; pointer-events:none;}
-  .mode-seg{
-    display:inline-flex; flex:none; gap:2px; padding:3px;
-    background:var(--paper-2); border:1px solid var(--line); border-radius:999px;
+  .icon-btn{border:none; background:transparent; width:38px; height:44px; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
+  .icon-btn svg{width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; pointer-events:none;}
+  .mode-seg{display:inline-flex; flex:none;}
+  .mode-seg-opt, .tab{
+    border:none; background:transparent; color:#fff; opacity:.8; min-height:44px; font-size:15px; cursor:pointer; white-space:nowrap;
   }
-  .mode-seg-opt{
-    border:none; background:transparent; color:var(--ink-faint);
-    font-size:12px; font-weight:700; padding:7px 14px; border-radius:999px;
-    cursor:pointer; white-space:nowrap; transition:background var(--dur-s) var(--ease), color var(--dur-s) var(--ease);
-  }
-  body.mode-view .mode-seg-opt[data-mode="view"]{ background:var(--mode-view); color:var(--on-main); }
-  body.mode-edit .mode-seg-opt[data-mode="edit"]{ background:var(--mode-edit); color:var(--on-edit); }
+  .mode-seg-opt{padding:0 10px;}
+  .mode-seg-opt:last-child{padding-right:0;}
+  .mode-seg-opt:disabled{opacity:.4; cursor:default;}
   .tabs-scroll{
-    display:flex; align-items:center; gap:6px; overflow-x:auto; padding:0 16px 10px;
-    flex-wrap:wrap; row-gap:6px; /* 좁은 화면(320·360px)에선 아이콘 묶음이 다음 줄로 */
-    scrollbar-width:none;
-    max-width:640px; margin:0 auto; justify-content:flex-start;
+    display:flex; align-items:center; overflow-x:auto; padding:0 12px 4px 10px;
+    flex-wrap:wrap; /* 좁은 화면(320·360px)에선 아이콘 묶음이 다음 줄로 */
+    scrollbar-width:none; max-width:640px; margin:0 auto;
   }
   .tabs-scroll::-webkit-scrollbar{display:none;}
-  .tab{
-    flex:none; white-space:nowrap;
-    font-size:12.5px; font-weight:600; color:var(--ink-soft);
-    background:var(--paper-2); border:1px solid var(--line);
-    border-radius:999px; padding:6px 12px; text-decoration:none;
-    transition:background var(--dur-m) var(--ease), color var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
+  .tab{flex:none; padding:0 10px;}
+  .tab.active, body.mode-view .mode-seg-opt[data-mode="view"], body.mode-edit .mode-seg-opt[data-mode="edit"]{
+    opacity:1; font-weight:500; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:7px;
   }
-  .tab.active{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
-  .tab-tools{display:flex; align-items:center; gap:6px; flex:none; margin-left:auto;}
-  @media (max-width:380px){
-    .tabs-scroll{gap:4px; padding:0 12px 10px;}
-    .tab{padding:6px 10px;}
-  }
+  .tab-tools{display:flex; align-items:center; flex:none; margin-left:auto;}
+  @media (max-width:380px){ .tab{padding:0 8px;} }
   .wing-switch{
-    flex:none; width:32px; height:18px; border-radius:999px;
-    background:var(--paper-2); border:1px solid var(--line); position:relative; cursor:pointer;
+    flex:none; width:36px; height:20px; border-radius:999px; margin-left:4px;
+    border:1.5px solid rgba(255,255,255,.75); position:relative; cursor:pointer;
     transition:background var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
   }
   .wing-switch .knob{
-    position:absolute; top:1.5px; left:1.5px; width:13px; height:13px; border-radius:50%;
-    background:var(--card); border:1px solid var(--line);
-    transition:transform var(--dur-m) var(--ease), background var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
+    position:absolute; top:2.5px; left:3px; width:12px; height:12px; border-radius:50%; background:currentColor; color:#fff;
+    transition:transform var(--dur-m) var(--ease), background var(--dur-m) var(--ease);
   }
-  .wing-switch.on{background:var(--paper-2); border-color:var(--gold);}
-  .wing-switch.on .knob{transform:translateX(14px); background:var(--gold); border-color:var(--gold);}
+  .wing-switch.on{background:var(--glow); border-color:var(--glow);}
+  .wing-switch.on .knob{transform:translateX(15px); color:var(--on-glow);}
 
   /* ---------- HEADER ---------- */
-  .header-card{padding-top:18px; padding-bottom:8px;}
+  .header-card{background:linear-gradient(var(--night),var(--head) calc(100% - 50px),var(--horizon) calc(100% - 20px),var(--paper)); color:#fff; max-width:none; }
+  #editView-schedule > .header-card{padding:8px calc(50vw - min(50vw,320px) + 26px) 58px;}
   .h-title{
-    width:100%; border:none; background:transparent;
-    font-family:'Noto Sans KR', -apple-system, sans-serif; font-size:25px; font-weight:700;
-    letter-spacing:-.01em; color:var(--ink); padding:2px 0; border-bottom:1px dashed transparent;
+    width:100%; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent;
+    font-family:var(--display); font-size:29px; line-height:1.3; color:#fff; padding:2px 0;
   }
-  .h-title:focus{outline:none; border-bottom:1px dashed var(--ink-faint);}
-  .h-title::placeholder{color:var(--ink-faint); font-weight:600;}
-  .h-travelers{display:flex; flex-wrap:wrap; gap:6px; padding-bottom:6px;}
-  .chip{
-    display:inline-flex; align-items:center; gap:6px;
-    background:var(--paper-2); border:1px solid var(--line);
-    border-radius:999px; padding:5px 6px 5px 12px; font-size:12.5px; font-weight:600;
-  }
-  body:not(.mode-edit) .chip{ padding-right:12px; }
-  .chip button{
-    border:none; background:transparent; color:var(--ink-faint);
-    width:18px; height:18px; border-radius:50%; cursor:pointer; font-size:11px;
-  }
+  body.mode-edit .h-title{border-bottom-color:rgba(255,255,255,.4);}
+  .h-title:focus{outline:none; border-bottom-color:var(--glow);}
+  .h-title::placeholder{color:rgba(255,255,255,.72);}
+  .h-travelers{display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; padding:4px 0 6px; font-size:14.5px;}
+  .chip{display:inline-flex; align-items:center; gap:2px;}
+  .chip button{border:none; background:transparent; color:#fff; width:30px; height:34px; cursor:pointer; font-size:12px; opacity:.85;}
   .chip-add{display:inline-flex; align-items:center; gap:2px;}
   .chip-add input{
-    border:1px dashed var(--line); background:var(--card); border-radius:999px;
-    padding:5px 10px; font-size:12.5px; width:96px;
+    border:none; border-bottom:1px solid rgba(255,255,255,.4); border-radius:0; background:transparent; color:#fff;
+    padding:5px 0; font-size:14.5px; width:104px;
   }
-  .chip-add button{
-    border:1px dashed var(--teal); background:var(--card); color:var(--teal);
-    width:26px; height:26px; border-radius:50%; cursor:pointer; font-weight:700;
-  }
-  .sync-row{display:flex; align-items:center; gap:8px; padding-bottom:8px; flex-wrap:wrap;}
-  .sync-btn{
-    border:1px solid var(--teal); background:var(--card); color:var(--teal);
-    border-radius:999px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer;
-  }
+  .chip-add input::placeholder{color:rgba(255,255,255,.78);}
+  .chip-add button{border:none; background:transparent; color:var(--glow); width:36px; height:36px; font-size:18px; cursor:pointer;}
+  .sync-btn{border:none; background:transparent; color:#fff; min-height:44px; padding:0; font-size:15px; cursor:pointer;}
 
-  /* ---------- DAY CARDS ---------- */
-  .day-card{
-    background:var(--card); border:1px solid var(--line); border-radius:16px;
-    margin:14px 0; overflow:hidden;
-  }
-  .day-head{
-    background:var(--fill-strong); padding:8px 16px; display:flex; align-items:center; gap:12px;
-  }
-  .day-index{
-    font-family:'Space Mono',monospace; font-size:21px; font-weight:700;
-    color:var(--day-idx); flex:none; width:32px;
-  }
-  .day-headfields{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  /* ---------- DAY CARDS ---------- 왼쪽 하늘 띠는 sky.js 의 paintSky 가 넣는다 */
+  .day-head{display:flex; align-items:flex-start; gap:12px;}
+  .day-headfields{flex:1; min-width:0;}
+  .day-index{font-size:14px; line-height:1.4; color:var(--ink-faint);}
+  .day-date-view{display:block; font-family:var(--display); font-size:25px; line-height:1.3;}
+  .day-date-row{display:flex; align-items:center; gap:4px;}
   .day-date{
-    display:block; flex:none; width:100px; border:none; background:transparent; font-family:'Space Mono',monospace;
-    font-size:11.5px; letter-spacing:.06em; color:rgba(255,255,255,.92); padding:0;
+    display:block; flex:none; width:128px; border:none; border-bottom:1px solid currentColor; border-radius:0; background:transparent;
+    font-family:var(--display); font-size:21px; padding:3px 0;
   }
-  .day-date-row{display:flex; align-items:center; gap:8px;}
-  .day-date-pick-wrap{position:relative; width:18px; height:18px; flex:none; background:rgba(255,255,255,.1); border-radius:6px;}
-  .day-date-pick{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    opacity:.9; pointer-events:none;
-  }
-  .day-date-pick svg{width:13px; height:13px; display:block;}
-  .day-date-native{
-    position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none;
-    padding:0; margin:0; cursor:pointer;
-  }
-  .day-date-view{
-    display:block; font-family:'Space Mono',monospace; font-size:11.5px;
-    letter-spacing:.06em; color:rgba(255,255,255,.92);
-  }
+  .day-date::placeholder{color:inherit; opacity:.75;}
+  .day-date-pick-wrap{position:relative; width:34px; height:40px; flex:none; margin-left:-6px;}
+  .day-date-pick{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;}
+  .day-date-pick svg{width:19px; height:19px; display:block;}
+  .day-date-native{position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none; padding:0; margin:0; cursor:pointer;}
   .day-label{
-    display:block; width:100%; border:none; background:transparent; font-size:15px;
-    font-weight:700; color:#fff; padding:1px 0; border-bottom:1px dashed transparent;
+    display:block; width:100%; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent; font-size:15.5px; padding:3px 0;
   }
-  .day-label:focus{outline:none; border-bottom:1px dashed rgba(255,255,255,.4);}
-  .day-label::placeholder{color:rgba(255,255,255,.5); font-weight:600;}
-  .day-del{
-    flex:none; border:none; background:rgba(255,255,255,.14); color:#fff;
-    width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:12px;
-  }
+  .day-label:focus, .tl-place:focus, .tl-memo:focus{outline:none; border-bottom-color:currentColor;}
+  .day-label::placeholder, .tl-place::placeholder, .tl-memo::placeholder{color:inherit; opacity:.75;}
+  .day-del, .item-del{flex:none; border:none; background:transparent; color:inherit; width:34px; height:40px; cursor:pointer; font-size:13px;}
 
-  .tl{padding:7px 16px 7px;}
-  .tl-item{border-top:1px solid var(--line); padding:7px 0; display:flex; gap:7px;}
-  .tl-item:first-child{border-top-color:transparent;}
+  .tl-item{display:flex; gap:6px; padding-bottom:22px;}
   .tl-content{flex:1; min-width:0;}
-  .tl-row{display:flex; align-items:center; gap:7px;}
-  .tl-time-edit{
-    flex:none; display:flex; align-items:center; gap:2px;
-    border-radius:8px; background:var(--paper-2);
-    padding:4px 6px;
-  }
-  .tl-time-edit select{
-    border:none; background:transparent; font-family:'Space Mono',monospace;
-    font-size:12px; font-weight:700; color:var(--ink); padding:1px 0; appearance:none;
-  }
-  .tl-time-edit select:disabled{opacity:1; -webkit-text-fill-color:var(--ink); color:var(--ink);}
-  .tl-colon{font-family:'Space Mono',monospace; font-size:12px; font-weight:700; color:var(--ink-faint);}
-  .tl-time-view{
-    flex:none; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; color:var(--ink);
-    min-width:44px; background:var(--paper-2); border-radius:8px; padding:4px 8px;
-  }
-  .tl-dot{flex:none; width:6px; height:6px; border-radius:50%; background:var(--red);}
+  .tl-row{display:flex; align-items:flex-start; gap:8px;}
+  .tl-time-edit{flex:none; display:flex; align-items:center; gap:1px; min-height:36px; border-bottom:1px solid currentColor;}
+  .tl-time-edit select{border:none; background:transparent; font-family:var(--display); font-size:17px; padding:4px 1px; appearance:none; cursor:pointer;}
+  .tl-time-edit select:disabled{opacity:1; color:inherit;}
+  .tl-time-view{flex:none; width:54px; font-family:var(--display); font-size:18px; line-height:28px;}
   .tl-place{
-    flex:1; min-width:0; border:none; border-bottom:1px dashed transparent;
-    background:transparent; font-size:14px; font-weight:700; padding:3px 2px;
+    flex:1; min-width:0; border:none; border-bottom:1px solid transparent; border-radius:0;
+    background:transparent; font-family:var(--display); font-size:20px; line-height:28px; padding:0;
   }
-  .tl-place:focus{outline:none; border-bottom:1px dashed var(--ink-faint);}
-  .tl-place::placeholder{color:var(--ink-faint); font-weight:500;}
-  .exp-icon{
-    flex:none; cursor:pointer; border:none; background:transparent; color:var(--gold);
-    padding:3px 2px; display:inline-flex; align-items:center; gap:2px;
-    font-family:'Space Mono',monospace; font-size:12px; font-weight:700;
-  }
-  .exp-icon .exp-coins{width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
-  .exp-icon .exp-cnt{font-size:12px; line-height:1;}
-  .exp-icon.has{color:var(--gold);}
-  .item-del{
-    flex:none; border:none; background:transparent; color:var(--ink-faint);
-    width:22px; height:22px; cursor:pointer; font-size:12px;
-  }
+  body.mode-edit .tl-place{font-size:18px; line-height:30px; padding-top:4px;}
+  .exp-icon{flex:none; cursor:pointer; border:none; background:transparent; color:inherit; min-width:36px; height:32px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; gap:3px; font-size:13px;}
+  .exp-icon .exp-coins{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+  .exp-icon .exp-cnt{line-height:1;}
   .tl-memo{
-    display:block; width:100%; margin-top:2px; border:none; border-bottom:1px dashed transparent; background:transparent;
-    font-size:12.5px; color:var(--ink-soft); padding:1px 0;
-    resize:vertical; min-height:20px;
+    display:block; width:100%; margin-top:4px; border:none; border-bottom:1px solid transparent; border-radius:0; background:transparent;
+    font-size:15px; line-height:1.55; padding:2px 0; resize:none; overflow:hidden; min-height:32px;
   }
-  .tl-memo:focus{outline:none; border-bottom:1px dashed var(--ink-faint);}
-  .tl-memo::placeholder{color:var(--ink-faint);}
-  .tl-memo-view{
-    font-size:12.5px; color:var(--ink-soft);
-    padding:2px 0; margin-top:4px; margin-left:71px; white-space:pre-wrap; word-break:break-word;
-  }
+  .tl-memo-view{color:var(--ink-soft); font-size:15px; line-height:1.55; margin-left:62px; padding-right:8px; white-space:pre-wrap; overflow-wrap:anywhere;}
   .tl-memo-view:empty{display:none;}
-  .tl-memo-view a{color:var(--teal); text-decoration:underline; word-break:break-all;}
-
-  .add-item{
-    width:calc(100% - 32px); margin:8px 16px 14px; padding:8px; border-radius:10px;
-    border:1px dashed var(--line); background:transparent; color:var(--ink-soft);
-    font-size:12.5px; font-weight:600; cursor:pointer;
-  }
+  .tl-memo-view a{color:inherit; text-underline-offset:3px; word-break:break-all;}
+  .day-foot{padding-bottom:18px;}
+  .add-item{min-height:44px; padding:0; border:none; background:transparent; color:inherit; font-size:15px; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
+  .sched-end{padding:14px 26px 0;}
   .add-day{
-    display:block; width:100%; margin:6px 0 22px; padding:12px;
-    border-radius:14px; border:1px dashed var(--teal); background:var(--card);
-    color:var(--teal); font-size:13.5px; font-weight:700; cursor:pointer;
+    display:block; width:100%; margin:6px 0 18px; min-height:50px; border-radius:25px; border:none;
+    background:var(--glow); color:var(--on-glow); font-size:15.5px; font-weight:500; cursor:pointer;
   }
 
   /* ---------- SECTIONS (notes / expense) ---------- */
-  .section-block{padding-top:18px; padding-bottom:24px;}
-  .section-title{
-    font-family:'Fraunces',serif; font-size:17px; font-weight:700; margin-bottom:10px;
-  }
-  .note-card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:10px 12px; margin-bottom:10px;
-  }
+  .section-block{padding:22px 24px 30px;}
+  .section-title{font-family:var(--display); font-size:27px; line-height:1.3; margin-bottom:12px;}
+  .note-card{background:var(--card); border-radius:16px; padding:14px 16px; margin-bottom:12px;}
   .note-row{display:flex; align-items:center; gap:8px;}
   .note-title{
-    flex:1; min-width:0; border:none; background:transparent; font-size:14px; font-weight:700;
-    border-bottom:1px dashed transparent; padding:4px 0;
+    flex:1; min-width:0; border:none; background:transparent; font-family:var(--display); font-size:19px;
+    border-bottom:1px solid transparent; border-radius:0; padding:4px 0;
   }
-  .note-title:focus{outline:none; border-bottom:1px dashed var(--ink-faint);}
-  .note-title::placeholder{color:var(--ink-faint); font-weight:500;}
-  .note-card .item-del{width:26px; height:26px; font-size:15px; display:flex; align-items:center; justify-content:center;}
+  .note-title:focus{outline:none; border-bottom-color:var(--ink-faint);}
+  .note-title::placeholder{color:var(--ink-faint);}
+  .note-card .item-del{width:30px; height:34px; font-size:14px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);}
   .note-content{
-    width:100%; margin-top:4px; border:none; background:var(--paper-2);
-    border-radius:8px; font-size:12.5px; padding:8px; resize:none; min-height:44px;
-    overflow:hidden;
+    width:100%; margin-top:4px; border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent;
+    font-size:15px; line-height:1.6; padding:4px 0 8px; resize:none; min-height:44px; overflow:hidden;
   }
+  .note-content:focus{outline:none; border-bottom-color:var(--ink-faint);}
   .note-content::placeholder{color:var(--ink-faint);}
-  .note-content-view{
-    width:100%; margin-top:4px; background:var(--paper-2); border-radius:8px;
-    font-size:12.5px; color:var(--ink-soft); padding:8px; white-space:pre-wrap; word-break:break-word;
-  }
+  .note-content-view{width:100%; margin-top:2px; font-size:15px; line-height:1.6; color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere;}
   .note-content-view:empty{display:none;}
   .note-content-view a{color:var(--teal); text-decoration:underline; word-break:break-all;}
   /* ---- 멤버 활동 기록 ---- */
   .member-log-section{margin-top:18px;}
-  .member-log-title{font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:6px;}
+  .member-log-title{font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-bottom:6px;}
   .member-log-row{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
-    font-size:12.5px; color:var(--ink-soft); padding:6px 10px;
-    background:var(--paper-2); border-radius:8px; margin-bottom:4px;
+    font-size:14px; color:var(--ink-soft); padding:6px 10px;
+    border-bottom:1px solid var(--line);
   }
   .member-log-del{
     flex:0 0 auto; width:20px; height:20px; display:flex; align-items:center; justify-content:center;
-    background:transparent; border:none; color:var(--ink-faint); font-size:12px; cursor:pointer;
+    background:transparent; border:none; color:var(--ink-faint); font-size:13.5px; cursor:pointer;
   }
   /* ---- 메모 체크리스트 모드 ---- */
   .note-actions{display:flex; align-items:center; gap:16px; margin-top:8px;}
   .chk-add, .note-mode-switch{
     display:inline-flex; align-items:center; gap:5px; line-height:1.4;
     background:transparent; border:none; cursor:pointer; padding:4px 2px;
-    font-size:12px; font-weight:600;
+    font-size:13.5px; font-weight:600;
   }
   .chk-add{color:var(--teal);}
   .note-mode-switch{color:var(--ink-soft);}
@@ -352,121 +258,107 @@
   .chk-list{margin-top:6px; display:flex; flex-direction:column; gap:2px;}
   .chk-row{display:flex; align-items:flex-start; gap:8px; padding:5px 0;}
   .chk-box{
-    flex:none; width:18px; height:18px; margin-top:1px; border:2px solid var(--ink-faint);
-    border-radius:5px; background:var(--card); cursor:pointer; appearance:none; -webkit-appearance:none;
+    flex:none; width:18px; height:18px; margin-top:1px; border:1.5px solid var(--ink-faint);
+    border-radius:6px; background:var(--card); cursor:pointer; appearance:none; -webkit-appearance:none;
     display:inline-flex; align-items:center; justify-content:center;
   }
-  .chk-box:checked{background:var(--teal); border-color:var(--teal);}
-  .chk-box:checked::after{content:"✓"; color:#fff; font-size:12px; line-height:1;}
+  /* 체크 표시는 그림으로 — 입력 칸의 ::after 글자는 PDF 도구(html2canvas)가 읽다가 멈춘다 */
+  .chk-box:checked, .chk-box.on{background:var(--teal) center/100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500'/%3E%3C/svg%3E"); border-color:var(--teal);}
+  :root[data-theme="d"] .chk-box:checked, :root[data-theme="d"] .chk-box.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2316213a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500'/%3E%3C/svg%3E");}
   .chk-text{
-    flex:1; border:none; background:transparent; font-size:12.5px; color:var(--ink);
-    padding:1px 0; border-bottom:1px dashed transparent;
+    flex:1; border:none; background:transparent; font-size:14px; color:var(--ink);
+    padding:1px 0; border-bottom:1px solid transparent; border-radius:0;
   }
-  .chk-text:focus{outline:none; border-bottom:1px dashed var(--ink-faint);}
+  .chk-text:focus{outline:none; border-bottom:1px solid var(--ink-faint);}
   .chk-text::placeholder{color:var(--ink-faint);}
   .chk-text-view{
-    flex:1; font-size:12.5px; color:var(--ink-soft); padding:1px 0; word-break:break-word; white-space:pre-wrap;
+    flex:1; font-size:14px; color:var(--ink-soft); padding:1px 0; word-break:break-word; white-space:pre-wrap;
   }
   .chk-row.done .chk-text-view, .chk-row.done .chk-text{color:var(--ink-faint); text-decoration:line-through;}
   .chk-del{flex:none; width:26px; height:26px; padding:0; border:none; background:transparent; color:var(--ink-faint); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   .note-done-head{
     margin-top:8px; display:flex; align-items:center; gap:6px; cursor:pointer;
-    font-size:11.5px; font-weight:600; color:var(--ink-faint); user-select:none;
+    font-size:13px; font-weight:600; color:var(--ink-faint); user-select:none;
   }
   .note-done-head .chev{transition:transform var(--dur-s) var(--ease); font-size:9px;}
   .note-done-head.collapsed .chev{transform:rotate(-90deg);}
   .note-done-list{display:flex; flex-direction:column; gap:2px; margin-top:2px;}
   .note-done-head.collapsed + .note-done-list{display:none;}
   .add-block{
-    width:100%; padding:10px; border-radius:12px; border:1px dashed var(--line);
-    background:transparent; color:var(--ink-soft); font-size:13px; font-weight:600; cursor:pointer;
+    min-height:44px; padding:0; border:none; background:transparent; color:var(--teal); font-size:15.5px; font-weight:500;
+    text-decoration:underline; text-underline-offset:5px; cursor:pointer;
   }
 
   .links-grid{
     display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
     gap:10px; margin-bottom:10px;
   }
-  .link-edit{
-    display:flex; flex-direction:column; gap:6px; background:var(--card);
-    border:1px solid var(--line); border-radius:14px; padding:10px 12px;
-  }
-  .link-edit input{
-    border:none; background:var(--paper-2); border-radius:8px;
-    padding:8px 9px; font-size:12.5px;
-  }
+  .link-edit{display:flex; flex-direction:column; gap:6px; background:var(--card); border-radius:16px; padding:12px 16px;}
+  .link-edit input{border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:8px 0; font-size:15px;}
   .link-edit input::placeholder{color:var(--ink-faint);}
   .link-edit .item-del{align-self:flex-end;}
   .link-btn{
-    display:block; background:var(--paper-2); border:1px solid var(--line);
-    border-radius:12px; padding:14px; font-size:13.5px; font-weight:700;
-    color:var(--ink); text-decoration:none; text-align:center;
+    display:block; background:var(--card); border-radius:16px; padding:16px; font-size:15.5px; font-weight:500;
+    color:var(--ink); text-decoration:none; text-align:center; overflow-wrap:anywhere;
   }
-  .link-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .link-btn:hover{color:var(--teal);}
 
-  .exp-summary{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
-  .sum-card{
-    background:var(--fill-strong); color:#fff; border-radius:12px; padding:10px 16px; min-width:90px;
-  }
-  .sum-cur{font-size:10.5px; opacity:.7; font-family:'Space Mono',monospace;}
-  .sum-amt{font-family:'Space Mono',monospace; font-size:17px; font-weight:700;}
-  .empty-hint{font-size:12.5px; color:var(--ink-faint);}
-  .empty-hint-sm{font-size:11.5px; color:var(--ink-faint); padding:6px 0;}
-  .exp-row{
-    background:var(--card); border:1px solid var(--line); border-radius:12px;
-    padding:10px 12px; margin-bottom:8px;
-  }
-  .exp-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
-  .exp-meta{font-size:11px; color:var(--ink-faint);}
-  .exp-detail{display:flex; justify-content:space-between; align-items:baseline; font-size:14px; font-weight:600;}
-  .exp-amt{font-family:'Space Mono',monospace; font-size:15px; font-weight:700; color:var(--ink);}
-  .exp-note{font-size:11.5px; color:var(--ink-soft); margin-top:4px;}
-  .exp-actions{display:flex; gap:6px;}
+  .exp-summary{display:flex; gap:6px 28px; flex-wrap:wrap; margin-bottom:16px;}
+  .sum-card{min-width:90px;}
+  .sum-cur{font-size:14px; color:var(--ink-soft);}
+  .sum-amt{font-family:var(--display); font-size:32px; line-height:1.25;}
+  .empty-hint{font-size:15px; color:var(--ink-soft);}
+  .empty-hint-sm{font-size:14px; color:var(--ink-soft); padding:6px 0;}
+  .exp-row{border-top:1px solid var(--line); padding:12px 0;}
+  .exp-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;}
+  .exp-meta{font-size:13.5px; color:var(--ink-faint);}
+  .exp-detail{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:16.5px;}
+  .exp-amt{font-family:var(--display); font-size:19px; color:var(--ink); white-space:nowrap;}
+  .exp-note{font-size:13px; color:var(--ink-soft); margin-top:4px;}
+  .exp-actions{display:flex; gap:16px;}
   .exp-del, .exp-edit{
-    border:1px solid var(--line); background:var(--paper-2); border-radius:999px;
-    padding:3px 10px; color:var(--ink-faint); font-size:10.5px; cursor:pointer;
+    border:none; background:transparent; min-height:36px; padding:0; color:var(--ink-faint); font-size:14px;
+    text-decoration:underline; text-underline-offset:4px; cursor:pointer;
   }
-  .exp-edit{border-color:var(--teal); color:var(--teal); background:var(--card);}
+  .exp-edit{color:var(--teal);}
 
   /* ---------- FOOTER ---------- */
-  footer{padding:24px 16px 40px; text-align:center;}
-  .foot-btns{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;}
+  footer{padding:20px 24px 28px; text-align:center;}
+  .foot-btns{display:flex; gap:6px 26px; flex-wrap:wrap; justify-content:center; margin-bottom:8px;}
   .foot-btns button{
-    border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-    border-radius:999px; padding:8px 14px; font-size:12px; cursor:pointer;
+    border:none; background:transparent; color:inherit; min-height:44px; padding:0; font-size:15.5px;
+    text-decoration:underline; text-underline-offset:5px; cursor:pointer;
   }
-  .foot-note{font-size:10.5px; color:var(--ink-faint);}
+  .foot-note{font-size:13px; line-height:1.6; opacity:.85;}
 
   /* ---------- MODAL ---------- */
   .modal-overlay{
-    position:fixed; inset:0; background:rgba(27,35,64,.45); z-index:100;
+    position:fixed; inset:0; background:rgba(12,18,34,.5); z-index:100;
     display:none; align-items:flex-end; justify-content:center;
   }
   .modal-sheet{
     width:100%; max-width:640px; background:var(--card); border-radius:20px 20px 0 0;
     padding:18px 18px 22px; max-height:80vh; overflow-y:auto;
-    border:1px solid var(--line);
   }
-  .modal-context{font-size:12.5px; color:var(--ink-faint); margin-bottom:8px; font-weight:600;}
+  .modal-context{font-size:14px; color:var(--ink-faint); margin-bottom:8px; font-weight:600;}
   .modal-entries{margin-bottom:10px;}
   .me-row{
     display:flex; justify-content:space-between; align-items:center;
-    font-size:12.5px; padding:6px 0; border-bottom:1px solid var(--line);
+    font-size:14px; padding:6px 0; border-bottom:1px solid var(--line);
   }
   .me-actions{display:flex; gap:10px;}
   .me-row button{border:none; background:transparent; color:var(--ink-faint); cursor:pointer; padding:4px 4px;}
   .me-row .me-actions button[data-action="delete-expense"]{font-size:16px;}
   .modal-form input, .modal-form select{
-    width:100%; border:1px solid var(--line); border-radius:10px;
-    padding:9px 10px; font-size:13.5px; margin-bottom:8px; background:var(--paper-2);
+    width:100%; min-height:44px; border:none; border-bottom:1px solid var(--line); border-radius:0;
+    padding:9px 0; font-size:16px; margin-bottom:8px; background:transparent; color:var(--ink);
   }
   .modal-row2{display:flex; gap:8px;}
   .modal-row2 select{flex:none; width:132px;}
   .modal-row2 input{flex:1;}
   .modal-actions{display:flex; gap:8px; margin-top:4px;}
-  .btn-ghost, .btn-solid{
-    flex:1; padding:11px; border-radius:12px; font-size:13.5px; font-weight:700; cursor:pointer;
-  }
-  .btn-ghost{border:1px solid var(--line); background:var(--card); color:var(--ink-soft);}
+  .btn-ghost, .btn-solid{flex:1; min-height:46px; padding:0 14px; border-radius:23px; font-size:15.5px; font-weight:500; cursor:pointer;}
+  .btn-ghost{border:none; background:var(--paper-2); color:var(--ink);}
   .btn-solid{border:none; background:var(--fill-strong); color:#fff;}
 
   /* ---------- STAGE SYSTEM (draft / live / final) ---------- */
@@ -482,8 +374,10 @@
     opacity:1; -webkit-text-fill-color:var(--ink); color:var(--ink);
     background:transparent; border:none !important; cursor:default; resize:none;
   }
-  body:not(.mode-edit) .day-date:disabled{color:rgba(255,255,255,.92) !important; -webkit-text-fill-color:rgba(255,255,255,.92) !important;}
-  body:not(.mode-edit) .day-label:disabled{color:#fff !important; -webkit-text-fill-color:#fff !important; font-weight:700 !important;}
+  body:not(.mode-edit) #daysContainer input:disabled, body:not(.mode-edit) .h-title:disabled{color:inherit; -webkit-text-fill-color:currentColor;}
+  body:not(.mode-edit) .day-label:placeholder-shown, body:not(.mode-edit) .exp-icon:not(.has), body:not(.mode-edit) .day-date-view:empty{display:none;}
+  body:not(.mode-edit) .tl-place::placeholder{color:transparent; -webkit-text-fill-color:transparent;}
+  body:not(.mode-edit) .day-head:has(.day-date-view:empty) .day-index{font-family:var(--display); font-size:25px;}
 
   .foot-view{display:none;}
   body.mode-view .foot-view{display:flex;}
@@ -492,7 +386,7 @@
   @media print{
     nav.tabs, footer, .modal-overlay, .add-item, .add-day{display:none !important;}
     body{padding-bottom:0; background:#fff;}
-    .day-card{break-inside:avoid; border:1px solid #ccc; margin:10px 0;}
+    .day-card{break-inside:avoid;}
     .note-card, .exp-row{break-inside:avoid;}
     a.tab{display:none;}
   }
@@ -502,82 +396,62 @@
   section[data-screen][hidden]{display:none !important;}
   .v2-wrap{max-width:640px; margin:0 auto; padding:0 16px;}
 
-  /* ===== V2 LANDING (로그아웃 표지 — 테마 무관 고정 브랜드) ===== */
-  section[data-screen="landing"]{ background:linear-gradient(160deg,#0F1C3E 0%,#123E5E 55%,#0C4F4A 100%); }
-  body:has(section[data-screen="landing"]:not([hidden])){ padding-bottom:0; }
+  /* ===== V2 LANDING (로그아웃 표지 — 테마 무관 고정) ===== */
+  section[data-screen="landing"]{position:relative; background:#22304c; color:#fff; overflow:hidden;}
+  body:has(section[data-screen="landing"]:not([hidden])){padding-bottom:0;}
+  .land-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%;}
+  .land-veil{position:absolute; inset:0; background:linear-gradient(rgba(16,26,44,.42),rgba(16,26,44,.05) 34%,rgba(14,23,40,.62) 58%,rgba(12,20,36,.93));}
   .landing{
-    min-height:100vh; min-height:100dvh; text-align:center;
-    padding:calc(env(safe-area-inset-top,0px) + 20px) 22px calc(env(safe-area-inset-bottom,0px) + 20px);
-    display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
+    position:relative; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+    padding:calc(env(safe-area-inset-top,0px) + 56px) 28px calc(env(safe-area-inset-bottom,0px) + 22px);
   }
-  .landing-icon{width:80px; height:80px; border-radius:21px; border:1px solid rgba(255,255,255,.14);}
-  .landing-title{font-family:'Fraunces',serif; font-size:28px; font-weight:700; color:#fff; margin:22px 0 7px; letter-spacing:.2px;}
-  .landing-sub{font-size:12.5px; color:rgba(255,255,255,.72); margin:0;}
-  .landing-feats{list-style:none; padding:0; margin:0 auto; width:auto; text-align:left;}
-  .landing-feats li{
-    display:flex; align-items:center; gap:11px; font-size:12.5px;
-    color:rgba(255,255,255,.9); padding:10px 0;
-  }
-  .landing-feats li svg{width:16px; height:16px; flex:none; stroke:#6FE0D0; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
-  .landing-login{border:none; background:#fff; color:#0F1C3E; border-radius:999px; padding:14px 28px; font-size:14px; font-weight:700; cursor:pointer;}
-  .landing-guide-link{
-    display:inline-block; margin-top:14px; padding:10px 22px;
-    border:1px solid rgba(255,255,255,.45); border-radius:999px;
-    color:#fff; font-size:13px; font-weight:600; text-decoration:none;
-    transition:background var(--dur-m) var(--ease), border-color var(--dur-m) var(--ease);
-  }
-  .landing-guide-link:hover{ background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.75); }
-  .landing-consent{font-size:10.5px; color:rgba(255,255,255,.5); margin:14px 0 0; line-height:1.65; max-width:300px;}
-  .landing-consent a{color:rgba(255,255,255,.74); text-decoration:underline; cursor:pointer;}
-  .landing-foot{margin-top:20px; font-size:10.5px; color:rgba(255,255,255,.4);}
-  .landing-foot a{color:rgba(255,255,255,.55); text-decoration:underline; margin:0 4px; cursor:pointer;}
-  .landing-copy{margin-top:0; font-size:10px; color:rgba(255,255,255,.38);}
+  .landing-title{font-family:var(--display); font-size:clamp(36px,11.4vw,48px); line-height:1.12; margin:0 0 10px;}
+  .landing-sub{font-size:16px; margin:0;}
+  .landing-feats{list-style:none; padding:0; margin:0 0 20px;}
+  .landing-feats li{font-size:15px; padding:9px 0; border-top:1px solid rgba(255,255,255,.28);}
+  .landing-feats li:first-child{border-top:none;}
+  .landing-login{width:100%; min-height:50px; border:none; background:#ffdcbd; color:#22304c; border-radius:25px; font-size:16px; font-weight:500; cursor:pointer;}
+  .landing-guide-link{display:block; margin-top:4px; line-height:44px; color:#fff; font-size:15px; text-align:center; text-underline-offset:5px;}
+  .landing-consent{font-size:13px; color:rgba(255,255,255,.82); margin:6px 0 0; line-height:1.6; text-align:center;}
+  .landing-consent a{color:#fff; text-underline-offset:3px; cursor:pointer;}
+  .landing-foot{margin-top:10px; font-size:12.5px; color:rgba(255,255,255,.72); text-align:center;}
 
-  /* ===== V2 MYPAGE ===== */
-  .mp{padding-top:16px; min-height:100vh;}
-  .mp-top{display:flex; align-items:center; gap:9px; padding-bottom:11px; border-bottom:1px solid var(--line);}
-  .mp-avatar{width:30px; height:30px; border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex:none;}
-  .mp-avatar.emoji{background:var(--paper-2);}
-  .mp-name{font-size:13.5px; font-weight:700; color:var(--ink);}
-  .mp-banner{ display:flex; flex-direction:column; align-items:center; gap:2px;
-    background:var(--banner-bg); color:var(--banner-fg);
-    border-radius:12px; padding:12px 14px; margin:12px 0 2px; }
-  .mp-banner .mpb-line{ display:flex; align-items:center; gap:7px; }
-  .mp-banner .mpb-plane{ color:#DE9A34; }
-  .mp-banner .mpb-word{ font-family:'Fraunces',serif; font-size:15px; font-weight:600; letter-spacing:.01em; }
-  .mp-banner .mpb-tag{ font-size:10.5px; opacity:.85; }
-  .mp-h{font-family:'Fraunces',serif; font-size:20px; font-weight:700; color:var(--ink); margin:14px 0 3px;}
-  .mp-count{font-size:11.5px; color:var(--ink-faint); margin-bottom:12px;}
-  .mp-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 12px 12px 40px; margin-bottom:9px; position:relative; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition:transform var(--dur-m) var(--ease), box-shadow var(--dur-m) var(--ease), opacity var(--dur-m) var(--ease);}
-  .mp-card:active{transform:scale(.97);}
-  .mp-card .mp-title{font-size:14px; font-weight:700; color:var(--ink);}
-  .mp-card .mp-dates{font-family:'Space Mono',monospace; font-size:12px; color:var(--ink-soft); font-weight:500; margin-top:3px;}
-  .mp-card .mp-arrows{position:absolute; left:8px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:2px;}
-  .mp-card .mp-arrows button{border:none; background:transparent; color:var(--ink-faint); font-size:11px; line-height:1; cursor:pointer; padding:2px;}
+  /* ===== V2 MYPAGE (여행 칸) ===== */
+  .mp{padding-top:calc(env(safe-area-inset-top,0px) + 22px); padding-bottom:28px; min-height:100vh;}
+  .v2-wrap{padding-left:24px; padding-right:24px;}
+  .mp-avatar{border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
+  .mp-name{font-size:14px; color:var(--ink-soft); margin:0;}
+  .mp-count{font-size:14px; color:var(--ink-faint); margin:4px 0 14px;}
+  .mp-card{border-top:1px solid var(--line); padding:15px 40px 15px 34px; position:relative; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition:transform var(--dur-m) var(--ease), opacity var(--dur-m) var(--ease);}
+  .mp-card:active{transform:scale(.985);}
+  .mp-card .mp-title{font-family:var(--display); font-size:21px; line-height:1.35; color:var(--ink); overflow-wrap:anywhere;}
+  .mp-card .mp-dates{font-size:14.5px; color:var(--ink-soft); margin-top:2px;}
+  .mp-card .mp-arrows{position:absolute; left:-6px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column;}
+  .mp-card .mp-arrows button{border:none; background:transparent; color:var(--ink-faint); font-size:12px; line-height:1; cursor:pointer; padding:7px 8px;}
   .mp-card .mp-arrows button:disabled{opacity:.25; cursor:default;}
-  .mp-card .mp-del{position:absolute; top:6px; right:6px; width:26px; height:26px; border:none; background:transparent; color:#C9CBD8; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .mp-card .mp-del{position:absolute; top:10px; right:-8px; width:38px; height:40px; border:none; background:transparent; color:var(--ink-faint); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   /* 일정 항목/메모/링크 순서 변경 화살표 — 마이페이지 여행 목록의 .mp-arrows 와 같은 패턴 */
   .row-arrows{display:flex; flex-direction:column; justify-content:space-between; gap:3px; flex:none;}
-  .tl-item>.row-arrows{margin-left:-4px; padding:5px 0;}
-  .row-arrows button{border:none; background:transparent; color:var(--ink-faint); font-size:10px; line-height:1; cursor:pointer; padding:2px;}
+  .tl-item>.row-arrows{margin-left:-14px; padding:3px 0; justify-content:flex-start;}
+  .row-arrows button{border:none; background:transparent; color:inherit; font-size:11px; line-height:1; cursor:pointer; padding:5px 4px;}
   .row-arrows button:disabled{opacity:.25; cursor:default;}
 
   /* ---------- TOAST ---------- */
   .mini-toast{
-    position:fixed; left:50%; bottom:26px; transform:translate(-50%,8px);
-    background:var(--ink); color:var(--card); font-size:13px; font-weight:600;
+    position:fixed; left:50%; bottom:86px; transform:translate(-50%,8px);
+    background:var(--ink); color:var(--card); font-size:14.5px; font-weight:600;
     padding:10px 18px; border-radius:999px; box-shadow:0 10px 24px rgba(0,0,0,.22);
     z-index:999; opacity:0; pointer-events:none;
     transition:opacity var(--dur-m) var(--ease), transform var(--dur-m) var(--ease);
   }
   .mini-toast.show{ opacity:1; transform:translate(-50%,0); }
-  .mp-new{width:100%; border:1px dashed var(--teal); background:var(--card); color:var(--teal); border-radius:14px; padding:13px; font-size:13px; font-weight:700; cursor:pointer; margin-top:2px;}
-  .mp-settings-row{margin-top:28px; text-align:center; font-size:12.5px; color:var(--teal); font-weight:600; padding:10px; border-top:1px solid var(--line); cursor:pointer;}
-  .mp-load-error{text-align:center; color:var(--ink-soft); font-size:12.5px; line-height:1.7; padding:24px 8px;}
-  .mp-load-error button{margin-top:12px; width:100%; border:1px dashed var(--teal); background:var(--card); color:var(--teal); border-radius:14px; padding:13px; font-size:13px; font-weight:700; cursor:pointer;}
+  .mp-new{display:block; width:100%; margin-top:16px; min-height:50px; border:none; border-radius:25px; background:var(--glow); color:var(--on-glow); font-size:16px; font-weight:500; cursor:pointer;}
+  #mpList:not(:empty){border-bottom:1px solid var(--line);}
+  .mp-load-error{text-align:center; color:var(--ink-soft); font-size:14px; line-height:1.7; padding:24px 8px;}
+  .mp-load-error button{margin-top:12px; min-height:44px; padding:0 22px; border:none; background:var(--glow); color:var(--on-glow); border-radius:22px; font-size:15px; font-weight:500; cursor:pointer;}
 
   /* ===== V2 MODAL ===== */
-  .v2-modal-overlay{position:fixed; inset:0; background:rgba(27,35,64,.45); z-index:120; display:flex; align-items:center; justify-content:center; padding:24px;}
+  .v2-modal-overlay{position:fixed; inset:0; background:rgba(12,18,34,.5); z-index:120; display:flex; align-items:center; justify-content:center; padding:24px;}
   .v2-modal-overlay[hidden]{display:none;}
   .busy-overlay{
     position:fixed; inset:0; background:rgba(27,35,64,.25); z-index:200;
@@ -587,7 +461,7 @@
   .busy-card{
     background:var(--card); border-radius:16px; padding:20px 26px;
     display:flex; align-items:center; gap:12px; box-shadow:0 18px 44px rgba(27,35,64,.3);
-    font-size:13px; font-weight:600; color:var(--ink);
+    font-size:14.5px; font-weight:600; color:var(--ink);
   }
   .busy-spinner{
     width:20px; height:20px; border-radius:50%; flex:0 0 auto;
@@ -602,89 +476,80 @@
   .busy-card.with-logo{flex-direction:column; gap:20px; padding:24px 30px 20px;}
   .busy-card.with-logo .busy-logo{display:block;}
   .busy-card.with-logo .busy-spinner{display:none;}
-  .v2-modal{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 18px; max-width:340px; width:100%; box-shadow:0 18px 44px rgba(27,35,64,.3); max-height:85vh; display:flex; flex-direction:column;}
-  .v2-modal-body{font-size:13px; color:var(--ink); line-height:1.6; text-align:center; white-space:pre-line; overflow-y:auto;}
+  .v2-modal{background:var(--card); border-radius:22px; padding:20px 18px; max-width:340px; width:100%; box-shadow:0 18px 44px rgba(27,35,64,.3); max-height:85vh; display:flex; flex-direction:column;}
+  .v2-modal-body{font-size:14.5px; color:var(--ink); line-height:1.6; text-align:center; white-space:pre-line; overflow-y:auto;}
   .v2-modal-actions{display:flex; gap:8px; margin-top:16px;}
-  .v2-modal-actions button{flex:1; padding:10px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;}
-  .v2-btn-ghost{border:1px solid var(--line); background:var(--card); color:var(--ink-soft);}
+  .v2-modal-actions button{flex:1; min-height:44px; padding:0 12px; border-radius:22px; font-size:15px; font-weight:500; cursor:pointer;}
+  .v2-btn-ghost{border:none; background:var(--paper-2); color:var(--ink);}
   .v2-btn-solid{border:none; background:var(--fill-strong); color:#fff;}
-  .v2-btn-danger{border:none; background:var(--red); color:#fff;}
-  .invite-copy-btn{width:100%; margin-top:12px; padding:10px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;}
+  .v2-btn-danger{border:none; background:var(--red); color:var(--on-main);}
+  .invite-copy-btn{width:100%; margin-top:12px; min-height:44px; border-radius:22px; font-size:15px; font-weight:500; cursor:pointer;}
   .member-list{margin-top:8px;}
   .member-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line);}
   .member-row:last-child{border-bottom:none;}
-  .member-name{font-size:13px; color:var(--ink); text-align:left;}
+  .member-name{font-size:14.5px; color:var(--ink); text-align:left;}
   .blocked-list{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
-  .blocked-title{font-size:12px; font-weight:700; color:var(--ink-soft); text-align:left;}
+  .blocked-title{font-size:13.5px; font-weight:700; color:var(--ink-soft); text-align:left;}
   .member-kick-btn{
     flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-    border-radius:10px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
+    border-radius:10px; padding:5px 10px; font-size:12.5px; font-weight:700; cursor:pointer;
   }
 
   /* ===== V2 SETTINGS ===== */
-  .set{padding-top:16px; min-height:100vh;}
-  .set-back{border:1px solid var(--teal); background:var(--card); color:var(--teal); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer; margin-bottom:14px;}
-  .set-account{display:flex; align-items:center; gap:12px; padding:4px 2px 18px; border-bottom:1px solid var(--line);}
-  .set-avatar-big{width:52px; height:52px; border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; flex:none;}
-  .set-avatar-big.emoji{background:var(--paper-2);}
-  .set-name{font-size:14px; font-weight:700; color:var(--ink);}
-  .set-email{font-size:11.5px; color:var(--ink-faint); margin-top:2px;}
-  .set-row{display:flex; justify-content:space-between; align-items:center; padding:13px 2px; font-size:12.5px; color:var(--ink-soft); border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none;}
+  .set{padding-top:calc(env(safe-area-inset-top,0px) + 12px); padding-bottom:20px; min-height:100vh;}
+  .set-back{border:none; background:transparent; color:var(--ink); min-height:44px; padding:0; font-size:15.5px; cursor:pointer; margin-bottom:10px;}
+  .set-account{display:flex; align-items:center; gap:14px; padding:4px 0 20px; border-bottom:1px solid var(--line);}
+  .set-avatar-big{width:56px; height:56px; border-radius:50%; background:var(--fill-strong); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex:none;}
+  .set-avatar-big.emoji{background:var(--card);}
+  .set-name{font-family:var(--display); font-size:23px; line-height:1.3; color:var(--ink);}
+  .set-email{font-size:14px; color:var(--ink-faint); overflow-wrap:anywhere;}
+  .set-row{display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:54px; font-size:16px; color:var(--ink); border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none;}
   .set-row.set-disabled{cursor:default; color:var(--ink-faint);}
-  .set-chev{color:#C9CBD8;}
-  .set-soon{font-size:10px; color:#B4B8C8; background:var(--paper-2); padding:2px 7px; border-radius:999px;}
-  .set-row-val{ display:flex; align-items:center; gap:5px; color:var(--ink-faint); font-size:12px; }
-  .theme-card{ border:1px solid var(--line); border-radius:12px; padding:9px; margin-bottom:9px; background:var(--card); cursor:pointer; white-space:normal; text-align:left; }
-  .theme-card.sel{ border:2px solid var(--accent); padding:8px; }
-  .tprev{ position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--tp-line); background:var(--tp-bg); }
-  .tprev-tabs{ display:flex; gap:5px; padding:7px 7px 8px; }
-  .tp-tab{ font-size:10.5px; font-weight:600; border-radius:999px; padding:3px 9px; white-space:nowrap;
-    background:var(--tp-p2); color:var(--tp-soft); border:1px solid var(--tp-line); }
-  .tp-tab.on{ background:var(--tp-acc); color:var(--tp-onacc); border-color:var(--tp-acc); }
-  .tprev-div{ height:3px; background:var(--tp-acc); }
-  .tprev-strip{ height:18px; background:var(--tp-head); }
+  .set-chev{color:var(--ink-faint);}
+  .set-soon{font-size:13px; color:var(--ink-faint);}
+  .set-row-val{display:flex; align-items:center; gap:6px; color:var(--ink-soft); font-size:15px;}
+  .theme-card{border-radius:16px; padding:6px 6px 10px; margin-bottom:6px; cursor:pointer; white-space:normal; text-align:left; box-shadow:inset 0 0 0 1px transparent;}
+  .theme-card.sel{box-shadow:inset 0 0 0 2px var(--teal);}
+  .tprev{position:relative; height:60px; border-radius:12px; overflow:hidden; background:var(--paper-2);}
+  .tprev img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 46.5%;}
   .theme-card.locked .tprev{ opacity:.45; }
   .tprev-lock{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   .tprev-lock span{ display:inline-flex; align-items:center; gap:5px; background:rgba(18,18,22,.82); color:#fff;
-    font-size:11px; font-weight:600; padding:5px 11px; border-radius:999px; }
+    font-size:12.5px; font-weight:600; padding:5px 11px; border-radius:999px; }
   .tprev-lock svg, .tbadge svg, .tck.lock svg{ width:13px; height:13px; stroke:currentColor; fill:none;
     stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .theme-foot{ display:flex; align-items:center; gap:6px; margin-top:8px; }
-  .theme-foot .tnm{ font-size:13px; font-weight:700; color:var(--ink); }
+  .theme-foot{padding:0 8px;}
+  .theme-foot .tnm{ font-family:var(--display); font-size:17px; color:var(--ink); }
   .theme-foot .tfoot-sp{ flex:1; }
   .tbadge{ display:inline-flex; align-items:center; gap:4px; background:#E7B44A; color:#3D2A00;
-    font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; }
-  .theme-card .tck{ width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--on-accent);
-    font-size:12px; display:none; align-items:center; justify-content:center; flex:none; }
+    font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .theme-card .tck{ width:22px; height:22px; border-radius:50%; background:var(--teal); color:var(--on-main);
+    font-size:13.5px; display:none; align-items:center; justify-content:center; flex:none; }
   .theme-card.sel .tck{ display:flex; }
   .theme-card .tck.lock{ display:flex; background:transparent; color:var(--ink-faint); }
   .lang-card{ display:flex; align-items:center; justify-content:space-between; border:1px solid var(--line);
     border-radius:12px; padding:13px 14px; margin-bottom:9px; background:var(--card); cursor:pointer; }
-  .lang-card.sel{ border:2px solid var(--accent); padding:12px 13px; }
-  .lang-card .lang-nm{ font-size:14px; font-weight:700; color:var(--ink); }
-  .lang-card .tck{ width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--on-accent);
-    font-size:12px; display:none; align-items:center; justify-content:center; flex:none; }
+  .lang-card.sel{ border:2px solid var(--teal); padding:12px 13px; }
+  .lang-card .lang-nm{ font-size:15.5px; font-weight:700; color:var(--ink); }
+  .lang-card .tck{ width:22px; height:22px; border-radius:50%; background:var(--teal); color:var(--on-main);
+    font-size:13.5px; display:none; align-items:center; justify-content:center; flex:none; }
   .lang-card.sel .tck{ display:flex; }
-  .tprev-a{ --tp-bg:#F1F6F4; --tp-p2:#E1EDE9; --tp-line:#CEDFD9; --tp-soft:#47635E; --tp-acc:#1C7A6F; --tp-onacc:#FFFFFF; --tp-head:linear-gradient(115deg,#123F39 0%,#1C7A6F 100%); }
-  .tprev-b{ --tp-bg:#F4F3F1; --tp-p2:#E9E7E3; --tp-line:#DAD8D3; --tp-soft:#55585C; --tp-acc:#565C64; --tp-onacc:#FFFFFF; --tp-head:linear-gradient(115deg,#1E2124 0%,#3C4147 100%); }
-  .tprev-c{ --tp-bg:#F2F4F9; --tp-p2:#E6EAF4; --tp-line:#D6DCEA; --tp-soft:#4A5178; --tp-acc:#35528F; --tp-onacc:#FFFFFF; --tp-head:linear-gradient(115deg,#1B2340 0%,#33406E 100%); }
-  .tprev-d{ --tp-bg:#0C1524; --tp-p2:#182335; --tp-line:#29374D; --tp-soft:#9FB2BE; --tp-acc:#33D6C0; --tp-onacc:#0C1524; --tp-head:linear-gradient(125deg,#0F1C3E 0%,#123E5E 52%,#0C4F4A 100%); }
-  .tprev-e{ --tp-bg:#FEF3EC; --tp-p2:#FBE3D5; --tp-line:#F1D2C0; --tp-soft:#8A5560; --tp-acc:#E8663E; --tp-onacc:#FFFFFF; --tp-head:linear-gradient(120deg,#E8663E 0%,#EF8A3C 55%,#E8A54A 100%); }
-  .set-logout{margin-top:92px; width:100%; border:1px solid var(--line); background:var(--card); color:var(--red); border-radius:999px; padding:12px; font-size:12.5px; font-weight:700; cursor:pointer;}
-  .set-delete{display:block; margin:14px auto 0; border:none; background:none; color:var(--ink-faint); font-size:11.5px; text-decoration:underline; cursor:pointer; padding:4px 8px;}
-  .acct-del-list{margin:8px 0 10px; padding-left:18px; font-size:12px; line-height:1.65; color:var(--ink-soft);}
+  .set-logout{display:block; margin:44px auto 0; min-height:44px; border:none; background:transparent; color:var(--red); padding:0 8px; font-size:15.5px; font-weight:500; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
+  .set-delete{display:block; margin:14px auto 0; border:none; background:none; color:var(--ink-faint); font-size:13px; text-decoration:underline; cursor:pointer; padding:4px 8px;}
+  .acct-del-list{margin:8px 0 10px; padding-left:18px; font-size:13.5px; line-height:1.65; color:var(--ink-soft);}
   .acct-del-list li{margin:2px 0;}
-  .acct-del-check{display:flex; gap:8px; align-items:flex-start; font-size:12px; color:var(--ink); margin-top:6px; cursor:pointer;}
-  .acct-del-go{border:none; background:var(--red); color:#fff; border-radius:999px; padding:8px 16px; font-size:12.5px; font-weight:700; cursor:pointer;}
+  .acct-del-check{display:flex; gap:8px; align-items:flex-start; font-size:13.5px; color:var(--ink); margin-top:6px; cursor:pointer;}
+  .acct-del-go{border:none; background:var(--red); color:var(--on-main); border-radius:22px; padding:0 16px; font-size:14px; font-weight:700; cursor:pointer;}
   .acct-del-go:disabled{opacity:.4; cursor:not-allowed;}
-  .set-legal{text-align:center; margin-top:16px; font-size:11.5px; color:var(--ink-faint);}
+  .set-legal{text-align:center; margin-top:16px; font-size:13px; color:var(--ink-faint);}
   .set-legal a{color:var(--ink-soft); text-decoration:underline; margin:0 5px; cursor:pointer;}
-  .set-legal-copy{margin-top:7px; font-size:10px; color:var(--ink-faint);}
+  .set-legal-copy{margin-top:7px; font-size:12px; color:var(--ink-faint);}
   /* 아바타 팝업 그리드 */
   .av-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px 8px; margin:6px 0 4px;}
   .av-cell{width:100%; aspect-ratio:1; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:22px; cursor:pointer;}
   .av-cell.sel{box-shadow:inset 0 0 0 2px var(--card), inset 0 0 0 4.5px var(--teal);}
-  .av-reset{font-size:10.5px; color:var(--ink-faint); text-decoration:underline; background:none; border:none; cursor:pointer;}
+  .av-reset{font-size:12px; color:var(--ink-faint); text-decoration:underline; background:none; border:none; cursor:pointer;}
 
   /* ===== EDITOR TABS ===== */
   /* 일차 레일 — 스크롤 중에만 뜨는 반투명 플로팅 인디케이터 (레이아웃 차지 X) */
@@ -703,53 +568,37 @@
   .rail-node{position:relative; display:flex; align-items:center; justify-content:center; width:20px; height:24px; flex:none; padding:0; border:none; background:none; cursor:pointer;}
   .rail-dot{width:8px; height:8px; border-radius:50%; background:var(--ink-faint); opacity:.5; transition:transform var(--dur-s) var(--ease), opacity var(--dur-s) var(--ease), background var(--dur-s) var(--ease);}
   .rail-node.active .rail-dot{background:var(--teal); opacity:1; transform:scale(1.6);}
-  .rail-lbl{position:absolute; right:24px; top:50%; white-space:nowrap; font-family:'Space Mono',monospace; font-size:10px; font-weight:700; color:var(--teal); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:2px 8px; box-shadow:0 2px 8px rgba(0,0,0,.16); opacity:0; transform:translateY(-50%); transition:opacity var(--dur-s) var(--ease); pointer-events:none;}
+  .rail-lbl{position:absolute; right:24px; top:50%; white-space:nowrap;  font-size:12px; font-weight:700; color:var(--teal); background:var(--card); border-radius:999px; padding:2px 8px; opacity:0; transform:translateY(-50%); transition:opacity var(--dur-s) var(--ease); pointer-events:none;}
   .day-rail.scrolling .rail-node.active .rail-lbl{opacity:1;}
   .sched-tail{height:40vh;}   /* JS(fitSchedTail)가 실제 필요한 높이로 덮어씀; 이건 폴백 */
-  .day-card{scroll-margin-top:112px;}   /* sticky 툴바(약 104) + 여유 8 — scrollIntoView 오프셋 */
+  .day-card{scroll-margin-top:var(--nav-h,100px);}   /* 위쪽 띠 높이만큼 — navOffset() 이 잰다 */
   [id^="editView-"][hidden]{display:none !important;}
-  .mat-group-title{font-size:11px; font-weight:700; color:var(--ink-faint); letter-spacing:.03em; margin:16px 2px 8px; text-transform:uppercase;}
+  .mat-group-title{font-size:15px; color:var(--ink-soft); margin:22px 0 8px;}
   .mat-group-title:first-of-type{margin-top:6px;}
   #editView-materials .add-block{margin-top:2px;}
   /* ---------- 즉흥 모드 ---------- */
-  .wing-body{display:flex; flex-direction:column; align-items:center; padding-top:44px; gap:30px;}
-  .wing-title{font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--ink); text-align:center; margin:0; padding:0 20px;}
-  .wing-note{
-    position:relative; width:100%; max-width:340px; background:var(--note-bg); border-radius:6px;
-    padding:20px 18px 28px; box-shadow:0 10px 22px -9px rgba(0,0,0,.4); opacity:0;
-  }
-  .wing-note .q1, .wing-note .q2{
-    position:absolute; font-family:'Fraunces',serif; font-weight:700; font-size:34px; line-height:1;
-    color:var(--gold); opacity:.9;
-  }
-  .wing-note .q1{top:2px; left:10px;}
-  .wing-note .q2{bottom:8px; right:12px; transform:rotate(180deg);}
-  .wing-note p{
-    position:relative; z-index:1; margin:0 6px 0;
-    font-family:'Fraunces',serif; font-weight:500; font-size:13px; color:var(--ink);
-    text-align:center; line-height:1.8em; word-break:keep-all; overflow-wrap:normal;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; text-overflow:ellipsis;
-    background-image:linear-gradient(transparent, transparent calc(1.8em - 1.5px), var(--gold) calc(1.8em - 1.5px));
-    background-size:100% 1.8em; background-repeat:repeat-y; background-position:0 -2px;
-  }
-  @keyframes wingSlideL{from{transform:translateX(-140px) rotate(-4deg); opacity:0;}to{transform:translateX(0) rotate(-1.5deg); opacity:1;}}
-  @keyframes wingSlideR{from{transform:translateX(140px) rotate(4deg); opacity:0;}to{transform:translateX(0) rotate(1.5deg); opacity:1;}}
-  .wing-note.wing-a{animation:wingSlideL 1.1s cubic-bezier(.16,1,.3,1) forwards;}
-  .wing-note.wing-b{animation:wingSlideR 1.1s cubic-bezier(.16,1,.3,1) .2s forwards;}
-  .wing-reroll{align-self:center; font-size:12px; color:var(--ink-soft); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 18px; margin-top:10px; margin-bottom:36px;}
+  .wing-body{display:flex; flex-direction:column; align-items:stretch; padding:30px 26px 34px;}
+  .wing-title{font-family:var(--display); font-size:27px; line-height:1.36; color:var(--ink); margin:0 0 22px; text-wrap:balance;}
+  .wing-note{border-top:1px solid var(--line); padding:20px 0 22px; opacity:0;}
+  .wing-note p{margin:0; font-family:var(--display); font-size:20px; line-height:1.55; color:var(--ink); text-wrap:pretty;}
+  .wing-note{animation:riseIn .7s var(--ease) forwards;}
+  .wing-note.wing-b{animation-delay:.16s; border-bottom:1px solid var(--line);}
+  .wing-acts{display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; margin-top:22px;}
+  .wing-acts .glow-btn:disabled{background:var(--paper-2); color:var(--ink-soft); cursor:default;}
+  .wing-reroll{min-height:44px; border:none; background:transparent; color:var(--teal); font-size:15.5px; padding:0; text-decoration:underline; text-underline-offset:5px; cursor:pointer;}
   /* 이미지 썸네일 그리드 */
   .att-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
-  .att-thumb{position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:var(--card);}
+  .att-thumb{position:relative; border-radius:14px; overflow:hidden; background:var(--card);}
   .att-img-wrap{position:relative; aspect-ratio:1/1; background:var(--fill-strong);}
   .att-thumb .att-img{width:100%; height:100%; object-fit:cover; display:block; cursor:pointer;}
-  .att-thumb .att-del{position:absolute; top:4px; right:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  .att-thumb .att-private-toggle{position:absolute; top:4px; left:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:13px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .att-thumb .att-del{position:absolute; top:4px; right:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:15.5px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .att-thumb .att-private-toggle{position:absolute; top:4px; left:4px; width:28px; height:28px; padding:0; border:none; border-radius:50%; background:rgba(27,35,64,.78); color:#fff; font-size:14.5px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   .att-private-lock{width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:26px; background:var(--fill-strong);}
   /* 보기모드: 캡션은 이미지 위 은은한 오버레이 라벨 */
-  .att-thumb .att-name{position:absolute; left:0; right:0; bottom:0; width:100%; border:none; text-align:center; font-size:9.5px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); background:linear-gradient(transparent,rgba(0,0,0,.78) 60%); padding:16px 5px 4px;}
+  .att-thumb .att-name{position:absolute; left:0; right:0; bottom:0; width:100%; border:none; text-align:center; font-size:11.5px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); background:linear-gradient(transparent,rgba(0,0,0,.78) 60%); padding:16px 5px 4px;}
   .att-thumb .att-name:disabled{-webkit-text-fill-color:#fff; color:#fff; pointer-events:none;}
   /* 수정모드: 캡션은 사진 아래 눈에 띄는 입력칸 */
-  body.mode-edit .att-thumb .att-name{position:static; width:auto; margin:5px; padding:5px 7px; background:var(--card); border:1px solid var(--line); border-radius:6px; color:var(--ink); font-size:11px; text-align:left;}
+  body.mode-edit .att-thumb .att-name{position:static; width:auto; margin:5px; padding:5px 7px; background:var(--card); border:1px solid var(--line); border-radius:6px; color:var(--ink); font-size:12.5px; text-align:left;}
   body.mode-edit .att-thumb .att-name:focus{outline:none; border-color:var(--teal);}
   body.mode-edit .att-thumb .att-name::placeholder{color:var(--ink-faint);}
   #attAddBtn:disabled{opacity:.45; cursor:default;}
@@ -758,10 +607,9 @@
   #attViewer[hidden]{display:none;}
   #attViewer img{max-width:100%; max-height:100%; object-fit:contain; touch-action:pinch-zoom;}
   #attViewerClose{position:absolute; top:14px; right:16px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.25); color:#fff; font-size:15px; cursor:pointer;}
-  .reset-link{ display:block; margin:18px auto 4px; padding:4px 10px; background:none; border:none;
-    font-size:11px; color:var(--ink-faint); text-decoration:underline; cursor:pointer; }
-  body.mode-view nav.tabs{ border-bottom-color:var(--mode-view); }
+  .reset-link{display:block; margin:0 auto; min-height:44px; padding:0 10px; background:none; border:none; font-size:14px; color:inherit; opacity:.85; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
 </style>
+<link href="sky/sky.css" rel="stylesheet">
 </head>
 <body>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ttv2-theme')||'a';}catch(e){document.documentElement.dataset.theme='a';}</script>
@@ -772,18 +620,19 @@
 }catch(e){document.documentElement.lang='en';}</script>
 
 <section data-screen="landing" hidden>
+  <img class="land-bg" src="sky/city/lisbon-dusk.webp" alt="" loading="lazy"><div class="land-veil"></div>
   <div class="v2-wrap landing">
     <div class="landing-brand">
-      <img class="landing-icon" src="icon.png" alt="Travel Template">
       <h1 class="landing-title">Travel Template</h1>
       <p class="landing-sub" data-i18n="landing.tagline">여행의 모든 순간을 한 곳에</p>
     </div>
-    <ul class="landing-feats">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="landing.feat.schedule">날짜별 일정·장소·메모 정리</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg><span data-i18n="landing.feat.expense">여러 화폐로 항목별 지출 기록</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="landing.feat.share">완성한 계획을 PDF·파일로 공유</span></li>
-    </ul>
     <div class="landing-cta">
+      <ul class="landing-feats">
+        <li data-i18n="landing.feat.schedule">날짜별 일정·장소·메모 정리</li>
+        <li data-i18n="landing.feat.expense">여러 화폐로 항목별 지출 기록</li>
+        <li data-i18n="landing.feat.share">완성한 계획을 PDF·파일로 공유</li>
+        <li data-i18n="landing.feat.daily">하루 한 칸씩 채우며 모으는 하늘</li>
+      </ul>
       <button id="landingLoginBtn" class="landing-login" data-action="login" data-i18n="landing.login">Google로 계속하기</button>
       <a class="landing-guide-link" href="guide/" target="_blank" rel="noopener" data-i18n="landing.guideLink">사용 가이드 보기</a>
       <p class="landing-consent"><span data-i18n="landing.consent.pre">계속하면 </span><a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a><span data-i18n="landing.consent.mid"> 및 </span><a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a><span data-i18n="landing.consent.post">에 동의하게 됩니다.</span></p>
@@ -795,20 +644,24 @@
 </section>
 
 <section data-screen="mypage" hidden>
-  <div class="v2-wrap mp">
-    <div class="mp-top" id="mpTop">
-      <span class="mp-avatar" id="mpAvatar">✈</span>
-      <span class="mp-name" id="mpName"></span>
+  <div id="paneHome" class="win">
+    <img id="winBg" class="win-bg" alt=""><div class="win-veil"></div>
+    <div class="win-in">
+      <div class="win-top"><span id="winDate"></span><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar">✈</span></button></div>
+      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><p id="winSay"></p><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button></div>
+      <div class="win-low"><div id="dailyBox"></div><div id="nextTrip"></div></div>
     </div>
-    <div class="mp-banner">
-      <div class="mpb-line"><span class="mpb-plane">✈</span><span class="mpb-word">Travel Template</span></div>
-      <span class="mpb-tag" data-i18n="landing.tagline">여행의 모든 순간을 한 곳에</span>
+  </div>
+  <div id="paneSky" hidden></div>
+  <div id="paneTrips" hidden>
+    <div class="v2-wrap mp">
+      <p class="mp-name" id="mpName"></p>
+      <h1 class="mp-h" data-i18n="mypage.h">내 여행</h1>
+      <div class="mp-count" id="mpCount">0 / 5</div>
+      <div id="mpList"></div>
+      <button class="mp-new" id="mpNewBtn" data-action="new-trip" data-i18n="mypage.newTrip">새 여행 만들기</button>
+      <button class="line-btn" data-action="go-settings" data-i18n="mypage.settingsRow">내 정보 및 옵션</button>
     </div>
-    <h2 class="mp-h" data-i18n="mypage.h">내 여행</h2>
-    <div class="mp-count" id="mpCount">0 / 5</div>
-    <div id="mpList"></div>
-    <button class="mp-new" id="mpNewBtn" data-action="new-trip" data-i18n="mypage.newTrip">＋ 새 여행 만들기</button>
-    <div class="mp-settings-row" id="mpSettingsRow" data-action="go-settings" data-i18n="mypage.settingsRow">⚙ 내 정보 및 옵션</div>
   </div>
 </section>
 
@@ -831,6 +684,9 @@
       <span data-i18n="settings.theme">컬러 테마</span>
       <span class="set-row-val"><span id="setThemeVal"></span> <span class="set-chev">›</span></span>
     </div>
+    <div class="set-row" id="setStickers" data-action="toggle-stickers">
+      <span data-i18n="set.stickers">일정에 붙인 풍경</span><span class="set-row-val" id="setStickersVal"></span>
+    </div>
     <a class="set-row" id="setGuide" href="guide/" target="_blank" rel="noopener">
       <span data-i18n="settings.guide">사용 가이드</span><span class="set-chev">›</span>
     </a>
@@ -850,13 +706,13 @@
 <nav class="tabs">
   <div class="wrap nav-title">
     <div class="nav-left" id="navSync">
-      <button class="sync-btn" id="backToMypage" data-action="back-to-mypage" data-i18n="nav.toMypage">← 마이페이지</button>
+      <button class="sync-btn" id="backToMypage" data-action="back-to-mypage" data-i18n="nav.toMypage">← 내 여행</button>
       <span class="sync-status" id="syncStatus"></span>
     </div>
     <div class="nav-right">
       <div class="mode-seg">
-        <button class="mode-seg-opt" data-mode="view" data-action="set-mode" data-i18n="nav.mode.view">📖 보기</button>
-        <button class="mode-seg-opt" data-mode="edit" data-action="set-mode" data-i18n="nav.mode.edit">✏️ 수정</button>
+        <button class="mode-seg-opt" data-mode="view" data-action="set-mode" data-i18n="nav.mode.view">보기</button>
+        <button class="mode-seg-opt" data-mode="edit" data-action="set-mode" data-i18n="nav.mode.edit">수정</button>
       </div>
     </div>
   </div>
@@ -866,7 +722,7 @@
     <button class="tab" data-action="edit-tab" data-tab="expense" data-i18n="tab.expense">지출</button>
     <button class="tab" data-action="edit-tab" data-tab="materials" data-i18n="tab.materials">자료모음</button>
     <div class="tab-tools">
-    <button id="tripMembersBtn" class="icon-btn" data-action="open-members" aria-label="멤버">👥</button>
+    <button id="tripMembersBtn" class="icon-btn" data-action="open-members" aria-label="멤버"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.500 20c.4-4 2.900-6 6.500-6s6.100 2 6.500 6M15.500 4.800a3.600 3.600 0 0 1 0 6.400M18 14.600c2.100.7 3.300 2.500 3.500 5.400"/></svg></button>
     <button class="icon-btn" id="editorOptBtn" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><svg viewBox="-2 -2 28 28" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="wing-switch" id="wingSwitch" data-action="toggle-winging" role="switch" aria-checked="false" aria-label="즉흥 모드" data-i18n-aria="winging.aria"><div class="knob"></div></div>
     </div>
@@ -883,9 +739,11 @@
   <nav class="day-rail" id="dayRail" aria-label="일차 이동" data-i18n-aria="sched.dayRail.aria"></nav>
   <div class="wrap">
     <div id="daysContainer"></div>
-    <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">＋ 새로운 일차 추가</button>
-    <button class="reset-link edit-only" data-action="reset" data-i18n="sched.reset">초기화</button>
-    <div class="sched-tail" aria-hidden="true"></div>
+    <div class="sched-end">
+      <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">새로운 일차 추가</button>
+      <button class="reset-link edit-only" data-action="reset" data-i18n="sched.reset">초기화</button>
+      <div class="sched-tail" aria-hidden="true"></div>
+    </div>
   </div>
 </div>
 
@@ -925,9 +783,12 @@
 <div id="editView-winging" hidden>
   <section class="wrap wing-body">
     <h2 class="wing-title" data-i18n="winging.title">정해진 길을 잠시 벗어나 볼 시간</h2>
-    <div class="wing-note wing-a"><span class="q1">&ldquo;</span><p id="wingText1"></p><span class="q2">&ldquo;</span></div>
-    <div class="wing-note wing-b"><span class="q1">&ldquo;</span><p id="wingText2"></p><span class="q2">&ldquo;</span></div>
-    <button class="wing-reroll" data-action="reroll-winging" data-i18n="winging.reroll">다시 뽑기</button>
+    <div class="wing-note wing-a"><p id="wingText1"></p></div>
+    <div class="wing-note wing-b"><p id="wingText2"></p></div>
+    <div class="wing-acts">
+      <button class="glow-btn" id="wingDone" data-action="wing-done">미션 하나 해냈어요</button>
+      <button class="wing-reroll" data-action="reroll-winging" data-i18n="winging.reroll">다시 뽑기</button>
+    </div>
   </section>
 </div>
 
@@ -939,10 +800,16 @@
     <button data-action="share" data-i18n="view.share">공유하기</button>
   </div>
   <div class="foot-note" data-i18n="view.autosave">로그인한 계정에 자동 저장됩니다</div>
-  <div class="foot-note"><span data-i18n="view.hint.edit">✏️ [수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.</span><br><span data-i18n="view.hint.view">📖 [보기모드]에서는 조회만 가능합니다.</span></div>
+  <div class="foot-note"><span data-i18n="view.hint.edit">[수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.</span><br><span data-i18n="view.hint.view">[보기모드]에서는 조회만 가능합니다.</span></div>
 </footer>
 
 </section>
+
+<nav class="home-nav" id="homeNav" aria-label="주 메뉴" data-i18n-aria="nav.main.aria"><div>
+  <button data-action="home-tab" data-tab="home" data-i18n="nav.home">창가</button>
+  <button data-action="home-tab" data-tab="sky" data-i18n="nav.sky">모은 하늘</button>
+  <button data-action="home-tab" data-tab="trips" data-i18n="nav.trips">여행</button>
+</div></nav>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-sheet">
@@ -982,6 +849,13 @@
 </div>
 
 <script src="pixelroom-logo.js"></script>
+<script src="sky/cities.js"></script>
+<script src="sky/stories.js"></script>
+<script src="sky/daily.js"></script>
+<script src="sky/winging.js"></script>
+<script src="sky/kuri.js"></script>
+<script src="sky/ad.js"></script>
+<script src="sky/sky.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1004,6 +878,9 @@ function showScreen(name){
   document.querySelectorAll('section[data-screen]').forEach(s => {
     s.hidden = (s.getAttribute('data-screen') !== name);
   });
+  document.body.dataset.screen = name;
+  paintNav();
+  if(name === 'mypage') tickWindow();
 }
 
 /* ===== BUSY OVERLAY =====
@@ -1337,6 +1214,7 @@ function applyTheme(t){
   const theme = THEME_IDS.includes(t) ? t : 'a';
   document.documentElement.dataset.theme = theme;
   try{ localStorage.setItem('ttv2-theme', theme); }catch(e){}
+  themeSky();
 }
 
 /* ===== i18n ===== */
@@ -1348,6 +1226,74 @@ function detectLang(navLang){
 let curLang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 const I18N = {
   ko: {
+    'nav.home':'창가',
+    'nav.sky':'모은 하늘',
+    'nav.trips':'여행',
+    'nav.main.aria':'주 메뉴',
+    'landing.feat.daily':'하루 한 칸씩 채우며 모으는 하늘',
+    'settings.back.home':'← 창가',
+    'account.delete.itemDaily':'하루 한 칸에 적은 글과 모은 풍경',
+    'sky.other':'다른 도시 보기',
+    'sky.am':'오전', 'sky.pm':'오후',
+    'daily.line':'오늘의 한 줄',
+    'daily.ph':'한 줄로 남겨 보세요',
+    'daily.fill':'남기기',
+    'daily.gift':'남기면 ‘{name}’ 풍경을 받아요',
+    'daily.swap':'다른 할 일',
+    'daily.got':'‘{name}’ 풍경을 받았어요',
+    'daily.edit':'고쳐 쓰기',
+    'daily.write':'한 줄 적기',
+    'daily.wait':'인터넷에 연결되면 저장할게요. 지금은 이 기기에만 있어요.',
+    'next.left':'{n}일',
+    'next.left1':'{n}일',
+    'next.on':'{n}일째',
+    'next.after':'다녀왔어요',
+    'next.make':'여행 만들기',
+    'month.title':'{m}의 창',
+    'month.count':'{n}번 열었어요. 쉬어 간 날은 눌러서 채울 수 있어요.',
+    'month.short':'{n}번 열었어요',
+    'month.none':'오늘 한 칸을 채우면 첫 창이 열려요.',
+    'month.nonePast':'이 달에는 열린 창이 없어요.',
+    'month.today':'오늘',
+    'month.prev':'이전 달',
+    'month.next':'다음 달',
+    'month.save':'이 달을 그림으로 저장',
+    'month.saved':'그림을 저장했어요',
+    'month.saveFail':'그림을 저장하지 못했어요. 잠시 뒤에 다시 해 주세요.',
+    'got.title':'받은 풍경',
+    'got.count':'{all}장 중 {n}장',
+    'got.attach':'여행에 붙이기',
+    'got.how':'하루 한 칸을 채우면 한 장씩 와요. 닫힌 창을 누르면 광고를 보고 열 수 있어요.',
+    'got.on':'{d}에 받았어요',
+    'ad.title':'창 하나 열기',
+    'ad.day':'{d}의 창 열기',
+    'ad.why':'광고를 끝까지 보면 이 창이 열리고, 안에 있는 풍경을 받아요.',
+    'ad.left':'오늘 {n}번 남았어요',
+    'ad.over':'오늘은 세 번 다 열었어요. 내일 또 열 수 있어요.',
+    'ad.go':'광고 보고 열기',
+    'ad.wait':'불러오는 중',
+    'ad.tag':'광고',
+    'ad.house':'픽셀룸이 만드는 다른 것들',
+    'ad.houseSub':'작은 방에서 앱과 게임을 만들고 있어요.',
+    'ad.visit':'구경하러 가기',
+    'ad.sec':'{n}초 뒤에 열려요',
+    'ad.open':'창 열기',
+    'ad.quit':'그만 보기',
+    'ad.shut':'닫힌 창 {n}',
+    'ad.mine':'광고를 보고 연 창이에요',
+    'stk.title':'이날에 붙일 풍경',
+    'stk.mine':'붙인 풍경은 나에게만 보여요. PDF나 파일로 공유하면 함께 나가요.',
+    'stk.attach':'풍경 붙이기',
+    'stk.change':'붙인 풍경 {name}, 바꾸기',
+    'stk.remove':'떼기',
+    'set.stickers':'일정에 붙인 풍경',
+    'set.on':'보이기',
+    'set.off':'숨기기',
+    'wing.done':'미션 하나 해냈어요',
+    'wing.doneToday':'오늘 풍경을 받았어요',
+    'wing.got':'‘{name}’ 풍경을 받았어요',
+    'wing.nice':'잘했어요. 오늘도 길에서 살짝 벗어났네요.',
+    'sched.dayN':'{n}일째',
     'common.close':'닫기','common.cancel':'취소','common.save':'저장','common.delete':'삭제',
     'common.edit':'수정','common.confirm':'확인','common.retry':'다시 시도','common.traveler.me':'나','common.back':'← 뒤로',
 
@@ -1359,12 +1305,12 @@ const I18N = {
     'landing.consent.pre':'계속하면 ','landing.consent.mid':' 및 ','landing.consent.post':'에 동의하게 됩니다.',
     'landing.guideLink':'사용 가이드 보기','settings.guide':'사용 가이드',
 
-    'nav.toMypage':'← 마이페이지','nav.opts.aria':'내 정보 및 옵션',
-    'nav.mode.view':'📖 보기','nav.mode.edit':'✏️ 수정',
+    'nav.toMypage':'← 내 여행','nav.opts.aria':'내 정보 및 옵션',
+    'nav.mode.view':'보기','nav.mode.edit':'수정',
     'tab.schedule':'일정','tab.notes':'메모','tab.expense':'지출','tab.materials':'자료모음',
     'winging.aria':'즉흥 모드','winging.reroll':'다시 뽑기','winging.title':'정해진 길을 잠시 벗어나 볼 시간',
 
-    'mypage.h':'내 여행','mypage.newTrip':'＋ 새 여행 만들기','mypage.settingsRow':'⚙ 내 정보 및 옵션',
+    'mypage.h':'내 여행','mypage.newTrip':'새 여행 만들기','mypage.settingsRow':'내 정보 및 옵션',
     'mypage.trip.untitled':'제목 없는 여행','mypage.trip.noDates':'날짜 미정','mypage.trip.dayUnit':'일',
     'mypage.loadError':'여행 정보를 불러오지 못했어요.',
 
@@ -1375,8 +1321,8 @@ const I18N = {
 
     'avatar.title':'아바타 선택','avatar.reset':'기본(✈)으로',
 
-    'theme.title':'컬러 테마','theme.a':'오션','theme.b':'모노 슬레이트','theme.c':'미드나잇',
-    'theme.d':'아쿠아마린 (Dark)','theme.e':'선라이즈',
+    'theme.title':'컬러 테마','theme.a':'새벽','theme.b':'안개','theme.c':'한낮',
+    'theme.d':'밤 (어두운 화면)','theme.e':'노을',
     'theme.badge.membership':'멤버십','theme.locked.overlay':'멤버십 전용',
     'theme.locked.alert':'“{name}” 은(는) 멤버십 전용 테마입니다.\n멤버십은 준비 중이에요.',
 
@@ -1413,8 +1359,8 @@ const I18N = {
     'mat.image.makePrivate':'나만보기로 전환','mat.image.makePublic':'나만보기 해제','mat.image.privateHidden':'비공개 사진입니다','mat.image.privateToggleFail':'설정을 바꾸지 못했어요. 연결을 확인해주세요.',
 
     'view.savePdf':'PDF로 저장','view.share':'공유하기','view.autosave':'로그인한 계정에 자동 저장됩니다',
-    'view.hint.edit':'✏️ [수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.',
-    'view.hint.view':'📖 [보기모드]에서는 조회만 가능합니다.',
+    'view.hint.edit':'[수정모드]에서 모든 항목을 자유롭게 입력·수정할 수 있어요.',
+    'view.hint.view':'[보기모드]에서는 조회만 가능합니다.',
 
     'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인','sync.checking':'최신 내용 확인 중…',
 
@@ -1448,6 +1394,74 @@ const I18N = {
     'toast.shareDone':'공유했어요 ✓','toast.pdfSaved':'저장했어요 ✓',
   },
   en: {
+    'nav.home':'Window',
+    'nav.sky':'My skies',
+    'nav.trips':'Trips',
+    'nav.main.aria':'Main menu',
+    'landing.feat.daily':'Fill one small square a day, collect a sky',
+    'settings.back.home':'← Window',
+    'account.delete.itemDaily':'What you wrote in the daily square and the skies you collected',
+    'sky.other':'See another city',
+    'sky.am':'AM', 'sky.pm':'PM',
+    'daily.line':'One line for today',
+    'daily.ph':'Write one line',
+    'daily.fill':'Save',
+    'daily.gift':'Save to receive “{name}”',
+    'daily.swap':'Try another',
+    'daily.got':'You received “{name}”',
+    'daily.edit':'Edit',
+    'daily.write':'Add a line',
+    'daily.wait':'Only on this device for now. It will be saved when you’re back online.',
+    'next.left':'{n} days',
+    'next.left1':'{n} day',
+    'next.on':'Day {n}',
+    'next.after':'Back home',
+    'next.make':'New trip',
+    'month.title':'Windows of {m}',
+    'month.count':'You opened {n}. Tap a day you missed to fill it.',
+    'month.short':'{n} opened',
+    'month.none':'Fill today’s square to open the first window.',
+    'month.nonePast':'No windows opened this month.',
+    'month.today':'Today',
+    'month.prev':'Previous month',
+    'month.next':'Next month',
+    'month.save':'Save this month as a picture',
+    'month.saved':'Picture saved',
+    'month.saveFail':'Couldn’t save the picture. Please try again in a moment.',
+    'got.title':'Skies you received',
+    'got.count':'{n} of {all}',
+    'got.attach':'Add to a trip',
+    'got.how':'Each day you fill brings one. Tap a closed window to open it with an ad.',
+    'got.on':'Received on {d}',
+    'ad.title':'Open a window',
+    'ad.day':'Open the window for {d}',
+    'ad.why':'Watch an ad to the end and this window opens, with the picture inside for you.',
+    'ad.left':'{n} left today',
+    'ad.over':'You’ve opened three today. Come back tomorrow for more.',
+    'ad.go':'Watch and open',
+    'ad.wait':'Loading',
+    'ad.tag':'Ad',
+    'ad.house':'More from Pixelroom',
+    'ad.houseSub':'Apps and games made in a small room.',
+    'ad.visit':'Take a look',
+    'ad.sec':'Opens in {n}',
+    'ad.open':'Open the window',
+    'ad.quit':'Stop watching',
+    'ad.shut':'Closed window {n}',
+    'ad.mine':'Opened with an ad',
+    'stk.title':'Pick a sky for this day',
+    'stk.mine':'Only you see it here. It is included when you share a PDF or file.',
+    'stk.attach':'Add a sky',
+    'stk.change':'{name}, change',
+    'stk.remove':'Remove',
+    'set.stickers':'Skies on your plans',
+    'set.on':'Shown',
+    'set.off':'Hidden',
+    'wing.done':'I did one',
+    'wing.doneToday':'Today’s sky received',
+    'wing.got':'You received “{name}”',
+    'wing.nice':'Well done. A small step off the path today.',
+    'sched.dayN':'Day {n}',
     'common.close':'Close','common.cancel':'Cancel','common.save':'Save','common.delete':'Delete',
     'common.edit':'Edit','common.confirm':'OK','common.retry':'Try again','common.traveler.me':'Me','common.back':'← Back',
 
@@ -1460,11 +1474,11 @@ const I18N = {
     'landing.guideLink':'View the guide','settings.guide':'Guide',
 
     'nav.toMypage':'← My trips','nav.opts.aria':'Account and options',
-    'nav.mode.view':'📖 View','nav.mode.edit':'✏️ Edit',
+    'nav.mode.view':'View','nav.mode.edit':'Edit',
     'tab.schedule':'Itinerary','tab.notes':'Notes','tab.expense':'Expenses','tab.materials':'Files',
     'winging.aria':'Winging it mode','winging.reroll':'Draw again','winging.title':'Time to step off the path for a while',
 
-    'mypage.h':'My trips','mypage.newTrip':'+ New trip','mypage.settingsRow':'⚙ Account and options',
+    'mypage.h':'My trips','mypage.newTrip':'New trip','mypage.settingsRow':'Account and options',
     'mypage.trip.untitled':'Untitled trip','mypage.trip.noDates':'Dates TBD','mypage.trip.dayUnit':'d',
     'mypage.loadError':'Couldn’t load your trips.',
 
@@ -1475,8 +1489,8 @@ const I18N = {
 
     'avatar.title':'Choose avatar','avatar.reset':'Reset to default (✈)',
 
-    'theme.title':'Color theme','theme.a':'Ocean','theme.b':'Mono Slate','theme.c':'Midnight',
-    'theme.d':'Aquamarine (Dark)','theme.e':'Sunrise',
+    'theme.title':'Color theme','theme.a':'Dawn','theme.b':'Mist','theme.c':'Midday',
+    'theme.d':'Night (dark)','theme.e':'Sunset',
     'theme.badge.membership':'Membership','theme.locked.overlay':'Members only',
     'theme.locked.alert':'“{name}” is a members-only theme.\nMembership is coming soon.',
 
@@ -1513,8 +1527,8 @@ const I18N = {
     'mat.image.makePrivate':'Make only-me','mat.image.makePublic':'Make visible to others','mat.image.privateHidden':'Private photo','mat.image.privateToggleFail':'Couldn’t change this. Check your connection.',
 
     'view.savePdf':'Save as PDF','view.share':'Share','view.autosave':'Saved automatically to your account',
-    'view.hint.edit':'✏️ In Edit mode you can add and change everything.',
-    'view.hint.view':'📖 View mode is read-only.',
+    'view.hint.edit':'In Edit mode you can add and change everything.',
+    'view.hint.view':'View mode is read-only.',
 
     'sync.notSaved':'Not saved to cloud','sync.offline':'Check your connection','sync.checking':'Checking for updates…',
 
@@ -1548,6 +1562,74 @@ const I18N = {
     'toast.shareDone':'Shared ✓','toast.pdfSaved':'Saved ✓',
   },
   ja: {
+    'nav.home':'窓辺',
+    'nav.sky':'集めた空',
+    'nav.trips':'旅行',
+    'nav.main.aria':'メインメニュー',
+    'landing.feat.daily':'一日ひとマス、空を集める',
+    'settings.back.home':'← 窓辺',
+    'account.delete.itemDaily':'一日ひとマスに書いた文と集めた空',
+    'sky.other':'別の街を見る',
+    'sky.am':'午前', 'sky.pm':'午後',
+    'daily.line':'今日のひとこと',
+    'daily.ph':'ひとこと書いてみる',
+    'daily.fill':'残す',
+    'daily.gift':'残すと「{name}」が届きます',
+    'daily.swap':'別のこと',
+    'daily.got':'「{name}」を受け取りました',
+    'daily.edit':'書き直す',
+    'daily.write':'ひとこと書く',
+    'daily.wait':'今はこの端末だけにあります。ネットにつながったら保存します。',
+    'next.left':'あと{n}日',
+    'next.left1':'あと{n}日',
+    'next.on':'{n}日目',
+    'next.after':'おかえりなさい',
+    'next.make':'旅行を作る',
+    'month.title':'{m}の窓',
+    'month.count':'{n}回開けました。休んだ日は押すと埋められます。',
+    'month.short':'{n}回開けました',
+    'month.none':'今日のひとマスを埋めると、最初の窓が開きます。',
+    'month.nonePast':'この月に開いた窓はありません。',
+    'month.today':'今日',
+    'month.prev':'前の月',
+    'month.next':'次の月',
+    'month.save':'この月を画像で保存',
+    'month.saved':'画像を保存しました',
+    'month.saveFail':'画像を保存できませんでした。しばらくしてからもう一度お試しください。',
+    'got.title':'受け取った空',
+    'got.count':'{all}枚中{n}枚',
+    'got.attach':'旅行に貼る',
+    'got.how':'一日ひとマス埋めると一枚届きます。閉じた窓は、押すと広告を見て開けられます。',
+    'got.on':'{d}に届きました',
+    'ad.title':'窓をひとつ開ける',
+    'ad.day':'{d}の窓を開ける',
+    'ad.why':'広告を最後まで見るとこの窓が開き、中の風景がもらえます。',
+    'ad.left':'今日はあと{n}回',
+    'ad.over':'今日は三回とも開けました。明日また開けられます。',
+    'ad.go':'広告を見て開ける',
+    'ad.wait':'読み込み中',
+    'ad.tag':'広告',
+    'ad.house':'ピクセルルームのほかの作品',
+    'ad.houseSub':'小さな部屋でアプリとゲームを作っています。',
+    'ad.visit':'見に行く',
+    'ad.sec':'あと{n}秒で開きます',
+    'ad.open':'窓を開ける',
+    'ad.quit':'やめる',
+    'ad.shut':'閉じた窓 {n}',
+    'ad.mine':'広告を見て開けた窓です',
+    'stk.title':'この日に貼る空',
+    'stk.mine':'貼った空は自分にだけ見えます。PDFやファイルで共有すると一緒に入ります。',
+    'stk.attach':'空を貼る',
+    'stk.change':'{name}、変更する',
+    'stk.remove':'はがす',
+    'set.stickers':'予定に貼った空',
+    'set.on':'表示',
+    'set.off':'非表示',
+    'wing.done':'ひとつやってみた',
+    'wing.doneToday':'今日の空を受け取りました',
+    'wing.got':'「{name}」を受け取りました',
+    'wing.nice':'いいですね。今日も少しだけ寄り道できました。',
+    'sched.dayN':'{n}日目',
     'common.close':'閉じる','common.cancel':'キャンセル','common.save':'保存','common.delete':'削除',
     'common.edit':'編集','common.confirm':'OK','common.retry':'再試行','common.traveler.me':'自分','common.back':'← 戻る',
 
@@ -1559,12 +1641,12 @@ const I18N = {
     'landing.consent.pre':'続行すると、','landing.consent.mid':'および','landing.consent.post':'に同意したことになります。',
     'landing.guideLink':'使い方ガイドを見る','settings.guide':'使い方ガイド',
 
-    'nav.toMypage':'← マイページ','nav.opts.aria':'アカウントとオプション',
-    'nav.mode.view':'📖 表示','nav.mode.edit':'✏️ 編集',
+    'nav.toMypage':'← マイ旅行','nav.opts.aria':'アカウントとオプション',
+    'nav.mode.view':'表示','nav.mode.edit':'編集',
     'tab.schedule':'旅程','tab.notes':'メモ','tab.expense':'支出','tab.materials':'資料',
     'winging.aria':'即興モード','winging.reroll':'もう一度引く','winging.title':'決められた道から少し外れてみる時間',
 
-    'mypage.h':'マイ旅行','mypage.newTrip':'＋ 新しい旅行を作成','mypage.settingsRow':'⚙ アカウントとオプション',
+    'mypage.h':'マイ旅行','mypage.newTrip':'新しい旅行を作成','mypage.settingsRow':'アカウントとオプション',
     'mypage.trip.untitled':'無題の旅行','mypage.trip.noDates':'日程未定','mypage.trip.dayUnit':'日間',
     'mypage.loadError':'旅行情報を読み込めませんでした。',
 
@@ -1575,8 +1657,8 @@ const I18N = {
 
     'avatar.title':'アバターを選択','avatar.reset':'デフォルト（✈）に戻す',
 
-    'theme.title':'カラーテーマ','theme.a':'オーシャン','theme.b':'モノスレート','theme.c':'ミッドナイト',
-    'theme.d':'アクアマリン (Dark)','theme.e':'サンライズ',
+    'theme.title':'カラーテーマ','theme.a':'夜明け','theme.b':'霧','theme.c':'真昼',
+    'theme.d':'夜（ダーク）','theme.e':'夕焼け',
     'theme.badge.membership':'メンバーシップ','theme.locked.overlay':'メンバー限定',
     'theme.locked.alert':'「{name}」はメンバーシップ限定のテーマです。\nメンバーシップは準備中です。',
 
@@ -1613,8 +1695,8 @@ const I18N = {
     'mat.image.makePrivate':'自分だけに公開','mat.image.makePublic':'公開を解除','mat.image.privateHidden':'非公開の写真です','mat.image.privateToggleFail':'変更できませんでした。接続を確認してください。',
 
     'view.savePdf':'PDFで保存','view.share':'共有する','view.autosave':'ログイン中のアカウントに自動保存されます',
-    'view.hint.edit':'✏️ [編集モード]ではすべての項目を自由に入力・修正できます。',
-    'view.hint.view':'📖 [表示モード]では閲覧のみ可能です。',
+    'view.hint.edit':'[編集モード]ではすべての項目を自由に入力・修正できます。',
+    'view.hint.view':'[表示モード]では閲覧のみ可能です。',
 
     'sync.notSaved':'クラウドに保存されていません','sync.offline':'インターネット接続を確認','sync.checking':'最新の内容を確認中…',
 
@@ -1648,6 +1730,74 @@ const I18N = {
     'toast.shareDone':'共有しました ✓','toast.pdfSaved':'保存しました ✓',
   },
   zh: {
+    'nav.home':'窗边',
+    'nav.sky':'收集的天空',
+    'nav.trips':'旅行',
+    'nav.main.aria':'主菜单',
+    'landing.feat.daily':'每天填一格，收集一片天空',
+    'settings.back.home':'← 窗边',
+    'account.delete.itemDaily':'每日一格里写的话和收集的天空',
+    'sky.other':'看看别的城市',
+    'sky.am':'上午', 'sky.pm':'下午',
+    'daily.line':'今天的一句话',
+    'daily.ph':'写一句话',
+    'daily.fill':'留下',
+    'daily.gift':'留下后会收到“{name}”',
+    'daily.swap':'换一个',
+    'daily.got':'收到了“{name}”',
+    'daily.edit':'修改',
+    'daily.write':'写一句',
+    'daily.wait':'目前只保存在本机，联网后会自动保存。',
+    'next.left':'还有{n}天',
+    'next.left1':'还有{n}天',
+    'next.on':'第{n}天',
+    'next.after':'已归来',
+    'next.make':'新建旅行',
+    'month.title':'{m}的窗',
+    'month.count':'打开了{n}次。错过的日子，点一下就能补上。',
+    'month.short':'打开了{n}次',
+    'month.none':'填好今天的一格，第一扇窗就会打开。',
+    'month.nonePast':'这个月没有打开的窗。',
+    'month.today':'今天',
+    'month.prev':'上个月',
+    'month.next':'下个月',
+    'month.save':'将本月存为图片',
+    'month.saved':'图片已保存',
+    'month.saveFail':'图片保存失败，请稍后再试。',
+    'got.title':'收到的风景',
+    'got.count':'{n}/{all} 张',
+    'got.attach':'贴到旅行里',
+    'got.how':'每填一格就会收到一张。点关着的窗，看广告也能打开。',
+    'got.on':'{d}收到',
+    'ad.title':'打开一扇窗',
+    'ad.day':'打开{d}的窗',
+    'ad.why':'看完广告，这扇窗就会打开，里面的风景归你。',
+    'ad.left':'今天还剩{n}次',
+    'ad.over':'今天已经打开三次了。明天可以继续。',
+    'ad.go':'看广告打开',
+    'ad.wait':'加载中',
+    'ad.tag':'广告',
+    'ad.house':'Pixelroom 的其他作品',
+    'ad.houseSub':'在小小的房间里制作应用和游戏。',
+    'ad.visit':'去看看',
+    'ad.sec':'{n}秒后打开',
+    'ad.open':'打开窗',
+    'ad.quit':'不看了',
+    'ad.shut':'关着的窗 {n}',
+    'ad.mine':'看广告打开的窗',
+    'stk.title':'为这一天选一张风景',
+    'stk.mine':'贴上的风景只有你能看到，分享 PDF 或文件时会一起发出。',
+    'stk.attach':'贴一张风景',
+    'stk.change':'{name}，更换',
+    'stk.remove':'取下',
+    'set.stickers':'行程上的风景',
+    'set.on':'显示',
+    'set.off':'隐藏',
+    'wing.done':'我完成了一个',
+    'wing.doneToday':'今天的风景已收到',
+    'wing.got':'收到了“{name}”',
+    'wing.nice':'做得好，今天也稍稍偏离了路线。',
+    'sched.dayN':'第{n}天',
     'common.close':'关闭','common.cancel':'取消','common.save':'保存','common.delete':'删除',
     'common.edit':'编辑','common.confirm':'确定','common.retry':'重试','common.traveler.me':'我','common.back':'← 返回',
 
@@ -1660,11 +1810,11 @@ const I18N = {
     'landing.guideLink':'查看使用指南','settings.guide':'使用指南',
 
     'nav.toMypage':'← 我的旅行','nav.opts.aria':'账户与选项',
-    'nav.mode.view':'📖 查看','nav.mode.edit':'✏️ 编辑',
+    'nav.mode.view':'查看','nav.mode.edit':'编辑',
     'tab.schedule':'行程','tab.notes':'备注','tab.expense':'支出','tab.materials':'资料',
     'winging.aria':'即兴模式','winging.reroll':'重新抽取','winging.title':'暂时偏离既定路线的时刻',
 
-    'mypage.h':'我的旅行','mypage.newTrip':'＋ 创建新旅行','mypage.settingsRow':'⚙ 账户与选项',
+    'mypage.h':'我的旅行','mypage.newTrip':'创建新旅行','mypage.settingsRow':'账户与选项',
     'mypage.trip.untitled':'未命名的旅行','mypage.trip.noDates':'日期待定','mypage.trip.dayUnit':'天',
     'mypage.loadError':'无法加载旅行信息。',
 
@@ -1675,8 +1825,8 @@ const I18N = {
 
     'avatar.title':'选择头像','avatar.reset':'恢复默认（✈）',
 
-    'theme.title':'配色主题','theme.a':'海洋','theme.b':'石板灰','theme.c':'午夜',
-    'theme.d':'海蓝 (Dark)','theme.e':'日出',
+    'theme.title':'配色主题','theme.a':'清晨','theme.b':'薄雾','theme.c':'正午',
+    'theme.d':'夜晚（深色）','theme.e':'晚霞',
     'theme.badge.membership':'会员','theme.locked.overlay':'会员专属',
     'theme.locked.alert':'“{name}”是会员专属主题。\n会员功能正在筹备中。',
 
@@ -1713,8 +1863,8 @@ const I18N = {
     'mat.image.makePrivate':'设为仅自己可见','mat.image.makePublic':'取消仅自己可见','mat.image.privateHidden':'私密照片','mat.image.privateToggleFail':'更改失败。请检查网络连接。',
 
     'view.savePdf':'保存为 PDF','view.share':'分享','view.autosave':'将自动保存到已登录的账户',
-    'view.hint.edit':'✏️ 在[编辑模式]下可以自由输入和修改所有项目。',
-    'view.hint.view':'📖 [查看模式]下仅可浏览。',
+    'view.hint.edit':'在[编辑模式]下可以自由输入和修改所有项目。',
+    'view.hint.view':'[查看模式]下仅可浏览。',
 
     'sync.notSaved':'未保存到云端','sync.offline':'请检查网络连接','sync.checking':'正在检查最新内容…',
 
@@ -1764,7 +1914,8 @@ function applyI18n(root){
 }
 function rerenderCurrentScreen(){
   applyI18n(document);
-  if(currentScreen === 'editor'){ rebuildAll(); renderTravelers(); }
+  langFonts();
+  if(currentScreen === 'editor'){ rebuildAll(); renderTravelers(); if(currentEditorTab === 'winging') displayWingingPicks(); }
   else if(currentScreen === 'mypage') renderMypage();
   else if(currentScreen === 'settings') renderSettings();
   const v = document.getElementById('setLangVal'); if(v) v.textContent = langName(curLang);
@@ -2209,6 +2360,7 @@ async function deleteAccountData(myUid){
       await d.ref.delete();
     }
   }catch(e){ console.error('옛 여행 정리 실패(무시)', e); }
+  await deleteDailyData(myUid); // 하루 기록 — 실패하면 계정 삭제를 멈추고 다시 시도하게 둔다
   await fbDb.collection('users').doc(myUid).delete();
 }
 function accountDeleteSummary(){
@@ -2225,6 +2377,7 @@ function openDeleteAccountModal(){
   const items = [
     t('account.delete.itemOwned').replace('{n}', s.owned),
     t('account.delete.itemJoined').replace('{n}', s.joined),
+    t('account.delete.itemDaily'),
     t('account.delete.itemProfile'),
   ];
   if(s.ownedShared) items.splice(1, 0, t('account.delete.itemShared').replace('{n}', s.ownedShared));
@@ -2310,7 +2463,9 @@ function renderSettings(){
   const lv = document.getElementById('setLangVal');
   if(lv) lv.textContent = langName(curLang);
   const bk = document.getElementById('setBack');
-  if(bk) bk.textContent = (settingsFrom === 'editor') ? t('settings.back.editor') : t('settings.back.mytrips');
+  if(bk) bk.textContent = (settingsFrom === 'editor') ? t('settings.back.editor') : t(homeTab === 'home' ? 'settings.back.home' : 'settings.back.mytrips');
+  const sv = document.getElementById('setStickersVal');
+  if(sv) sv.textContent = t(daily && daily.hide ? 'set.off' : 'set.on');
 }
 let pendingAvatar = null;
 function openAvatarModal(){
@@ -2464,13 +2619,8 @@ async function recallMember(targetUid, targetName){
 const ICON_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const ICON_CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 3L12 4l4.5 7L21 8l-1.8 11H4.8z"/></svg>';
 /* locked: 멤버십 전용 테마. 지금은 전부 false(무료). 멤버십 붙일 때 원하는 테마만 true 로. */
-const THEME_LIST = [
-  { id:'a', name:'오션',            locked:false },
-  { id:'b', name:'모노 슬레이트',    locked:false },
-  { id:'c', name:'미드나잇',        locked:false },
-  { id:'d', name:'아쿠아마린',       locked:false },
-  { id:'e', name:'선라이즈',         locked:false },
-];
+const THEME_LIST = THEME_IDS.map(id => ({ id, locked:false }));
+const THEME_CITY = { a:'kyoto', b:'london', c:'sydney', d:'newyork', e:'lisbon' };   // 테마 고르기 그림에 쓰는 도시
 function themeName(id){ return t('theme.' + id); }
 function themeCardHTML(thm, cur){
   const cls = 'theme-card' + (thm.id === cur && !thm.locked ? ' sel' : '') + (thm.locked ? ' locked' : '');
@@ -2478,10 +2628,7 @@ function themeCardHTML(thm, cur){
   const badge = thm.locked ? `<span class="tbadge">${ICON_CROWN}${t('theme.badge.membership')}</span>` : '';
   const mark = thm.locked ? `<span class="tck lock">${ICON_LOCK}</span>` : '<span class="tck">✓</span>';
   return `<div class="${cls}" data-theme="${thm.id}">
-    <div class="tprev tprev-${thm.id}">
-      <div class="tprev-tabs"><span class="tp-tab on">${t('tab.schedule')}</span><span class="tp-tab">${t('tab.notes')}</span><span class="tp-tab">${t('tab.expense')}</span></div>
-      <div class="tprev-div"></div>
-      <div class="tprev-strip"></div>
+    <div class="tprev"><img src="${cityPic(THEME_CITY[thm.id], thm.id)}" alt="" decoding="async">
       ${lockOverlay}
     </div>
     <div class="theme-foot"><span class="tnm">${themeName(thm.id)}</span><span class="tfoot-sp"></span>${badge}${mark}</div>
@@ -2521,9 +2668,7 @@ function orderedTrips(){
   return out;
 }
 function tripDatesLabel(trip){
-  if(!trip.startDate) return t('mypage.trip.noDates') + ' · ' + trip.dayCount + t('mypage.trip.dayUnit');
-  const end = trip.endDate && trip.endDate !== trip.startDate ? ' → ' + trip.endDate.slice(5) : '';
-  return trip.startDate + end + ' · ' + trip.dayCount + t('mypage.trip.dayUnit');
+  return (trip.startDate ? dateRangeText(trip.startDate, trip.endDate) : t('mypage.trip.noDates')) + ' · ' + trip.dayCount + t('mypage.trip.dayUnit');
 }
 function renderMypage(){
   const av = document.getElementById('mpAvatar');
@@ -2531,6 +2676,7 @@ function renderMypage(){
   av.classList.toggle('emoji', profile.avatarId && profile.avatarId !== 'default');
   document.getElementById('mpName').textContent =
     (currentUser && (currentUser.displayName || currentUser.email)) || t('settings.account');
+  renderWindow(); renderSky();
   const list = orderedTrips();
   // 5개 상한은 "내가 만든 여행" 기준 — 초대로 참여한 남의 여행은 세지 않는다(6/5 같은 표시 방지)
   document.getElementById('mpCount').textContent = list.filter(tr => tr.ownerUid === currentUser.uid).length + ' / 5';
@@ -2785,6 +2931,7 @@ function goBackToMypage(){
   }
   renderMypage();                   // 메모리의 trips 로 바로 렌더
   showScreen('mypage');
+  showHomeTab('trips');
   forceFlush().catch(e => console.error('플러시 실패(무시)', e));   // 실제 저장만 백그라운드
 }
 // 서버 확인 결과 그 여행이 없어졌거나(삭제) 권한이 없어진(내보내짐) 경우.
@@ -2819,7 +2966,7 @@ async function handleAuthChange(user){
     showBusy(opening);
     try{
       try{
-        await Promise.all([loadProfile(), loadSuspension()]);
+        await Promise.all([loadProfile(), loadSuspension(), dailyLoad()]);
         await migrateLegacyTrips().catch(e => console.error('마이그레이션 전체 실패(무시)', e));
         await refreshTripList();
         await syncOwnedTrips().catch(e => console.error('내 여행 목록 맞추기 실패(무시, 다음 로그인에 재시도)', e));
@@ -2830,11 +2977,11 @@ async function handleAuthChange(user){
         document.getElementById('mpList').innerHTML =
           '<div class="mp-load-error">' + t('mypage.loadError') + '<br>' +
           '<button data-action="retry-load">' + t('common.retry') + '</button></div>';
-        showScreen('mypage');
+        showScreen('mypage'); showHomeTab('trips');
         return;
       }
+      showScreen('mypage'); showHomeTab('home');
       renderMypage();
-      showScreen('mypage');
       if(suspension) showSuspendedModal();
       maybeResumeAccountDeletion();
     }finally{ hideBusy(); }
@@ -2842,6 +2989,7 @@ async function handleAuthChange(user){
     unsubscribeTripContent(); // 설정 메뉴 로그아웃/세션 만료 등 모든 경로가 여기로 모이는 choke point — 열려 있던 여행의 콘텐츠 리스너 leak 방지
     unsubscribeTripMeta();
     warmCacheClearAll(); // 동기화 끝난 사본뿐이라 잃을 게 없고, 로그아웃 상태 기기에 남길 이유도 없다
+    dailyLeave();
     showScreen('landing');
   }
   await handleJoinRedirect();
@@ -2853,10 +3001,12 @@ function loginWithGoogle(){
     alert(e && e.code === 'auth/user-disabled' ? t('account.suspended') : t('alert.loginFail') + e.message);
   });
 }
-function logoutUser(){
+async function logoutUser(){
   cacheClear();                 // 공용 기기: 로컬에 남는 여행 전문 캐시 제거
   unsavedClearAll();
   warmCacheClearAll();
+  if(dailyPending()) await Promise.race([dailySend(), new Promise(r => setTimeout(r, 1500))]); // 못 보낸 하루 기록은 나가기 전에 한 번 더
+  dailyClear();
   if(fbAuth) fbAuth.signOut();
 }
 
@@ -2882,22 +3032,23 @@ function tabLabel(d, idx){
 function dayCardHTML(d, idx){
   return `<section id="day-${d.id}" class="day-card">
     <div class="day-head">
-      <div class="day-index">${String(idx+1).padStart(2,'0')}</div>
       <div class="day-headfields">
+        <div class="day-index">${t('sched.dayN', { n: idx + 1 })}</div>
         <div class="day-date-row edit-only">
           <span class="day-date-pick-wrap">
-            <span class="day-date-pick"><svg viewBox="0 0 24 24" fill="none" stroke="#DE9A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span class="day-date-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
             <input type="date" class="day-date-native" data-day-id="${d.id}" value="${d.date||''}">
           </span>
           <input type="text" inputmode="numeric" maxlength="10" placeholder="YYYYMMDD" class="day-date" data-scope="day" data-day-id="${d.id}" data-field="date" value="${d.date||''}">
         </div>
-        <span class="day-date-view view-only" data-day-id="${d.id}">${escapeHTML(d.date||'')}</span>
+        <span class="day-date-view view-only" data-day-id="${d.id}">${escapeHTML(dateText(d.date))}</span>
         <input type="text" class="day-label" placeholder="${t('sched.dayLabel.ph')}" data-scope="day" data-day-id="${d.id}" data-field="label" value="${escapeAttr(d.label||'')}">
       </div>
+      <div class="day-stk-slot"></div>
       <button class="day-del edit-only" data-action="delete-day" data-day-id="${d.id}">✕</button>
     </div>
     <div class="tl">${d.items.map((it, idx) => itemHTML(d, it, idx, d.items.length)).join('')}</div>
-    <button class="add-item edit-only" data-action="add-item" data-day-id="${d.id}">${t('sched.addItem')}</button>
+    <div class="day-foot edit-only"><button class="add-item" data-action="add-item" data-day-id="${d.id}">${t('sched.addItem')}</button></div>
   </section>`;
 }
 function hourOptions(sel){
@@ -2926,8 +3077,7 @@ function itemHTML(d, it, idx, total){
         <div class="tl-time-edit edit-only">
           <select data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="hour">${hourOptions(hh||'')}</select><span class="tl-colon">:</span><select data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="minute">${minuteOptions(mm||'')}</select>
         </div>
-        <span class="tl-time-view view-only">${escapeHTML(it.time || '--:--')}</span>
-        <span class="tl-dot"></span>
+        <span class="tl-time-view view-only">${escapeHTML(it.time || '')}</span>
         <input type="text" class="tl-place" placeholder="${t('sched.place.ph')}" data-scope="item" data-day-id="${d.id}" data-item-id="${it.id}" data-field="place" value="${escapeAttr(it.place||'')}">
         <button class="exp-icon${cnt?' has':''}" id="exp-icon-${d.id}-${it.id}" data-action="open-expense" data-day-id="${d.id}" data-item-id="${it.id}" aria-label="${t('sched.expense.aria')}">${expIconInner(cnt)}</button>
         <button class="item-del edit-only" data-action="delete-item" data-day-id="${d.id}" data-item-id="${it.id}">✕</button>
@@ -2942,12 +3092,20 @@ function renderDays(){
   document.getElementById('dayRail').innerHTML = state.days.map((d, idx) =>
     `<button type="button" class="rail-node" data-action="jump-day" data-day-id="${d.id}" id="rail-${d.id}" aria-label="Day ${idx+1}"><span class="rail-dot"></span><span class="rail-lbl">Day ${idx+1}</span></button>`
   ).join('');
+  paintSky();
+  renderDayStickers();
   initObserver();
   applyModeLock();
+  growNoteAreas();
   fitSchedTail();
 }
+function navOffset(){ // 여행 화면 위쪽 띠의 높이(좁은 화면에서는 두 줄이 세 줄이 된다)
+  const h = document.querySelector('nav.tabs').offsetHeight || 100;
+  document.documentElement.style.setProperty('--nav-h', h + 'px');
+  return h;
+}
 /* 마지막(짧은) 일차도 화면 상단까지 올라오도록 '필요한 만큼만' 하단 여백 확보.
-   목표: 최대 스크롤 시 마지막 일차 카드 상단이 sticky 툴바 바로 아래(112px)에 온다.
+   목표: 최대 스크롤 시 마지막 일차 카드 상단이 sticky 툴바 바로 아래(navOffset)에 온다.
    ※ tail 을 0 으로 만들었다 되돌리면 스크롤 중 페이지가 튀므로, 현재 값 기준으로 델타 계산. */
 function fitSchedTail(){
   const tail = document.querySelector('#editView-schedule .sched-tail');
@@ -2958,8 +3116,8 @@ function fitSchedTail(){
   const curTail = tail.getBoundingClientRect().height;
   const lastTopAbs = last.getBoundingClientRect().top + window.scrollY;
   const docH = document.documentElement.scrollHeight;          // 현재 tail 포함 전체 높이
-  // newTail = lastTopAbs + curTail + vh - docH - 112  (유도: maxScroll 에서 last.top === 112)
-  const next = Math.max(0, Math.round(lastTopAbs + curTail + window.innerHeight - docH - 112));
+  // newTail = lastTopAbs + curTail + vh - docH - nav  (유도: maxScroll 에서 last.top === nav)
+  const next = Math.max(0, Math.round(lastTopAbs + curTail + window.innerHeight - docH - navOffset()));
   // 최초 1회는 무조건 px 로 고정(그래야 vh 폴백에서 벗어나 URL 바에 안 흔들림), 이후엔 미세 변동 무시
   if(!tail.style.height || Math.abs(next - curTail) > 2) tail.style.height = next + 'px';
 }
@@ -2975,6 +3133,7 @@ function scrollToDay(dayId){
 let currentEditorTab = 'schedule';
 function showEditorTab(name){
   currentEditorTab = name;
+  document.body.dataset.etab = name;
   document.querySelectorAll('[id^="editView-"]').forEach(v => {
     v.hidden = (v.id !== 'editView-' + name);
   });
@@ -2987,7 +3146,7 @@ function showEditorTab(name){
     wingSwitch.setAttribute('aria-checked', name === 'winging' ? 'true' : 'false');
   }
   window.scrollTo(0, 0);
-  if(name === 'schedule') fitSchedTail();
+  if(name === 'schedule'){ growNoteAreas(); fitSchedTail(); }
   if(name === 'materials') ensureAttachmentsLoaded();
   if(name === 'notes') growNoteAreas();
 }
@@ -3016,107 +3175,6 @@ async function ensureAttachmentsLoaded(){
 }
 
 /* ===== 즉흥 모드 ===== */
-const WINGING_PROMPTS = [
-  "가방 안에서 아무 물건이나 하나 꺼내어, 그 물건과 가장 어울리지 않는 장소를 배경으로 인증샷 찍기",
-  "주변에서 가장 색감이 튀는 '빨간색' 사물 3가지를 1분 안에 찾아 연속으로 촬영하기",
-  "카메라를 바닥에 바짝 붙여서 사람이 아닌 '개미의 시선'으로 현재 거리 풍경 한 컷 담기",
-  "유리 쇼윈도나 거울에 비친 내 모습과 너머의 풍경을 겹쳐서 이중 노출 느낌의 사진 찍기",
-  "피사체를 화면 정중앙이 아닌 극단적인 구석에 두고 넓은 여백을 살려 풍경 찍기",
-  "주변에서 가장 오래되거나 폰트가 독특한 간판 하나를 찾아 정면에서 촬영하기",
-  "관광 명소를 등지고 서서, 그 명소를 바라보고 있는 사람들의 뒷모습 풍경 찍기",
-  "화면에 사람이 단 한 명도 걸리지 않는 완벽한 찰나의 순간을 기다렸다가 셔터 누르기",
-  "건물 외벽의 벽돌, 대리석, 혹은 철제 구조물의 질감이 잘 드러나게 손끝을 대고 근접 촬영하기",
-  "햇빛이 가장 선명하게 드리우는 '빛과 그림자'의 경계선 지점을 찾아 사진 남기기",
-  "눈앞에 보이는 대형 체인점이 아닌, 골목 안쪽의 가장 허름하고 오래된 로컬 카페 들어가기",
-  "메뉴판을 보지 않고 직원에게 \"오늘 날씨에 가장 어울리는 음료 아무거나 주세요\"라고 주문하기",
-  "음료가 나오면 마실 때까지 스마트폰을 화면이 바닥을 향하도록 완전히 뒤집어두기",
-  "편의점에 들어가 가장 패키징이 현란하거나 처음 보는 외국어 음료수 골라 마시기",
-  "계산을 마치고 나올 때 직원에게 평소보다 조금 더 밝은 목소리로 고마움 전하기",
-  "영수증 뒷면에 오늘 여행을 관통하는 단어 딱 3개만 손글씨로 꾹꾹 눌러 적기",
-  "기념품 샵에서 나를 위한 물건이 아닌 '가장 쓸데없고 웃긴' 소품 찾아 인증하기",
-  "카페 창가 자리에 앉아 지나가는 사람들의 신발 색상 통계 혼자 내보기",
-  "음료가 나오는 동안 냅킨 위에 지금 눈앞의 풍경을 아주 단순한 선으로 크로키하기",
-  "지갑 속 동전을 모두 꺼내어 나라별 디자인과 크기를 나란히 진열해 사진 찍기",
-  "음악 앱을 셔플 재생해서 나오는 첫 번째 곡의 분위기에 맞춰 다음 이동 방향 결정하기",
-  "지금 스마트폰 시계의 분(minute) 단위 끝자리가 홀수면 직진, 짝수면 우회전하기",
-  "빨간색 자동차가 3대 지나갈 때까지 안전한 인도에 잠시 멈춰 서서 구경하기",
-  "혼자 가위바위보를 해서 이기면 디저트 추가, 지면 가벼운 스트레칭 하기",
-  "동전을 던져 앞면이 나오면 눈앞의 빵집, 뒷면이 나오면 소품샵 구경하기",
-  "연락처에서 무작위로 한 명을 골라 지금 눈앞의 하늘 사진 뜬금없이 전송하기",
-  "가장 최근에 받은 메시지의 첫 번째 단어를 지도 앱에 검색해 주변 건물 구경하기",
-  "자판기나 매점에서 동전을 털어 가장 생소한 캔 음료 뽑아 마시기",
-  "타이머 1분을 맞추고 알람이 울릴 때 내 눈앞에 있는 가장 큰 간판 사진 찍기",
-  "횡단보도 초록 불이 켜질 때 가장 먼저 발을 내딛는 보행자의 걸음걸이 속도에 맞춰 1분 걷기",
-  "주변에서 가장 채도가 낮은 '무채색(회색 콘크리트)' 질감만 모아서 사진 찍기",
-  "가로수나 화분에 피어 있는 아주 작은 들꽃이나 풀잎 하나 근접 촬영하기",
-  "철제 가로등이나 표지판에 비친 햇빛의 반사광 포인트 찾아내기",
-  "도심 속 가로수 그늘 아래서 초록 잎 사이로 스며드는 햇살 사진 찍기",
-  "보도블록의 반복되는 패턴이나 질감이 가장 마음에 드는 곳 한 컷 남기기",
-  "하늘과 맞닿아 있는 건물 스카이라인의 실루엣만 깔끔하게 따서 찍기",
-  "오늘 하루의 여행을 상징하는 대표 컬러를 하나 선정해 그 색의 사물 찍기",
-  "거울, 쇼윈도, 혹은 물웅덩이에 반사된 풍경만 담아내기",
-  "현재 위치에서 반경 20m 내에 가장 오래된 타이포그래피 찾아내기",
-  "주변에서 채도가 가장 높은 '노란색' 사물 3가지 연속으로 촬영하기",
-  "박물관, 미술관, 혹은 대형 쇼핑몰의 천장 조명 구조가 가장 멋진 곳 찾아내기",
-  "실내 공간에서 가장 오래되어 보이거나 클래식한 가구 또는 소품 사진 찍기",
-  "대형 건물의 로비 인포메이션 맵을 한참 들여다보며 구조 파악하기",
-  "에스컬레이터를 타고 올라갈 때 정면이 아닌 양옆의 인테리어 디자인 감상하기",
-  "쇼핑몰 디스플레이 윈도우 중 가장 연극 무대처럼 연출된 곳 사진 찍기",
-  "실내 공간에서 바닥 타일의 패턴이나 색감이 가장 독특한 지점 찾아내기",
-  "미술관이나 갤러리에서 작품 설명 글씨체를 꼼꼼히 읽어보기",
-  "대형 서점에 들어가 베스트셀러 코너의 책 제목들을 훑으며 요즘 트렌드 읽기",
-  "실내 휴게 공간에 앉아 오가는 사람들이 들고 있는 쇼핑백 브랜드 유추해 보기",
-  "건물 내부의 비상구 표지판 디자인 국가별 차이점 관찰하기",
-  "3분 동안 스마트폰 메모장에 이번 여행의 테마곡 가사 짓기",
-  "5분 동안 주변 사물 5개를 활용해 가장 예쁜 미니 정물화 구도 짜보기",
-  "타이머 3분을 맞춰두고 그 안에 가방 속 물건들을 완벽하게 재정렬하기",
-  "5분 동안 오늘 찍은 사진들의 구도를 점검하고 마음에 안 드는 것 정리하기",
-  "3분 동안 눈을 감고 오늘 겪었던 가장 유쾌했던 순간 머릿속으로 리플레이하기",
-  "알람을 10분 뒤에 맞추고 그동안 편안한 자세로 눈 감고 휴식하기",
-  "5분 동안 지도 앱을 켜고 현재 위치 주변의 대칭적인 도로 구조 찾아보기",
-  "타이머 2분 동안 단 한 마디도 하지 않고 주변 소음만 집중해서 듣기",
-  "3분 동안 양손을 가볍게 털고 손목과 발목 스트레칭 집중적으로 하기",
-  "5분 동안 오늘 지출한 금액을 꼼꼼하게 정산하고 예산 잔액 확인하기",
-  "카페 계산대 직원에게 미소 지으며 \"오늘 하루도 좋은 하루 보내세요\"라고 인사하기",
-  "길을 묻거나 상점에 들어갈 때 현지 언어로 된 감사 인사 먼저 건네기",
-  "숙소 로비나 안내 데스크에 비치된 여행 안내 팜플렛 중 가장 예쁜 디자인 가져오기",
-  "상점 주인이 입고 있거나 착용한 소품 중 센스 있는 것 하나 자연스럽게 칭찬하기",
-  "로컬 서점이나 소품샵에서 점원에게 가장 인기 있는 소형 기념품 하나 물어보기",
-  "식당에서 계산을 마치고 나올 때 요리사가 들을 수 있게 엄지척 들어주기",
-  "동행이 있다면 서로에게 오늘 가장 웃겼던 해프닝 하나씩 이야기해 주기",
-  "관광 안내소에 들러 오늘의 날씨와 어울리는 추천 코스 짧게 안내받기",
-  "길을 걷다 만난 귀여운 반려동물을 멀리서 눈인사로 반겨주기",
-  "카페에서 다른 손님이 주문한 음료 비주얼을 슬쩍 보고 나중에 나도 같은 것 시켜보기",
-  "사람들이 오가는 광장이나 공원의 벤치에 앉아 깊게 심호흡 10번 하기",
-  "눈을 반쯤 감고 주변에서 들려오는 자연의 소리나 백색소음 3가지 구별해 내기",
-  "바람의 방향을 얼굴로 느끼며 가장 아늑하고 그늘진 명당자리 찾아 10분 머물기",
-  "아무것도 사지 않고, 찍지 않고, 오직 그 장소에 '존재'만 하는 15분 보내기",
-  "코끝으로 느껴지는 지금 이 공간의 냄새를 3가지 형용사로 정의해 보기",
-  "하늘을 바라보며 목과 어깨의 긴장을 풀어주는 느린 스트레칭 하기",
-  "분수대나 안전한 수변 공간을 찾아 물결이 일렁이는 패턴 3분간 관찰하기",
-  "바닥에 떨어진 낙엽이나 나뭇잎 중 대칭이 가장 예쁜 것 하나 주워 수첩에 끼우기",
-  "스마트폰 갤러리를 켜고 오늘 찍은 사진 중 가장 마음에 드는 것 1장 흑백으로 보정하기",
-  "현재 풍경과 가장 어울리는 플레이리스트 곡 하나 골라 눈 감고 감상하기",
-  "카메라로 오늘 하루 중 가장 인상적인 순간을 단 3장만 신중하게 찍기",
-  "우체국이나 호텔 프런트를 통해 한국에 있는 나 자신에게 짧은 엽서 한 장 부치기",
-  "길거리나 상점에서 나눠주는 감각적인 플라이어 하나 수집하기",
-  "눈을 감고 주변의 소리를 1분 동안 음성 메모로 녹음해 두기",
-  "오늘 방문한 장소들의 입장권이나 영수증을 모아 한 장의 콜라주처럼 사진 찍기",
-  "수첩을 펴고 오늘 가장 많이 들은 현지 단어나 표현 3가지 적어보기",
-  "여행 책자나 가이드북을 펼쳐 내일 가고 싶은 곳의 페이지를 손가락으로 무작위 지목하기",
-  "스마트폰 메모장에 오늘 하루를 관통하는 단 하나의 문장 작성하기",
-  "지금 눈앞의 풍경을 아주 단순한 선으로 냅킨에 크로키하기",
-  "카메라 렌즈 필터 효과를 바꿔서 평소와 전혀 다른 색감으로 현재 풍경 1장 남기기",
-  "다음 일정으로 이동하기 전, 벤치에 앉아 시원하게 물 한 모금 마시기",
-  "신발 끈을 다시 단단하게 고쳐 묶으며 발걸음 가볍게 정비하기",
-  "동행이 있다면 서로의 오늘 컨디션과 기분 상태 가볍게 체크해 주기",
-  "지도 앱을 켜서 다음 목적지까지의 경로 중 가장 큰 대로변 코스로 재설정하기",
-  "가방의 지퍼가 모두 잘 닫혀 있는지 소지품 최종 점검 하기",
-  "오늘 수집한 미션 배지나 사진 갤러리 열어 가볍게 하트 누르며 자화자찬하기",
-  "잠시 발을 멈추고 심호흡을 크게 세 번 하며 다음 장소로 향하는 마인드 세팅 하기",
-  "길을 걷다 잠시 멈춰 서서 오늘 찍은 사진 중 가장 웃음 지어지는 사진 한 장 넘겨보기",
-  "무작위로 아무 골목이나 골라 진입한 뒤, 딱 50걸음만 걷고 멈춰서 주변 풍경 구경하기",
-];
 let wingFromTab = 'schedule';
 function todayLocalStr(){
   const d = new Date();
@@ -3137,8 +3195,9 @@ function setNewWingingPicks(){
   saveProfile({ wingingDate: profile.wingingDate, wingingPicks: profile.wingingPicks }).catch(e => console.error('즉흥 모드 저장 실패', e));
 }
 function displayWingingPicks(animate){
-  document.getElementById('wingText1').textContent = WINGING_PROMPTS[profile.wingingPicks[0]] || '';
-  document.getElementById('wingText2').textContent = WINGING_PROMPTS[profile.wingingPicks[1]] || '';
+  document.getElementById('wingText1').textContent = L4(WINGING_PROMPTS[profile.wingingPicks[0]]);
+  document.getElementById('wingText2').textContent = L4(WINGING_PROMPTS[profile.wingingPicks[1]]);
+  renderWingReward();
   if(animate){
     document.querySelectorAll('#editView-winging .wing-note').forEach(n => {
       n.style.animation = 'none'; void n.offsetWidth; n.style.animation = '';
@@ -3220,7 +3279,7 @@ function autoGrowArea(el){
   el.style.height = el.scrollHeight + 'px';
 }
 function growNoteAreas(){
-  document.querySelectorAll('.note-content').forEach(autoGrowArea);
+  document.querySelectorAll('.note-content, .tl-memo').forEach(el => { if(el.offsetParent) autoGrowArea(el); }); // 안 보일 때는 높이를 잴 수 없다
 }
 function renderNotes(){
   document.getElementById('notesContainer').innerHTML = state.notes.map(noteHTML).join('');
@@ -3752,10 +3811,12 @@ function handleAuxChange(e){
     const d = state.days.find(d => d.id === dayId);
     if(d && val){
       d.date = val;
+      queuePatch({ ['days.' + d.id + '.date']: val });
       const textInput = document.querySelector(`.day-date[data-day-id="${dayId}"]`);
       if(textInput) textInput.value = val;
       const viewEl = document.querySelector(`.day-date-view[data-day-id="${dayId}"]`) || e.target.closest('.day-headfields').querySelector('.day-date-view');
-      if(viewEl) viewEl.textContent = val;
+      if(viewEl) viewEl.textContent = dateText(val);
+      repaintSky();
       saveDebounced();
     }
   }
@@ -3862,60 +3923,58 @@ function setMode(mode){
   document.body.classList.remove('mode-edit','mode-view');
   document.body.classList.add('mode-' + mode);
   applyModeLock();
-  fitSchedTail();   // 보기/수정 전환 시 카드 높이가 달라짐
   growNoteAreas(); // 수정 모드로 전환되며 보이게 된 메모 textarea 높이 재계산
+  fitSchedTail();   // 보기/수정 전환 시 카드 높이가 달라짐
   try{ localStorage.setItem('travel-template-mode', mode); }catch(e){}
 }
 
 const STATIC_CSS = `
   *{box-sizing:border-box;}
-  body{margin:0; background:#FBF7EF; color:#1B2340; font-family:'Noto Sans KR',sans-serif; padding-bottom:40px;}
-  .wrap{max-width:640px; margin:0 auto; padding:0 20px;}
-  .s-header{padding:28px 20px 14px; max-width:640px; margin:0 auto;}
-  .s-header h1{font-family:'Fraunces',serif; font-size:26px; margin:0 0 4px;}
-  .s-daterange{font-family:'Space Mono',monospace; font-size:13px; color:#4A5178;}
-  .s-travelers{font-size:12.5px; color:#8A90AE; margin-top:6px;}
-  main{max-width:640px; margin:0 auto; padding:0 20px;}
-  .s-day{background:#fff; border:1px solid #E4DCC8; border-radius:16px; padding:14px 16px; margin:14px 0;}
-  .s-day-head{display:flex; align-items:center; gap:10px; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid #E4DCC8;}
-  .s-day-idx{font-family:'Space Mono',monospace; font-size:19px; font-weight:700; color:#E8446B;}
-  .s-day-label{font-size:15px; font-weight:700; flex:1;}
-  .s-day-date{font-family:'Space Mono',monospace; font-size:11.5px; color:#8A90AE;}
-  .s-item{padding:9px 0; border-top:1px solid #F3ECDD;}
-  .s-item:first-of-type{border-top:none;}
-  .s-item-row{display:flex; gap:10px; align-items:baseline;}
-  .s-time{font-family:'Space Mono',monospace; font-size:12px; color:#227F76; flex:none; min-width:42px;}
-  .s-place{font-size:14px; font-weight:600;}
-  .s-memo{font-size:12.5px; color:#4A5178; margin-top:3px; padding-left:52px;}
-  .s-exp{font-size:11.5px; color:#DE9A34; margin-top:3px; padding-left:52px;}
-  .s-block{margin:22px 0;}
-  .s-title{font-family:'Fraunces',serif; font-size:17px; font-weight:700; margin-bottom:10px;}
-  .s-note{background:#fff; border:1px solid #E4DCC8; border-radius:14px; padding:10px 14px; margin-bottom:8px;}
-  .s-note-title{font-size:14px; font-weight:700;}
-  .s-note-content{font-size:12.5px; color:#4A5178; margin-top:4px; white-space:pre-wrap;}
-  .s-chk{font-size:12.5px; color:#4A5178; margin-top:4px;}
-  .s-chk.done{color:#8A90AE; text-decoration:line-through;}
-  .s-sum{display:flex; gap:8px; flex-wrap:wrap;}
-  .s-sum-card{background:#1B2340; color:#fff; border-radius:12px; padding:10px 16px; min-width:90px;}
-  .s-sum-amt{font-family:'Space Mono',monospace; font-size:17px; font-weight:700; margin-top:2px;}
-  .s-links{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:10px;}
-  .s-link-btn{display:block; background:#fff; border:1px solid #E4DCC8; border-radius:12px; padding:14px; font-size:13.5px; font-weight:700; color:#1B2340; text-decoration:none; text-align:center;}
+  body{margin:0; color:var(--ink); background:var(--paper); font-family:var(--body); font-synthesis:none; font-size:15px; line-height:1.55; word-break:keep-all; overflow-wrap:break-word; font-variant-numeric:tabular-nums;}
+  .s-in{max-width:640px; margin:0 auto; padding:0 26px;}
+  .s-header{color:#fff; padding:38px 0 66px; background:linear-gradient(var(--night),var(--head) calc(100% - 50px),var(--horizon) calc(100% - 20px),var(--paper));}
+  .s-header h1{font-family:var(--display); font-weight:400; font-size:32px; line-height:1.28; margin:0 0 6px;}
+  .s-day-head{padding:20px 0 12px;}
+  .s-item .s-in{position:relative; padding-left:48px; padding-bottom:22px;}
+  .s-rail{position:absolute; left:26px; top:0; bottom:0; width:6px;}
+  .s-rail.first{border-radius:3px 3px 0 0;} .s-rail.last{border-radius:0 0 3px 3px;} .s-rail.first.last{border-radius:3px;}
+  .s-day-idx{font-size:14px; color:var(--ink-faint);}
+  .s-day-head .s-in{display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  .s-day-date{font-family:var(--display); font-size:25px; line-height:1.3;}
+  .s-stk{width:60px; height:82px; flex:none; border-radius:26px; object-fit:cover; transform:rotate(5deg); box-shadow:0 0 0 3.5px #fff,0 7px 16px rgba(20,30,56,.32);}
+  .s-item-row{display:flex; gap:8px;}
+  .s-time{flex:none; width:54px; font-family:var(--display); font-size:18px; line-height:28px;}
+  .s-place{font-family:var(--display); font-size:20px; line-height:28px;}
+  .s-memo, .s-exp{color:var(--ink-soft); padding-left:62px; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .s-block{padding:26px 0 4px;}
+  .s-title{font-family:var(--display); font-size:25px; margin-bottom:10px;}
+  .s-note{border-top:1px solid var(--line); padding:12px 0;}
+  .s-note-title{font-family:var(--display); font-size:18px;}
+  .s-note-content{white-space:pre-wrap;}
+  .s-chk.done{color:var(--ink-faint); text-decoration:line-through;}
+  .s-sum{display:flex; gap:6px 28px; flex-wrap:wrap;}
+  .s-sum-amt{font-family:var(--display); font-size:30px; line-height:1.3;}
+  .s-link-btn{display:block; border-top:1px solid var(--line); padding:12px 0; color:var(--teal); text-underline-offset:4px;}
+  .s-foot{padding:26px 0 34px; font-size:13px; color:var(--ink-faint);}
 `;
 
-function buildStaticGuideHTML(s){
+function buildStaticGuideHTML(s, stickers = {}){
+  const plan = skyPlan(s, themeNow()), css = getComputedStyle(document.documentElement);
+  const rail = r => `<i class="s-rail${r.cls}" style="background:${r.css}"></i>`;
   const daysHTML = s.days.map((d, idx) => {
+    const rowOf = id => plan[idx].rows.find(r => r.id === id);
     const itemsHTML = d.items.map(it => {
       const expHTML = it.expenses.length
         ? `<div class="s-exp">${it.expenses.map(ex => escapeHTML(ex.name) + ' ' + Number(ex.amount).toLocaleString() + escapeHTML(ex.currency)).join(' · ')}</div>`
         : '';
-      return `<div class="s-item">
+      return `<div class="s-item"><div class="s-in">${rail(rowOf(it.id))}
         <div class="s-item-row"><span class="s-time">${escapeHTML(it.time||'')}</span><span class="s-place">${escapeHTML(it.place||'')}</span></div>
         ${it.memo ? `<div class="s-memo">${escapeHTML(it.memo)}</div>` : ''}
         ${expHTML}
-      </div>`;
+      </div></div>`;
     }).join('');
     return `<section class="s-day">
-      <div class="s-day-head"><span class="s-day-idx">${String(idx+1).padStart(2,'0')}</span><span class="s-day-label">${escapeHTML(d.label||'')}</span><span class="s-day-date">${escapeHTML(d.date||'')}</span></div>
+      <div class="s-day-head"><div class="s-in"><div><div class="s-day-idx">${t('sched.dayN', { n: idx + 1 })}</div>${d.date ? `<div class="s-day-date">${escapeHTML(dateText(d.date))}</div>` : ''}${d.label ? `<div class="s-day-label">${escapeHTML(d.label)}</div>` : ''}</div>${stickers[d.id] ? `<img class="s-stk" src="${stickers[d.id]}" alt="">` : ''}</div></div>
       ${itemsHTML}
     </section>`;
   }).join('');
@@ -3945,10 +4004,10 @@ function buildStaticGuideHTML(s){
     ? `<section class="s-block"><div class="s-title">${t('share.expense')}</div><div class="s-sum">${Object.entries(totals).map(([c,sum]) => `<div class="s-sum-card"><div>${t('expense.total', { cur: escapeHTML(c) })}</div><div class="s-sum-amt">${sum.toLocaleString()}</div></div>`).join('')}</div></section>`
     : '';
   return `<!DOCTYPE html><html lang="${curLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHTML(s.title || t('share.defaultTitle'))}</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-<style>${STATIC_CSS}</style></head><body>
-<header class="s-header"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1><div class="s-travelers">${s.travelers.map(escapeHTML).join(' · ')}</div></header>
-<main>${daysHTML}${notesHTML}${linksHTML}${expHTML}</main>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
+<style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--gold','--night','--head','--horizon','--display','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
+<header class="s-header"><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1><div class="s-travelers">${s.travelers.map(escapeHTML).join(' · ')}</div></div></header>
+<main>${daysHTML}<div class="s-in">${notesHTML}${linksHTML}${expHTML}<div class="s-foot">Travel Template</div></div></main>
 </body></html>`;
 }
 
@@ -3987,6 +4046,12 @@ async function sharePdf(doc, filename){
   doc.save(filename);   // 데스크톱 / 미지원 브라우저
   showToast(t('toast.pdfSaved'));
 }
+// PDF 도구는 입력 칸을 제 방식대로 그린다(체크 칸은 회색으로, 제목은 위가 잘리게). 찍을 사본에서만 글로 바꿔 화면과 같게 나오게 한다.
+function pdfCopy(doc){
+  const swap = (i, tag, cls, text) => { const s = doc.createElement(tag); s.id = i.id; s.className = cls; s.textContent = text; i.replaceWith(s); };
+  doc.querySelectorAll('input.chk-box').forEach(i => swap(i, 'span', 'chk-box' + (i.checked ? ' on' : ''), i.checked ? '✓' : ''));
+  const title = doc.getElementById('inputTitle'); if(title) swap(title, 'div', title.className, title.value);
+}
 function exportPDF(){
   const filename = (state.title || t('pdf.filenameFallback')) + '.pdf';
   const btns = document.querySelectorAll('.foot-btns button');
@@ -4001,6 +4066,7 @@ function exportPDF(){
     const prevCollapsed = [...noteDoneCollapsed];
     try{
       views.forEach(v => v.hidden = false);
+      document.getElementById('printArea').classList.add('pdf-export');
       dayRailEl.hidden = true;
       noteDoneCollapsed.clear(); renderNotes();   // 완료 항목 섹션 펼쳐서 캡처
       await ensureAttachmentsLoaded();
@@ -4022,13 +4088,13 @@ function exportPDF(){
       // 페이지보다 큰 극단적인 경우에만(예: 메모가 아주 긴 항목) 최후 수단으로 픽셀 단위로 자른다.
       const sectionGroups = [];
       const headerEl = document.querySelector('.header-card');
-      if(headerEl) sectionGroups.push([headerEl]);
+      if(headerEl) sectionGroups.push(Object.assign([headerEl], { sky: true }));
       document.querySelectorAll('#daysContainer .day-card').forEach(dayCard => {
         const group = [];
         const head = dayCard.querySelector('.day-head');
         if(head) group.push(head);
         dayCard.querySelectorAll('.tl-item').forEach(item => group.push(item));
-        if(group.length) sectionGroups.push(group);
+        if(group.length) sectionGroups.push(Object.assign(group, { sky: true }));
       });
       [
         document.querySelector('#editView-notes section'),
@@ -4038,11 +4104,11 @@ function exportPDF(){
 
       for(const group of sectionGroups){
         for(const sec of group){
-          const canvas = await window.html2canvas(sec, { scale: 2, useCORS: true, backgroundColor: paperBg });
+          const canvas = await window.html2canvas(sec, { scale: 2, useCORS: true, backgroundColor: paperBg, onclone: pdfCopy });
           if(canvas.height === 0 || canvas.width === 0) continue;
           const pxPerMm = canvas.width / imgWidth;
           let srcY = 0;
-          let remainingPx = canvas.height;
+          let remainingPx = canvas.height - (group.sky && canvas.height > 8 ? 2 : 0); // 하늘 칸은 맨 아랫줄(반쯤 비친 줄)을 빼서 이음매가 안 보이게
           while(remainingPx > 0){
             let availableMm = pageHeight - margin - y;
             // 이 요소(항목 하나) 전체가 남은 공간엔 안 맞아도 새 페이지 전체에는 맞으면,
@@ -4058,7 +4124,7 @@ function exportPDF(){
             sliceCanvas.width = canvas.width;
             sliceCanvas.height = slicePx;
             sliceCanvas.getContext('2d').drawImage(canvas, 0, srcY, canvas.width, slicePx, 0, 0, canvas.width, slicePx);
-            doc.addImage(sliceCanvas.toDataURL('image/jpeg', 0.95), 'JPEG', margin, y, imgWidth, sliceMm);
+            doc.addImage(sliceCanvas.toDataURL('image/jpeg', 0.95), 'JPEG', margin, y, imgWidth, group.sky ? Math.min(sliceMm + .25, pageHeight - margin - y) : sliceMm);   // 하늘 칸은 살짝 겹쳐 실선이 안 보이게
             y += sliceMm;
             srcY += slicePx;
             remainingPx -= slicePx;
@@ -4066,7 +4132,8 @@ function exportPDF(){
             if(remainingPx > 0){ doc.addPage(); y = margin; }
           }
         }
-        y += 4;
+        const next = sectionGroups[sectionGroups.indexOf(group) + 1];
+        if(!(group.sky && next && next.sky)) y += 4;   // 머리말과 일정은 한 하늘로 이어 붙인다
       }
 
       for(const a of (state.attachments || [])){
@@ -4089,6 +4156,7 @@ function exportPDF(){
       await sharePdf(doc, filename);
     }finally{
       views.forEach((v, i) => v.hidden = prevHidden[i]);
+      document.getElementById('printArea').classList.remove('pdf-export');
       dayRailEl.hidden = prevRail;
       prevCollapsed.forEach(id => noteDoneCollapsed.add(id)); renderNotes();
       showEditorTab(currentEditorTab);
@@ -4103,7 +4171,7 @@ function exportPDF(){
   });
 }
 async function shareGuide(){
-  const html = buildStaticGuideHTML(state);
+  const html = buildStaticGuideHTML(state, await stickerDataURIs(state.days));
   const fileName = (state.title || t('pdf.filenameFallback')) + '_완성가이드.html';
   const blob = new Blob([html], { type:'text/html' });
   try{
@@ -4138,6 +4206,24 @@ document.addEventListener('click', e => {
   if(lCard){ pickLang(lCard.dataset.lang); return; }
   if(!btn) return;
   const a = btn.dataset.action;
+  if(a === 'home-tab'){ if(currentScreen === 'editor') goBackToMypage(); showHomeTab(btn.dataset.tab); return; }
+  if(a === 'win-next'){ renderWindow('next'); return; }
+  if(a === 'daily-fill'){ dailyFill(document.getElementById('dailyText').value); return; }
+  if(a === 'daily-edit'){ dailyEditing = true; renderDaily(); document.getElementById('dailyText').focus(); return; }
+  if(a === 'daily-swap'){ dailySwap(); return; }
+  if(a === 'month-go'){ monthGo(Number(btn.dataset.by)); return; }
+  if(a === 'month-day'){ openMonthDay(btn.dataset.day); return; }
+  if(a === 'month-save'){ withBusy(saveMonth()); return; }
+  if(a === 'got-open'){ openGot(Number(btn.dataset.s)); return; }
+  if(a === 'ad-day'){ openAd({ day: btn.dataset.day }); return; }
+  if(a === 'ad-got'){ openAd({ s: Number(btn.dataset.s) }); return; }
+  if(a === 'ad-go'){ goAd(); return; }
+  if(a === 'ad-done' || a === 'ad-quit'){ endHouseAd(a === 'ad-done'); return; }
+  if(a === 'got-attach'){ attachFromMonth(); return; }
+  if(a === 'open-stickers'){ openStickers(btn.dataset.dayId); return; }
+  if(a === 'pick-sticker'){ pickSticker(btn.dataset.s); return; }
+  if(a === 'toggle-stickers'){ setStickersHidden(!(daily && daily.hide)); renderSettings(); renderDayStickers(); return; }
+  if(a === 'wing-done'){ wingingDone(); return; }
   if(a === 'edit-tab'){ showEditorTab(btn.dataset.tab); return; }
   if(a === 'toggle-winging'){ toggleWinging(); return; }
   if(a === 'reroll-winging'){ rerollWinging(); return; }
@@ -4222,6 +4308,7 @@ document.getElementById('v2Modal').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.id === 'newTravelerInput'){ e.preventDefault(); addTraveler(); }
+  if(e.key === 'Enter' && e.target.id === 'dailyText' && !e.isComposing){ e.preventDefault(); dailyFill(e.target.value); }
 });
 function handleFieldChange(e){
   const el = e.target;
@@ -4229,6 +4316,7 @@ function handleFieldChange(e){
   const scope = el.dataset.scope, field = el.dataset.field;
   if(scope === 'header'){
     state[field] = el.value;
+    if(field === 'title') repaintSky();
   } else if(scope === 'day'){
     const d = state.days.find(d => d.id === el.dataset.dayId);
     if(d){
@@ -4241,7 +4329,8 @@ function handleFieldChange(e){
       queuePatch({ ['days.' + d.id + '.' + field]: val });
       if(field === 'date'){
         const viewEl = document.querySelector(`.day-date-view[data-day-id="${d.id}"]`) || el.closest('.day-headfields').querySelector('.day-date-view');
-        if(viewEl) viewEl.textContent = val;
+        if(viewEl) viewEl.textContent = dateText(val);
+      repaintSky();
         const nativeEl = el.closest('.day-headfields').querySelector('.day-date-native');
         if(nativeEl && /^\d{4}-\d{2}-\d{2}$/.test(val)) nativeEl.value = val;
       }
@@ -4257,11 +4346,13 @@ function handleFieldChange(e){
         it.time = (h && m) ? (h + ':' + m) : '';
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.time']: it.time });
         const viewEl = el.closest('.tl-row').querySelector('.tl-time-view');
-        if(viewEl) viewEl.textContent = it.time || '--:--';
+        if(viewEl) viewEl.textContent = it.time || '';
+        repaintSky();
       } else {
         it[field] = el.value;
         queuePatch({ ['days.' + el.dataset.dayId + '.items.' + el.dataset.itemId + '.' + field]: el.value });
         if(field === 'memo'){
+          autoGrowArea(el);
           const v = document.getElementById('memo-view-' + el.dataset.dayId + '-' + el.dataset.itemId);
           if(v) v.innerHTML = linkify(el.value);
         }
@@ -4324,9 +4415,11 @@ document.addEventListener('input', handleFieldChange);
 document.addEventListener('change', e => { handleFieldChange(e); handleAuxChange(e); });
 
 /* ---------- INIT ---------- */
+langFonts();
 applyI18n(document);
 rebuildAll();
 setMode(currentMode);
+showEditorTab('schedule');
 initFirebase();
 // 설치형 앱(PWA·안드로이드 TWA) 요건 — https 배포에서만 등록(로컬 테스트 서버는 제외).
 if('serviceWorker' in navigator && location.protocol === 'https:'){

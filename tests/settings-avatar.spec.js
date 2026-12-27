@@ -12,7 +12,7 @@ test('상단 바 탭 → 설정, 계정 정보 노출', async ({ page }) => {
   await expect(page.locator('#setName')).toHaveText('홍길동');
   await expect(page.locator('#setEmail')).toHaveText('kim@x.com');
   await expect(page.locator('#setLang')).toContainText('한국어');
-  await expect(page.locator('#setTheme')).toContainText('오션');
+  await expect(page.locator('#setTheme')).toContainText('새벽');
 });
 
 test('아바타 변경 → 팝업 → 저장 → 마이페이지 반영 + 영속', async ({ page }) => {

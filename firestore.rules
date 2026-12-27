@@ -32,6 +32,37 @@ service cloud.firestore {
         && ownedTripsOk();
       allow delete: if mine() && (resource == null || allGone(resource.data.get('ownedTrips', [])));   // null: 끊긴 계정 삭제를 이어서 할 때
 
+      // 하루 한 칸: {연도} 문서에 날짜별 칸, bag 문서에 받은 풍경과 붙인 자리. 본인만 보고 쓴다.
+      // 바꾸는 날짜를 last 에 적게 해서 그 칸의 글 길이와 항목을 검사한다(한 번에 하루만).
+      match /daily/{docId} {
+        function yearOk() {
+          let d = request.resource.data;
+          let before = resource == null ? {} : resource.data.get('days', {});
+          let e = d.days[d.last];
+          return docId.matches('^20[0-9][0-9]$')
+            && d.keys().hasOnly(['days', 'last'])
+            && d.last is string && d.last.matches('^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+            && d.days.diff(before).affectedKeys().hasOnly([d.last])
+            && e.keys().hasOnly(['q', 's', 't', 'a']) && e.keys().hasAll(['q', 's', 't'])
+            && e.q is int && e.q >= 0 && e.q < 1000
+            && e.s is int && e.s >= 0 && e.s < 1000
+            && e.get('a', false) is bool   // 광고를 보고 채운 날
+            && e.t is string && e.t.size() <= 60;
+        }
+        function bagOk() {
+          let d = request.resource.data;
+          return docId == 'bag'
+            && d.keys().hasOnly(['got', 'placed', 'hide', 'wing', 'start'])
+            && d.get('got', []) is list && d.get('got', []).size() <= 120
+            && d.get('placed', {}) is map && d.get('placed', {}).size() <= 200
+            && d.get('hide', false) is bool
+            && d.get('wing', '') is string && d.get('wing', '').size() <= 10
+            && d.get('start', '') is string && d.get('start', '').size() <= 10;
+        }
+        allow read, delete: if mine();
+        allow create, update: if mine() && (yearOk() || bagOk()) && notSuspended();
+      }
+
       // 옛 저장 위치 — 새 구조(trips/)로 옮기고 지우는 것만 남겨 둔다. 새로 만들 수는 없다.
       match /trips/{legacyId} {
         allow read, delete: if mine();

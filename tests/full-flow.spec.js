@@ -6,6 +6,7 @@ test('로그인 → 새 여행 → 편집 → 목록 복귀 → 재오픈 → �
 
   await page.locator('#landingLoginBtn').click();
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  await page.locator('#homeNav [data-tab="trips"]').click();
   await expect(page.locator('#mpCount')).toHaveText('0 / 5');
 
   await page.locator('#mpNewBtn').click();

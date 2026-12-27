@@ -108,11 +108,18 @@
       async set(v, opts) {
         checkWrite(path);
         // 실제 SDK 처럼 최상위 arrayUnion/arrayRemove/delete 표시를 풀어서 넣는다.
-        const next = opts && opts.merge ? Object.assign({}, store[path] || {}) : {};
-        Object.keys(v).forEach((k) => {
-          if (isArrayUnion(v[k]) || isArrayRemove(v[k]) || isDelete(v[k])) setDeep(next, k, v[k]);
-          else next[k] = clone(v[k]);
+        // merge 는 실제처럼 안쪽 맵까지 합친다(빈 맵은 그대로 덮어쓴다).
+        const next = opts && opts.merge ? clone(store[path] || {}) : {};
+        const isMap = (x) => x && typeof x === 'object' && !Array.isArray(x) && !x.__ts;
+        const put = (to, from) => Object.keys(from).forEach((k) => {
+          const val = from[k];
+          if (isArrayUnion(val) || isArrayRemove(val)) {
+            const box = { v: to[k] }; setDeep(box, 'v', val); to[k] = box.v;
+          } else if (isDelete(val)) delete to[k];
+          else if (opts && opts.merge && isMap(val) && Object.keys(val).length) { if (!isMap(to[k])) to[k] = {}; put(to[k], val); }
+          else to[k] = clone(val);
         });
+        put(next, v);
         store[path] = next;
         persist();
         notify(path);

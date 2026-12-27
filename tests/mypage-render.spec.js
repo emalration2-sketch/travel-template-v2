@@ -3,6 +3,7 @@ async function signedIn(page){
   await page.goto('/');
   await page.evaluate(() => window.__test.signIn({ uid: 'u1', displayName: '홍길동', email: 'a@b.com' }));
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  await page.locator('#homeNav [data-tab="trips"]').click();
 }
 
 test('여행 0개 — 카운트 0/5, 카드 없음', async ({ page }) => {
@@ -28,5 +29,5 @@ test('여행 2개 — tripOrder 순서대로 카드, 빈 값 처리', async ({ p
   await expect(cards.nth(0)).toContainText('날짜 미정');
   await expect(cards.nth(0)).toContainText('3일');
   await expect(cards.nth(1)).toContainText('오사카');
-  await expect(cards.nth(1)).toContainText('2026-03-14');
+  await expect(cards.nth(1)).toContainText(/3월 14일.*17일/);
 });

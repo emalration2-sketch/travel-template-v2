@@ -11,7 +11,7 @@ async function toSettings(page){
 test('설정 행 → 팝업 5카드 → 탭 시 즉시 적용 + 저장 + 모달 자동 닫힘', async ({ page }) => {
   await toSettings(page);
   await expect(page.locator('#setTheme')).toBeVisible();
-  await expect(page.locator('#setThemeVal')).toContainText('오션');
+  await expect(page.locator('#setThemeVal')).toContainText('새벽');
 
   await page.locator('#setTheme').click();
   await expect(page.locator('#v2Modal .theme-card')).toHaveCount(5);
@@ -20,7 +20,7 @@ test('설정 행 → 팝업 5카드 → 탭 시 즉시 적용 + 저장 + 모달 
   await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe('d');
   await expect(page.locator('#v2Modal')).toBeHidden();   // 선택 즉시 닫힘
   await expect.poll(() => page.evaluate(() => (window.__test.dump()['users/u1']||{}).theme)).toBe('d');
-  await expect(page.locator('#setThemeVal')).toContainText('아쿠아마린');
+  await expect(page.locator('#setThemeVal')).toContainText('밤');
 });
 
 test('멤버십 전용 테마: 뱃지 표시 + 탭해도 적용 안 되고 안내', async ({ page }) => {

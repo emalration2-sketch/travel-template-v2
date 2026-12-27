@@ -101,16 +101,16 @@ test('테마 피커 en: 카드명/제목/잠금 오버레이/업셀 알림', asy
   // 1) 모달 열기 → 영어 카드명 + 제목
   await page.evaluate(() => openThemeModal());
   const body = page.locator('#v2ModalBody');
-  await expect(body).toContainText('Ocean');
-  await expect(body).toContainText('Mono Slate');
-  await expect(body).toContainText('Midnight');
-  await expect(body).toContainText('Aquamarine');
-  await expect(body).toContainText('Sunrise');
+  await expect(body).toContainText('Dawn');
+  await expect(body).toContainText('Mist');
+  await expect(body).toContainText('Midday');
+  await expect(body).toContainText('Night (dark)');
+  await expect(body).toContainText('Sunset');
   await expect(body).toContainText('Color theme');
 
   // 2) #setThemeVal 은 현재 테마(a) 영어명
   await page.evaluate(() => pickTheme('a'));
-  await expect(page.locator('#setThemeVal')).toHaveText('Ocean');
+  await expect(page.locator('#setThemeVal')).toHaveText('Dawn');
 
   // 3) 테마 잠금 → 재오픈 시 오버레이/뱃지 영어
   await page.evaluate(() => { THEME_LIST.find(x => x.id === 'e').locked = true; });
@@ -411,7 +411,7 @@ test('ja 전환: 편집기·설정·지출 모달 렌더가 일본어 카탈로�
   await page.evaluate(() => setLang('ja'));
 
   // 정적 마크업 + 탭
-  await expect(page.locator('#backToMypage')).toHaveText('← マイページ');
+  await expect(page.locator('#backToMypage')).toHaveText('← マイ旅行');
   await expect(page.locator('#editTabs .tab[data-tab="schedule"]')).toHaveText('旅程');
   await expect(page.locator('#editTabs .tab[data-tab="materials"]')).toHaveText('資料');
 

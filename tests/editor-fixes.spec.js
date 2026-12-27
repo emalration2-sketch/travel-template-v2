@@ -92,20 +92,7 @@ test('마이페이지 카드: user-select none', async ({ page }) => {
   expect(us).toBe('none');
 });
 
-test('모드 색 띠: 수정=mode-edit, 보기=mode-view', async ({ page }) => {
-  await openTrip1(page);
-  await page.evaluate(() => setMode('edit'));
-  await page.waitForTimeout(260); // nav.tabs border-color 전환 애니메이션(200ms) 완료 대기
-  const edit = await page.evaluate(() => getComputedStyle(document.querySelector('nav.tabs')).borderBottomColor);
-  await page.evaluate(() => setMode('view'));
-  await page.waitForTimeout(260);
-  const view = await page.evaluate(() => getComputedStyle(document.querySelector('nav.tabs')).borderBottomColor);
-  expect(edit).not.toBe(view);
-  expect(edit).toBe('rgb(51, 56, 62)');     // --mode-edit 차콜 #33383E (전 테마 공통)
-  expect(view).toBe('rgb(28, 122, 111)');   // --mode-view #1C7A6F (theme A, 강조색)
-});
-
-test('모드 세그먼트 토글: 활성 쪽만 채워지고 탭하면 전환', async ({ page }) => {
+test('모드 세그먼트 토글: 활성 쪽만 밑줄이고 탭하면 전환', async ({ page }) => {
   await openTrip1(page);
   const viewOpt = page.locator('.mode-seg-opt[data-mode="view"]');
   const editOpt = page.locator('.mode-seg-opt[data-mode="edit"]');
@@ -116,13 +103,12 @@ test('모드 세그먼트 토글: 활성 쪽만 채워지고 탭하면 전환', 
   expect(await page.locator('#modeBtn').count()).toBe(0);
 
   await page.evaluate(() => setMode('edit'));
-  const editBgOnEdit = await editOpt.evaluate(el => getComputedStyle(el).backgroundColor);
-  const viewBgOnEdit = await viewOpt.evaluate(el => getComputedStyle(el).backgroundColor);
-  expect(editBgOnEdit).toBe('rgb(51, 56, 62)');             // --mode-edit 채움 (#33383E 차콜)
-  expect(viewBgOnEdit).toBe('rgba(0, 0, 0, 0)');            // 비활성 투명
+  const line = el => el.evaluate(e => getComputedStyle(e).textDecorationLine);
+  expect(await line(editOpt)).toBe('underline');
+  expect(await line(viewOpt)).toBe('none');
 
   await viewOpt.click();
   await expect.poll(() => page.evaluate(() => document.body.classList.contains('mode-view'))).toBe(true);
-  // transition 이 있어 값이 안정될 때까지 poll
-  await expect.poll(() => viewOpt.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(28, 122, 111)');
+  expect(await line(viewOpt)).toBe('underline');
+  expect(await line(editOpt)).toBe('none');
 });
