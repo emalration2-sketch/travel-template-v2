@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* 다섯 하늘: a 새벽, b 안개, c 한낮, d 밤(어두운 화면), e 노을.
      night 는 화면 위아래의 짙은 하늘(night-rgb 는 같은 색), head 와 horizon 은 여행 머리가 종이색으로 밝아지는 길목, glow 는 그 위의 불빛색. */
@@ -20,6 +20,7 @@
     --ink:#2a2d4c; --ink-soft:#4d4f6c; --ink-faint:#5f607b;
     --red:#a8322c; --gold:#8f5420; --teal:#a13d52;
     --paper:#f7f0ef; --paper-2:#ebe3ea; --line:#dbd0d8; --card:#fdf9f8; --rail-glass:rgba(247,240,239,.72);
+    --tint:rgba(161,61,82,.075); --gold-tint:rgba(143,84,32,.1);
     --night:#3a3d66; --night-rgb:58,61,102; --head:#6d5a86; --horizon:#ecb9a8; --glow:#ffdfcb; --on-glow:#2a2d4c; --on-sky:#ffffff;
     --port:#fcf8f7; --port-edge:#cfc3cc; --port-lit:#ffffff; --shade:#e4dae2;
     --fill-strong:linear-gradient(115deg,#3a3d66 0%,#75608c 100%); --on-main:#ffffff; --note-bg:#fdf9f8;
@@ -32,6 +33,7 @@
     --ink:#2a3238; --ink-soft:#48525a; --ink-faint:#586269;
     --red:#a03a35; --gold:#75571f; --teal:#3a6170;
     --paper:#eef0ef; --paper-2:#dce1e2; --line:#c9d0d2; --card:#f8f9f8; --rail-glass:rgba(238,240,239,.72);
+    --tint:rgba(58,97,112,.1); --gold-tint:rgba(117,87,31,.12);
     --night:#4b5b67; --night-rgb:75,91,103; --head:#5d6d79; --horizon:#b7c2c5; --glow:#f5f2eb; --on-glow:#2a3238;
     --port:#f7f8f7; --port-edge:#bfc7c9; --port-lit:#ffffff; --shade:#d9dedf;
     --fill-strong:linear-gradient(115deg,#4b5b67 0%,#647683 100%); --on-main:#ffffff; --note-bg:#f8f9f8;
@@ -40,6 +42,7 @@
     --ink:#10324c; --ink-soft:#33526b; --ink-faint:#48647a;
     --red:#b03443; --gold:#77560f; --teal:#0f5f97;
     --paper:#f2f9fd; --paper-2:#d6ebf7; --line:#bcd8e8; --card:#fdfeff; --rail-glass:rgba(242,249,253,.72);
+    --tint:rgba(15,95,151,.085); --gold-tint:rgba(150,110,20,.13);
     --night:#14639c; --night-rgb:20,99,156; --head:#1d6fa8; --horizon:#a4d6ef; --glow:#fff0b3; --on-glow:#10324c;
     --port:#fbfdfe; --port-edge:#afcfe0; --port-lit:#ffffff; --shade:#cfe4f0;
     --fill-strong:linear-gradient(115deg,#14639c 0%,#2a7bb0 100%); --on-main:#ffffff; --note-bg:#fdfeff;
@@ -48,6 +51,7 @@
     --ink:#eef1f8; --ink-soft:#bcc6da; --ink-faint:#97a4bf;
     --red:#ff9a8f; --gold:#ffcf9f; --teal:#ffc894;
     --paper:#121b30; --paper-2:#1d2944; --line:#33415f; --card:#19243c; --rail-glass:rgba(18,27,48,.72);
+    --tint:rgba(150,175,230,.12); --gold-tint:rgba(255,200,148,.13);
     --night:#0d1528; --night-rgb:13,21,40; --head:#1e2c50; --horizon:#26365f; --glow:#ffdcbd; --on-glow:#16213a;
     --port:#2b3857; --port-edge:#0b1222; --port-lit:#44547a; --shade:#1f2b47;
     --fill-strong:linear-gradient(115deg,#1c2a4a 0%,#33456f 100%); --on-main:#16213a; --note-bg:#19243c;
@@ -56,6 +60,7 @@
     --ink:#45202c; --ink-soft:#6b404c; --ink-faint:#7d525c;
     --red:#a5302f; --gold:#8a4f10; --teal:#a83c20;
     --paper:#fdf0e6; --paper-2:#f8dccb; --line:#ebc9b6; --card:#fffaf5; --rail-glass:rgba(253,240,230,.72);
+    --tint:rgba(168,60,32,.085); --gold-tint:rgba(138,79,16,.12);
     --night:#5e2b49; --night-rgb:94,43,73; --head:#96454c; --horizon:#f3a97a; --glow:#ffd9a8; --on-glow:#45202c;
     --port:#fffaf4; --port-edge:#e0b9a5; --port-lit:#ffffff; --shade:#f3d5c4;
     --fill-strong:linear-gradient(115deg,#5e2b49 0%,#a04c50 100%); --on-main:#ffffff; --note-bg:#fffaf5;
@@ -176,7 +181,6 @@
   .mini-toast.has-undo{display:flex; align-items:center; gap:14px; padding:4px 8px 4px 18px; white-space:nowrap;}
   .mini-toast.has-undo.show{pointer-events:auto;}
   .mini-toast button{min-height:40px; padding:0 12px; border:none; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
-  .mp-new{display:block; width:100%; margin-top:16px; min-height:50px; border:none; border-radius:25px; background:var(--glow); color:var(--on-glow); font-size:calc(16*var(--u)); font-weight:500; cursor:pointer;}
   .mp-load-error{text-align:center; color:var(--ink-soft); font-size:calc(14*var(--u)); line-height:1.7; padding:24px 8px;}
   .mp-load-error button{margin-top:12px; min-height:44px; padding:0 22px; border:none; background:var(--glow); color:var(--on-glow); border-radius:22px; font-size:calc(15*var(--u)); font-weight:500; cursor:pointer;}
 
@@ -209,7 +213,8 @@
   .v2-modal{background:var(--card); border-radius:22px; padding:20px 18px; max-width:340px; width:100%; box-shadow:0 18px 44px rgba(27,35,64,.3); max-height:85vh; display:flex; flex-direction:column;}
   .v2-modal-body{font-size:calc(14.5*var(--u)); color:var(--ink); line-height:1.6; text-align:center; white-space:pre-line; overflow-y:auto;}
   .v2-modal-actions{display:flex; gap:8px; margin-top:16px;}
-  .v2-modal-actions button{flex:1; min-height:44px; padding:0 12px; border-radius:22px; font-size:calc(15*var(--u)); font-weight:500; cursor:pointer;}
+  .v2-modal-actions :is(button,a){flex:1; min-height:44px; padding:0 12px; border-radius:22px; font-size:calc(15*var(--u)); font-weight:500; cursor:pointer;}
+  .v2-modal-actions a{display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none;}
   .v2-btn-ghost{border:none; background:var(--paper-2); color:var(--ink);}
   .v2-btn-solid{border:none; background:var(--fill-strong); color:#fff;}
   .v2-btn-danger{border:none; background:var(--red); color:var(--on-main);}
@@ -233,6 +238,7 @@
   .set-name{font-family:var(--display); font-size:calc(23*var(--u)); line-height:1.3; color:var(--ink);}
   .set-email{font-size:calc(14*var(--u)); color:var(--ink-faint); overflow-wrap:anywhere;}
   .set-row{display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:54px; font-size:calc(16*var(--u)); color:var(--ink); border-bottom:1px solid var(--line); cursor:pointer; text-decoration:none;}
+  button.set-row{width:100%; padding:0; border-width:0 0 1px; background:none; text-align:left;}
   .set-row.set-disabled{cursor:default; color:var(--ink-faint);}
   .set-chev{color:var(--ink-faint);}
   .set-soon{font-size:calc(13*var(--u)); color:var(--ink-faint);}
@@ -329,18 +335,17 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   <div id="paneHome" class="win">
     <img id="winBg" class="win-bg" alt=""><div class="win-veil"></div>
     <div class="win-in">
-      <div class="win-top"><span id="winDate"></span><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar"></span></button></div>
-      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><p id="winSay"></p><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button></div>
+      <div class="win-top"><div class="win-when"><span id="winDate"></span><small class="win-by" translate="no">by. pixel room</small></div><button class="win-store" id="storeBtn" data-action="open-store" data-i18n="store.btn">스토어</button><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar"></span></button></div>
+      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><button id="winSay" class="win-say" data-action="win-say"></button><div class="win-links"><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button><button data-action="win-city" data-i18n="city.more">이 도시 더 보기</button></div></div>
       <div class="win-low"><div id="dailyBox"></div><div id="nextTrip"></div></div>
     </div>
   </div>
   <div id="paneSky" hidden></div>
   <div id="paneTrips" hidden>
     <div class="v2-wrap mp">
-      <header class="mp-top"><h1 class="mp-h" data-i18n="mypage.h">내 여행</h1><button class="line-btn" id="tidyBtn" data-action="tidy-trips" hidden></button></header>
-      <p class="pane-tip"><span data-i18n="trips.tip">다섯 개까지 만들어 둘 수 있어요.</span> <span id="mpCount">0 / 5</span></p>
+      <header class="mp-top"><h1 class="mp-h" data-i18n="mypage.h">내 여행</h1><button class="glow-btn mp-new" id="mpNewBtn" data-action="new-trip"><span aria-hidden="true">+</span> <span data-i18n="trips.new">새 여행</span></button></header>
+      <div class="mp-seats"><span id="mpSlots" aria-hidden="true"></span><p class="pane-tip"><span id="mpTip"></span> <span id="mpCount">0 / 5</span></p><button class="line-btn" id="tidyBtn" data-action="tidy-trips" hidden></button></div>
       <div id="mpList"></div>
-      <button class="mp-new" id="mpNewBtn" data-action="new-trip" data-i18n="mypage.newTrip">새 여행 만들기</button>
       <button class="line-btn" data-action="go-settings" data-i18n="mypage.settingsRow">내 정보 및 옵션</button>
     </div>
   </div>
@@ -372,6 +377,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div class="set-row" id="setStickers" data-action="toggle-stickers">
       <span data-i18n="set.stickers">일정에 붙인 풍경</span><span class="set-row-val" id="setStickersVal"></span>
     </div>
+    <button class="set-row" id="setStore" data-action="open-store"><span data-i18n="store.title">픽셀룸 스토어</span><span class="set-chev">›</span></button>
     <a class="set-row" id="setGuide" href="guide/" target="_blank" rel="noopener">
       <span data-i18n="settings.guide">사용 가이드</span><span class="set-chev">›</span>
     </a>
@@ -567,6 +573,8 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <script src="sky/trip-windows.js"></script>
 <script src="sky/asks.js"></script>
 <script src="sky/kuri-talk.js"></script>
+<script src="sky/city.js"></script>
+<script src="sky/store.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -2438,10 +2446,8 @@ function v2ModalOpen(bodyText, actionsHtml){
 function v2ModalClose(){ const m = document.getElementById('v2Modal'); m.hidden = true; m.classList.remove('sheet'); }
 
 function showLimitModal(){
-  v2ModalOpen(
-    t('alert.tripLimit'),
-    '<button class="v2-btn-solid" data-action="v2modal-close">' + t('common.confirm') + '</button>'
-  );
+  openSheet(`<h3 class="pop-h">${t('trips.fullTitle')}</h3><p class="pop-p">${escapeHTML(t('alert.tripLimit')).replace(/\n/g, ' ')}</p>`,
+    closeBtn() + `<button class="v2-btn-solid" data-action="tidy-go">${t('trips.fullGo')}</button>`);
 }
 async function handleNewTrip(cityId){ // cityId: 꾸리가 고른 도시로 만들 때
   v2ModalClose();
@@ -3405,27 +3411,27 @@ const STATIC_CSS = `
   .s-header h1{font-family:var(--display); font-weight:400; font-size:26px; line-height:1.32; margin:0 0 4px;}
   .s-header p{margin:0;}
   main{position:relative; margin-top:-26px; padding-top:14px; border-radius:26px 26px 0 0; background:var(--paper);}
-  .s-day-head{padding:14px 0 8px;}
+  .s-day-head{padding:22px 0 14px;}
   .s-day-head .s-in{display:flex; justify-content:space-between; align-items:center; gap:16px;}
-  .s-day-idx{font-size:14px; color:var(--ink-faint);}
-  .s-day-date{font-family:var(--display); font-size:20px; line-height:1.35;}
+  .s-day-idx{font-size:14px; font-weight:600; color:var(--teal);}
+  .s-day-date{font-family:var(--display); font-weight:700; font-size:19px; line-height:1.45;}
   .s-day-label{color:var(--ink-soft);}
   .s-stk{width:42px; height:57px; flex:none; border-radius:18px; object-fit:cover; transform:rotate(5deg); box-shadow:0 0 0 2.5px #fff,0 5px 12px rgba(20,30,56,.32);}
-  .s-item .s-in{display:flex; padding-bottom:12px;}
-  .s-time{flex:none; width:52px; font:500 20px/25px var(--num); font-variant-numeric:lining-nums tabular-nums;}
+  .s-item .s-in{display:flex; padding-bottom:22px;}
+  .s-time{flex:none; width:52px; color:var(--teal); font:600 20px/25px var(--num); font-variant-numeric:lining-nums tabular-nums;}
   .s-what{position:relative; flex:1; min-width:0; padding-left:20px;}
-  .s-what::before{content:""; position:absolute; left:5px; top:0; bottom:-12px; width:1px; background:var(--line);}
+  .s-what::before{content:""; position:absolute; left:5px; top:0; bottom:-22px; width:1px; background:var(--line);}
   .s-what::after{content:""; position:absolute; left:1px; top:6px; width:9px; height:12px; border-radius:4px; background:var(--paper); border:1.5px solid var(--teal); box-shadow:0 0 0 3px var(--paper);}
   .s-item.last .s-what::before{bottom:auto; height:12px;}
   .s-day-head + .s-item .s-what::before{top:12px;}
   .s-day-head + .s-item.last .s-what::before{display:none;}
-  .s-place{font-family:var(--display); font-size:17px; line-height:25px;}
-  .s-memo, .s-exp{color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere;}
-  .s-exp{color:var(--teal); font-size:14px;}
+  .s-place{font-weight:600; font-size:16.5px; line-height:25px;}
+  .s-memo, .s-exp{margin-top:4px; color:var(--ink-soft); line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .s-exp{color:var(--gold); font-weight:500; font-size:14px;}
   .s-block{padding:20px 0 4px;}
   .s-title{font-family:var(--display); font-size:21px; margin-bottom:6px;}
-  .s-note{border-top:1px solid var(--line); padding:10px 0;}
-  .s-note-title{font-family:var(--display); font-size:17px;}
+  .s-note{border-top:1px solid var(--line); padding:16px 0; line-height:1.75;}
+  .s-note-title{margin-bottom:4px; font-family:var(--display); font-weight:700; font-size:17px; line-height:1.45;}
   .s-note-content{white-space:pre-wrap;}
   .s-chk.done{color:var(--ink-faint); text-decoration:line-through;}
   .s-sum{display:flex; gap:6px 34px; flex-wrap:wrap;}
@@ -3474,10 +3480,10 @@ function buildStaticGuideHTML(s, stickers = {}, pic = ''){
     : '';
   const night = css.getPropertyValue('--night-rgb').trim(), sky = pic ? ` style="background-image:linear-gradient(rgba(${night},.3),rgba(${night},.2) 40%,rgba(${night},.84)),url('${pic}')"` : '';
   return `<!DOCTYPE html><html lang="${curLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHTML(s.title || t('share.defaultTitle'))}</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Gowun+Batang&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
-<style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--night','--head','--display','--num','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">${LANG_FONT[curLang] ? `<link href="${LANG_FONT[curLang]}" rel="stylesheet">` : ''}
+<style>:root{${['--ink','--ink-soft','--ink-faint','--paper','--line','--teal','--gold','--night','--head','--display','--num','--body'].map(k => k + ':' + css.getPropertyValue(k).trim().replace(/"/g, "'")).join(';')}}${STATIC_CSS}</style></head><body>
 <header class="s-header"${sky}><div class="s-in"><h1>${escapeHTML(s.title || t('share.defaultTitle'))}</h1>${meta.startDate ? `<p>${escapeHTML(tripDatesLabel(meta))}</p>` : ''}<p>${s.travelers.map(personName).map(escapeHTML).join(', ')}</p></div></header>
-<main>${daysHTML}<div class="s-in">${notesHTML}${linksHTML}${expHTML}<div class="s-foot">Travel Template</div></div></main>
+<main>${daysHTML}<div class="s-in">${notesHTML}${linksHTML}${expHTML}<div class="s-foot">Travel Template by. pixel room</div></div></main>
 </body></html>`;
 }
 
@@ -3686,7 +3692,11 @@ document.addEventListener('click', e => {
   if(!btn) return;
   const a = btn.dataset.action;
   if(a === 'home-tab'){ if(currentScreen === 'editor') goBackToMypage(); showHomeTab(btn.dataset.tab); return; }
-  if(a === 'win-next'){ renderWindow('next'); return; }
+  if(a === 'win-next'){ cityNext(); return; }
+  if(a === 'win-say'){ sayNext(); return; }
+  if(a === 'win-city'){ openCity(); return; }
+  if(a === 'open-store'){ openStore(); return; }
+  if(a === 'tidy-go'){ v2ModalClose(); tidying = true; renderTrips(); window.scrollTo(0, 0); return; }
   if(a === 'daily-fill'){ dailyFill(document.getElementById('dailyText').value); return; }
   if(a === 'daily-edit'){ dailyEditing = true; renderDaily(); document.getElementById('dailyText').focus(); return; }
   if(a === 'daily-swap'){ dailySwap(); return; }

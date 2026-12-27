@@ -44,7 +44,7 @@ function renderMonth(){
     <div class="month-grid" id="monthGrid"><div style="grid-column:span ${info.lead || 1}"${info.lead ? '' : ' hidden'}></div>${info.days.map(dayCell).join('')}</div>
     ${missRow(info.missed)}
     <button class="line-btn" data-action="month-save"${info.filled ? '' : ' hidden'}>${t('month.save')}</button></div>
-    ${twinPart()}${gotPart()}`;
+    ${twinPart()}${gotPart()}${storePart()}`;
 }
 function toggleGot(){ gotAll = !gotAll; renderMonth(); if(!gotAll) document.querySelector('.got').scrollIntoView({ block: 'start' }); }
 function monthGo(by){
@@ -111,7 +111,7 @@ async function monthPicture(y, m){
     if(x.e) g.drawImage(imgs[x.e.s], 0, 16, 200, 239, cx, cy, w, h); else { g.fillStyle = v('--shade'); g.fillRect(cx, cy, w, h); }
     g.restore();
   });
-  g.fillStyle = v('--ink-soft'); g.font = '400 30px ' + body; g.textAlign = 'right'; g.fillText('Travel Template', W - 72, H - 44);
+  g.fillStyle = v('--ink-soft'); g.font = '400 30px ' + body; g.textAlign = 'right'; g.fillText('Travel Template by. pixel room', W - 72, H - 44);
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 async function saveMonth(){

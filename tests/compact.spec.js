@@ -23,13 +23,13 @@ test('여행 화면의 그림은 예전 두께의 반이고, 첫 일정이 화�
   for (const [size, old] of [[{ width: 390, height: 844 }, 329], [{ width: 360, height: 640 }, 262]]) {
     await open(page, size);
     expect((await box(page, '#tripTop')).height, '그림').toBeLessThanOrEqual(old / 2 + 4);
-    expect((await box(page, '.tl-item')).top, '첫 일정').toBeLessThan(310);
+    expect((await box(page, '.tl-item')).top, '첫 일정').toBeLessThan(322);
   }
 });
 
-test('하루 일정이 차지하는 높이가 예전의 3분의 2 아래다', async ({ page }) => {
+test('하루 일정은 숨 쉴 틈을 두되, 할 일 셋이 있는 날이 화면의 3분의 1을 크게 넘지 않는다', async ({ page }) => {
   await open(page);
-  expect((await box(page, '#day-d2')).height, '보기').toBeLessThan(270);
+  expect((await box(page, '#day-d2')).height, '보기').toBeLessThan(300);
   await page.evaluate(() => setMode('edit'));
   expect((await box(page, '#day-d2')).height, '수정').toBeLessThan(560);
 });

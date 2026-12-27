@@ -16,7 +16,7 @@ async function open(page, bag) {
   await page.evaluate(async () => { await openTrip('t1'); setMode('view'); });
 }
 
-test('일정 글 뒤는 테마의 종이색 한 가지다. 색 띠도 구름도 깔지 않는다', async ({ page }) => {
+test('일정 글 뒤는 테마의 종이색 한 가지다. 날짜 줄만 옅은 띠에 올리고, 그림도 구름도 깔지 않는다', async ({ page }) => {
   await open(page);
   for (const th of ['a', 'b', 'c', 'd', 'e']) {
     const r = await page.evaluate(th => {
@@ -24,13 +24,14 @@ test('일정 글 뒤는 테마의 종이색 한 가지다. 색 띠도 구름도 
       const probe = document.body.appendChild(document.createElement('i')); probe.style.cssText = 'color:var(--ink);background:var(--paper)';
       const want = getComputedStyle(probe).color, paper = getComputedStyle(probe).backgroundColor; probe.remove();
       const bad = [];
-      document.querySelectorAll('.day-head, .tl-item, .tl, .day-card, #daysContainer, .sched-end').forEach(el => {
+      document.querySelectorAll('.tl-item, .tl, .day-card, #daysContainer, .sched-end').forEach(el => {
         const c = getComputedStyle(el);
         if (c.backgroundImage !== 'none' || !['rgba(0, 0, 0, 0)', paper].includes(c.backgroundColor)) bad.push(el.className || el.id);
       });
       if (getComputedStyle(document.getElementById('daysContainer'), '::before').content !== 'none') bad.push('구름');
+      const head = getComputedStyle(document.querySelector('.day-head')); if (head.backgroundImage !== 'none' || !(parseFloat(head.backgroundColor.split(',')[3]) <= .13)) bad.push('날짜 띠 ' + head.backgroundColor);
       if (getComputedStyle(document.getElementById('tripSheet')).backgroundColor !== paper) bad.push('바탕');
-      return { bad, ink: [...document.querySelectorAll('.tl-place, .tl-time-view, .day-date-view')].every(el => getComputedStyle(el).color === want) };
+      return { bad, ink: [...document.querySelectorAll('.tl-place, .day-date-view')].every(el => getComputedStyle(el).color === want) };
     }, th);
     expect(r, th).toEqual({ bad: [], ink: true });
   }
@@ -48,8 +49,8 @@ test('해 지는 시각도 무지개 띠도 없다. 시각과 글이 겹치지 �
 
 test('여행 제목에서 꾸리가 꿈꿀 여행지 그림을 찾는다', async ({ page }) => {
   await page.goto('/');
-  const r = await page.evaluate(() => ['교토·오사카 벚꽃 여행', 'Weekend in Lisbon', '제주 가족 여행', '빈손 여행', 'Romeo and me', '東京旅行', '巴黎'].map(s => placePic(s, 'c')));
-  expect(r).toEqual(['sky/city/kyoto-day.webp', 'sky/city/lisbon-day.webp', 'sky/st/45.webp', '', '', 'sky/city/tokyo-day.webp', 'sky/city/paris-day.webp']);
+  const r = await page.evaluate(() => ['교토·오사카 벚꽃 여행', 'Weekend in Lisbon', '제주 가족 여행', '빈손 여행', 'Romeo and me', '東京旅行', '巴黎', '베니스에서 사흘', '스위스 한 바퀴', '세부 여행', '하와이'].map(s => placePic(s, 'c')));
+  expect(r).toEqual(['sky/city/kyoto-day.webp', 'sky/city/lisbon-day.webp', 'sky/city/jeju-day.webp', '', '', 'sky/city/tokyo-day.webp', 'sky/city/paris-day.webp', 'sky/city/venice-day.webp', 'sky/city/zermatt-day.webp', 'sky/st/52.webp', 'sky/city/honolulu-day.webp']);
 });
 
 test('받은 풍경을 날짜에 붙이고, 떼고, 숨길 수 있다. 여행 문서에는 아무것도 안 적힌다', async ({ page }) => {

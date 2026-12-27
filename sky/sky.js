@@ -6,8 +6,8 @@ const pad2 = n => String(n).padStart(2, '0');
 
 // 일본어·중국어 제목 글꼴은 그 언어를 쓸 때만 내려받는다.
 const LANG_FONT = {
-  ja: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap',
-  zh: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap',
+  ja: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap',
+  zh: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap',
 };
 function langFonts(){
   const href = LANG_FONT[curLang]; if(!href || document.querySelector('link[href="' + href + '"]')) return;
@@ -94,10 +94,11 @@ function storyBook(id){
   }
   return storyBooks[id];
 }
-const cityDate = (c, now) => new Intl.DateTimeFormat('en-CA', { timeZone: c.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+const dtfs = {}, dtf = (loc, opt) => { const k = loc + JSON.stringify(opt); return dtfs[k] || (dtfs[k] = new Intl.DateTimeFormat(loc, opt)); };   // 만드는 데 오래 걸려서 한 번만 만든다
+const cityDate = (c, now) => dtf('en-CA', { timeZone: c.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 function calDay(cal, c, now){ // 음력·이슬람력의 월일(월*100+일). 윤달이거나 못 구하면 0
   try{
-    const p = new Intl.DateTimeFormat('en-u-ca-' + cal, { timeZone: c.tz, month: 'numeric', day: 'numeric' }).formatToParts(now), v = k => p.find(x => x.type === k).value;
+    const p = dtf('en-u-ca-' + cal, { timeZone: c.tz, month: 'numeric', day: 'numeric' }).formatToParts(now), v = k => p.find(x => x.type === k).value;
     return /^\d+$/.test(v('month')) ? v('month') * 100 + +v('day') : 0;
   }catch(e){ return 0; }
 }
@@ -115,7 +116,8 @@ function festOn(rule, c, now){ // 규칙 적는 법은 stories.js 맨 위
 }
 function storiesNow(c, now){
   const b = storyBook(c.id), ph = THEME_SKY[themeNow()], m = (+cityDate(c, now).slice(5, 7) + (c.lat < 0 ? 6 : 0)) % 12;   // 남반구는 계절이 반대
-  return { fest: Object.keys(b).filter(k => /\d/.test(k) && festOn(k, c, now)).flatMap(k => b[k]), rest: [...b[['winter', 'spring', 'summer', 'autumn'][Math.floor(m / 3)]], ...b[ph], c.say[ph]] };
+  const own = [...b[['winter', 'spring', 'summer', 'autumn'][Math.floor(m / 3)]], ...b[ph], c.say[ph]], any = b.any || [];   // 지금 이야기와 언제나 이야기를 하나씩 번갈아
+  return { fest: Object.keys(b).filter(k => /\d/.test(k) && festOn(k, c, now)).flatMap(k => b[k]), rest: Array.from({ length: Math.max(own.length, any.length) }, (_, i) => [own[i], any[i]]).flat().filter(Boolean) };
 }
 function cityStory(c, now, n){ // 특별한 날에는 그 이야기를 한 번 걸러 한 번씩
   const { fest, rest } = storiesNow(c, now), at = (a, i) => a[i % a.length];
@@ -137,13 +139,24 @@ function sunGap(c, now, theme){ // 해 뜨는(지는) 때와 지금 사이의 �
   const kind = THEME_SKY[theme] === 'dawn' ? 'rise' : 'set';
   return Math.min(...[-1, 0, 1].map(o => { const s = sunTimes(new Date(+now + o * DAY_MS), c.lat, c.lon)[kind]; return s ? Math.abs(s - now) / 6e4 : 1e9; }));
 }
+// 새벽(노을)에 가까운 차례로 [차이, 도시]. 겨울 레이캬비크처럼 점심때 해가 뜨는 곳은 뒤로 미룬다(새벽인데 '오후 12시'로 보인다)
+function cityNear(now, theme){
+  const [lo, hi] = THEME_SKY[theme] === 'dawn' ? [4, 9] : [16, 21], odd = c => { const h = parseInt(cityClock(c, now), 10); return h < lo || h > hi; };
+  return CITIES.map(c => [sunGap(c, now, theme) + (odd(c) ? 1e4 : 0), c]).sort((a, b) => a[0] - b[0]);
+}
+// 넘겨 볼 때는 더 넓게: 시계가 새벽(노을)으로 읽히는 도시 모두, 낮밤은 지금 그때인 도시 모두. 그래도 적으면 가까운 곳부터 여덟
+function cityWide(now, theme = themeNow()){
+  const ph = THEME_SKY[theme];
+  if(ph === 'dawn' || ph === 'dusk') return cityNear(now, theme).filter((x, i) => i < 8 || x[0] < 1e4).map(x => x[1]);
+  const on = c => cityPhase(c, now) === ph, noon = c => Math.abs(sunTimes(now, c.lat, c.lon).noon - now);
+  const all = CITIES.filter(on), more = CITIES.filter(c => !on(c)).sort((a, b) => ph === 'day' ? noon(a) - noon(b) : noon(b) - noon(a));
+  return all.concat(more.slice(0, Math.max(0, 8 - all.length)));
+}
 // 새벽·노을은 짧아서 딱 맞는 도시가 없을 때가 있다. 그때는 가장 가까운 min 곳까지 넣는다.
 function cityPool(now, theme = themeNow(), min = 2){
   const ph = THEME_SKY[theme];
   if(ph === 'dawn' || ph === 'dusk'){
-    // 겨울 레이캬비크처럼 점심때 해가 뜨는 곳은 뒤로 미룬다(새벽인데 '오후 12시'로 보인다)
-    const [lo, hi] = ph === 'dawn' ? [4, 9] : [16, 21], odd = c => { const h = parseInt(cityClock(c, now), 10); return h < lo || h > hi; };
-    return CITIES.map(c => [sunGap(c, now, theme) + (odd(c) ? 1e4 : 0), c]).sort((a, b) => a[0] - b[0]).filter((x, i) => i < min || x[0] <= 60).map(x => x[1]);
+    return cityNear(now, theme).filter((x, i) => i < min || x[0] <= 60).map(x => x[1]);
   }
   const all = CITIES.filter(c => cityPhase(c, now) === ph), toNoon = c => sunTimes(now, c.lat, c.lon).noon - now;
   const best = theme === 'b' ? all.filter(c => toNoon(c) > 0) : theme === 'c' ? all.filter(c => Math.abs(toNoon(c)) < 4 * 36e5 && !sunSoon(c, now)) : all;   // 안개는 오전, 한낮은 해가 높을 때
@@ -338,13 +351,16 @@ function renderSky(justFilled){ if(!daily) return; renderDaily(justFilled); if(h
 let winSeen = [];
 function renderWindow(how){
   const now = new Date();
-  if(how === 'next' || !winCity || !(how === 'tick' ? cityFits(winCity, now) : cityPool(now).includes(winCity))){
+  const near = cityPool(now), wide = cityWide(now);
+  if(how === 'next' || !winCity || !(near.includes(winCity) || winSeen.length && wide.includes(winCity) || how === 'tick' && cityFits(winCity, now))){
     let last = ''; try{ last = localStorage.getItem('ttv2-city') || ''; }catch(e){}
     if(how === 'next' && winCity){ // 한 바퀴 다 돌 때까지 본 도시는 빼고 고른다
       winSeen.push(winCity.id);
-      if(cityPool(now, themeNow(), 2).every(c => winSeen.includes(c.id))) winSeen = [winCity.id];
+      if(wide.every(c => winSeen.includes(c.id))) winSeen = [winCity.id];
     }
-    winCity = pickCity(now, how === 'next' ? winSeen : winCity ? winCity.id : last, how === 'next' ? 2 : 1);
+    // 지금 딱 그때인 도시부터, 다 보면 가까운 곳까지 넓혀 간다
+    const left = [near, wide].map(p => p.filter(c => !winSeen.includes(c.id))).find(p => p.length);
+    winCity = how === 'next' ? left[Math.floor(Math.random() * left.length)] : pickCity(now, winCity ? winCity.id : last, 1);
     winTurn = storyTurn(winCity.id);
     try{ localStorage.setItem('ttv2-city', winCity.id); }catch(e){}
   }

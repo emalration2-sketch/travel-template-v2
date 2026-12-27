@@ -3,7 +3,7 @@
 const WORDS = {
   /* 수집품 */
   'nav.sky': ['수집품', 'Collection', 'コレクション', '收藏'],
-  'album.tip': ['하루 한 칸을 채운 날마다 창이 하나씩 열려요.', 'Each day you fill opens one window.', '一日ひとマス埋めるたびに、窓がひとつ開きます。', '每填好一天，就会打开一扇窗。'],
+  'album.tip': ['여행이 없는 날에도 하루 한 칸을 채우면 창이 하나씩 열려요.', 'Fill one square a day, trip or no trip, and a window opens.', '旅行のない日でも、一日ひとマス埋めると窓がひとつ開きます。', '不旅行的日子也可以，每填好一天就会打开一扇窗。'],
   'month.count': ['이 달에는 {n}번 열었어요.', 'You opened {n} this month.', '今月は{n}回開けました。', '这个月打开了{n}次。'],
   'month.miss': ['비어 있는 날이 {n}일 있어요.', '{n} days are empty.', '空いている日が{n}日あります。', '有{n}天还空着。'],
   'month.miss1': ['비어 있는 날이 하루 있어요.', 'One day is empty.', '空いている日が一日あります。', '有一天还空着。'],
@@ -40,6 +40,19 @@ const WORDS = {
   'kuri.back.line': ['{p} 잘 다녀왔어요?', 'How was {p}?', '{p}、おかえりなさい', '{p}玩得好吗？'],
   'kuri.back.go': ['여행 돌아보기', 'Look back on it', '旅をふり返る', '回顾这次旅行'],
 
+  'city.more': ['이 도시 더 보기', 'About this city', 'この街をもっと', '了解这座城市'],
+  'city.what': ['이런 곳이에요', 'What it’s like', 'こんな所です', '这是个怎样的地方'],
+  'city.soon': ['곧 있는 날', 'Coming up', 'もうすぐの日', '快到的日子'],
+  'city.how': ['여행을 만들면 ‘{p} 여행’ 일정표가 열려요. 날짜는 나중에 정해도 돼요.', 'This opens a new plan called “Trip to {p}”. You can set the dates later.', '作ると「{p}の旅」の日程表が開きます。日付はあとで決めても大丈夫です。', '新建后会打开“{p}之旅”的行程表，日期可以以后再定。'],
+  'city.mine': ['만들어 둔 여행 ‘{t}’이 있어요.', 'You already have a trip here: “{t}”.', '作ってある旅行「{t}」があります。', '你已经建了“{t}”。'],
+  'store.btn': ['스토어', 'Store', 'ストア', '商店'],
+  'store.title': ['픽셀룸 스토어', 'Pixelroom Store', 'ピクセルルームストア', 'Pixelroom 商店'],
+  'store.soon': ['창가에서 모은 풍경을 진짜 마그넷으로 준비하고 있어요. 문을 열면 이 버튼이 스토어로 이어져요.', 'We’re preparing real magnets of the views you collect. When the store opens, this button will take you there.', '集めた風景を本物のマグネットにする準備をしています。開店したら、このボタンからストアへ行けます。', '我们正在把你收集的风景做成真正的冰箱贴，目前还在准备。开店后，点这个按钮就能进入商店。'],
+  'store.open': ['창가에서 모은 풍경을 마그넷으로 만나 보세요. 스토어는 새 창에서 열려요.', 'Take home the views you collect as real magnets. The store opens in a new window.', '集めた風景をマグネットでどうぞ。ストアは新しい画面で開きます。', '把收集的风景变成冰箱贴带回家。商店会在新窗口打开。'],
+  'store.go': ['스토어 열기', 'Open the store', 'ストアを開く', '打开商店'],
+  'store.home': ['픽셀룸 홈페이지', 'Pixelroom website', 'ピクセルルームのサイト', 'Pixelroom 官网'],
+  'store.part': ['모은 풍경을 냉장고에', 'Views for your fridge', '集めた風景を冷蔵庫に', '把风景贴上冰箱'],
+  'store.tip': ['여기에 모은 창문 모양 그대로 마그넷을 만들고 있어요.', 'We’re making magnets shaped just like these windows.', 'ここにある窓の形そのままのマグネットを作っています。', '我们正在制作和这里一样的窗形冰箱贴。'],
   'pick.title': ['이런 곳은 어때요?', 'How about one of these?', 'こんな所はどうですか？', '这些地方怎么样？'],
   'pick.how': ['꾸리가 지금 고른 세 곳이에요. 마음에 드는 곳으로 여행을 만들어 두면 떠날 때까지 같이 준비해요.', 'Three places Kkuri picked just now. Make a trip and Kkuri will help you get ready.', 'クリが今選んだ三か所です。旅行を作っておくと、出発まで一緒に準備します。', '这是酷里刚挑的三个地方。建好旅行，酷里会陪你准备到出发。'],
   'pick.now': ['지금 {c}', '{c} there now', '今は{c}', '那里现在{c}'],
@@ -88,7 +101,12 @@ const WORDS = {
 
   /* 여행 목록 */
   'nav.toMypage': ['내 여행', 'My trips', 'マイ旅行', '我的旅行'],
-  'trips.tip': ['여행은 다섯 개까지 만들 수 있어요.', 'You can keep up to five trips.', '旅行は五つまで作れます。', '最多可以建五个旅行。'],
+  'trips.new': ['새 여행', 'New trip', '新しい旅行', '新旅行'],
+  'trips.left': ['{n}개 더 만들 수 있어요.', 'Room for {n} more trips.', 'あと{n}つ作れます。', '还能再建{n}个。'],
+  'trips.left1': ['하나 더 만들 수 있어요.', 'Room for one more trip.', 'あと一つ作れます。', '还能再建一个。'],
+  'trips.full': ['다섯 자리가 다 찼어요.', 'All five places are taken.', '五つの枠がいっぱいです。', '五个位置都满了。'],
+  'trips.fullTitle': ['다섯 자리가 다 찼어요', 'All five places are taken', '五つの枠がいっぱいです', '五个位置都满了'],
+  'trips.fullGo': ['정리하러 가기', 'Tidy up', '整理する', '去整理'],
   'trips.tidy': ['정리', 'Tidy up', '整理', '整理'],
   'trips.tidyEnd': ['정리 끝', 'Done', '整理を終える', '整理好了'],
   'trips.none': ['여행을 하나 만들면 일정, 메모, 지출, 예약 자료를 한곳에 모아 둘 수 있어요.', 'Make a trip to keep its plan, notes, spending and bookings in one place.', '旅行をひとつ作ると、予定、メモ、支出、予約の資料をまとめておけます。', '建一个旅行，就能把行程、备注、支出和预订资料放在一起。'],
@@ -194,7 +212,7 @@ const WORDS = {
 
   /* 여행 창 모음 */
   'twin.title': ['여행 창 모음', 'Trip windows', '旅の窓', '旅行之窗'],
-  'twin.tip': ['여행하는 날에 채운 하루 한 칸을 그림 한 장으로 모아 드려요.', 'The daily squares you filled on a trip, together in one picture.', '旅行中に埋めた一日ひとマスを、一枚の絵にまとめます。', '把旅行那几天填好的每日一格，集成一张图。'],
+  'twin.tip': ['매일 채운 칸 가운데 여행하는 날에 채운 것은, 여기에 그림 한 장으로도 모아 드려요.', 'Squares you filled on trip days also gather here as one picture.', '毎日埋めたマスのうち、旅行の日の分はここに一枚の絵としてもまとまります。', '每天填的格子里，旅行那几天的还会在这里集成一张图。'],
   'twin.none': ['여행하는 날에 하루 한 칸을 채우면, 그 여행의 창이 여기에 그림 한 장으로 모여요.', 'Fill your daily square while you travel and the windows of that trip gather here as one picture.', '旅行する日に一日ひとマスを埋めると、その旅の窓がここに一枚の絵としてまとまります。', '旅行的日子里填好每日一格，那次旅行的窗就会在这里集成一张图。'],
   'twin.count': ['{n}일 중 {k}일을 채웠어요', '{k} of {n} days filled', '{n}日のうち{k}日を埋めました', '{n}天里填了{k}天'],
   'twin.open': ['여행 창 모음 보기', 'See trip windows', '旅の窓を見る', '查看旅行之窗'],

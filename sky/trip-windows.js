@@ -66,7 +66,7 @@ async function tripPicture(tr, words){
     });
     y += tall(r);
   });
-  g.fillStyle = v('--ink-soft'); g.font = '400 28px ' + body; g.textAlign = 'right'; g.fillText('Travel Template', W - 64, c.height - 40);
+  g.fillStyle = v('--ink-soft'); g.font = '400 28px ' + body; g.textAlign = 'right'; g.fillText('Travel Template by. pixel room', W - 64, c.height - 40);
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 

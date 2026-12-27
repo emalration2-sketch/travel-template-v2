@@ -6,7 +6,8 @@ function tripPic(title, id, theme = themeNow()){
   return 'sky/wide/' + pad2(p ? p.st : SOMEWHERE[h % SOMEWHERE.length]) + '.webp';
 }
 // 여행의 창. 도시 그림은 세로로 길어서 랜드마크 둘레만 확대해 보여 준다(.city)
-const PANE_X = { sydney: '-68%', london: '-62%', kyoto: '-44%' };   // 랜드마크가 그림 오른쪽에 있는 곳
+const PANE_X = { sydney: '-68%', london: '-62%', kyoto: '-44%',   // 랜드마크가 그림 가운데가 아닌 곳
+  jeju: '-56%', busan: '-53%', gyeongju: '-54%', osaka: '-49%', sapporo: '-49%', taipei: '-51%', shanghai: '-47%', hoian: '-54%', bali: '-54%', siemreap: '-47%', kualalumpur: '-51%', petra: '-48%', marrakech: '-54%', prague: '-47%', venice: '-57%', budapest: '-45%', santorini: '-72%', edinburgh: '-72%', zermatt: '-48%', vancouver: '-65%', mexicocity: '-51%', buenosaires: '-56%', queenstown: '-51%' };
 const paneImg = (src, cls = '') => `<span class="pane trip-pane${src.includes('/city/') ? ' city' : ''} ${cls}"${PANE_X[(/city\/(\w+)-/.exec(src) || [])[1]] ? ` style="--px:${PANE_X[/city\/(\w+)-/.exec(src)[1]]}"` : ''}><img src="${src}" alt="" decoding="async"></span>`;
 const tripImg = (tr, cls) => paneImg(tripPic(tr.title, tr.id), cls);
 // 통화마다 쓴 돈의 합. { '엔': 1700 }
@@ -50,15 +51,19 @@ function tripCard(tr, i, n, big){
 function renderTrips(){
   const list = orderedTrips(), near = (tripsByNear(list)[0] || {}).tr || list[0];
   // 5개 상한은 "내가 만든 여행" 기준 — 초대로 참여한 남의 여행은 세지 않는다(6/5 같은 표시 방지)
-  document.getElementById('mpCount').textContent = list.filter(tr => tr.ownerUid === currentUser.uid).length + ' / 5';
+  const own = list.filter(tr => tr.ownerUid === currentUser.uid).length, left = 5 - own;
+  document.getElementById('mpCount').textContent = own + ' / 5';
+  document.getElementById('mpSlots').innerHTML = [0, 1, 2, 3, 4].map(i => `<i${i < own ? ' class="on"' : ''}></i>`).join('');
+  document.getElementById('mpTip').textContent = t(left < 1 ? 'trips.full' : left === 1 ? 'trips.left1' : 'trips.left', { n: left });
   if(!list.length) tidying = false;
   const box = document.getElementById('mpList'), btn = document.getElementById('tidyBtn');
   btn.hidden = !list.length; btn.textContent = t(tidying ? 'trips.tidyEnd' : 'trips.tidy');
   document.getElementById('paneTrips').classList.toggle('tidying', tidying);
   // 정리하는 동안에는 내가 정한 순서 그대로, 평소에는 가장 가까운 여행이 큰 창으로 맨 앞에
   const shown = tidying ? list : [near, ...list.filter(tr => tr !== near)].filter(Boolean);
-  box.innerHTML = shown.length ? shown.map(tr => tripCard(tr, list.indexOf(tr), list.length, !tidying && tr === near)).join('')
-    : `<div class="mp-none">${kuriScene({ mood: 'none', days: 1, pic: 'sky/st/88.webp' })}<p>${t('trips.none')}</p>${goBtn('kuri-again', 'trips.picks')}</div>`;
+  const add = left > 0 && !tidying ? `<button class="mp-add" id="mpAdd" data-action="new-trip"><i class="stk pane" aria-hidden="true"></i><span>${t('mypage.newTrip')}</span></button>` : '';   // 목록 끝의 빈 창
+  box.innerHTML = shown.length ? shown.map(tr => tripCard(tr, list.indexOf(tr), list.length, !tidying && tr === near)).join('') + add
+    : `<div class="mp-none">${kuriScene({ mood: 'none', days: 1, pic: 'sky/st/88.webp' })}<p>${t('trips.none')}</p><button class="glow-btn" id="mpAdd" data-action="new-trip">${t('mypage.newTrip')}</button>${goBtn('kuri-again', 'trips.picks')}</div>`;
 }
 
 /* ---------- 여행 하나: 위의 하늘 ---------- */

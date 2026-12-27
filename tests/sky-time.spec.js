@@ -60,7 +60,7 @@ test('해가 뜨고 지는 이야기는 드물다', async ({ page }) => {
     const t = CITIES.flatMap(c => [...Object.values(c.say).map(x => x[0]), ...Object.values(storyBook(c.id)).flat().map(x => x[0])]);
     return [t.filter(x => /해가 |햇빛|노을|일몰|일출|해 지|해 뜨/.test(x)).length, t.length];
   });
-  expect(all).toBeGreaterThanOrEqual(300); expect(sun / all).toBeLessThan(.03);
+  expect(all).toBeGreaterThanOrEqual(860); expect(sun / all).toBeLessThan(.03);
 });
 
 test('곡선은 낮에는 일출에서 일몰까지, 밤에는 일몰에서 다음 일출까지다', async ({ page }) => {
@@ -82,7 +82,8 @@ test('도시마다 네 시간대 문구가 있고 네 언어로 다 있다', asy
   await page.goto('/');
   const bad = await page.evaluate(() => {
     const out = []; const L = ['ko', 'en', 'ja', 'zh'];
-    if (CITIES.length !== 24) out.push('도시 ' + CITIES.length);
+    if (CITIES.length !== 48) out.push('도시 ' + CITIES.length);
+    CITIES.forEach(c => { if (Object.keys(storyBook(c.id)).filter(k => k === 'any').length !== 1 || storyBook(c.id).any.length < 4) out.push(c.id + ' 언제 봐도 되는 이야기'); });
     CITIES.forEach(c => L.forEach((l, i) => {
       if (!c.name[i]) out.push(c.id + ' 이름 ' + l);
       ['dawn', 'day', 'dusk', 'night'].forEach(p => { if (!(c.say[p] || [])[i]) out.push([c.id, p, l].join(' ')); });
@@ -105,4 +106,14 @@ test('여행 기간은 네 언어 모두 그 언어의 날짜로 적는다. 올�
   expect(flat[2]).toEqual(['2027年4月3日~5日', '2026年12月28日~2027年1月2日', '12月28日']);
   expect(flat[3]).toEqual(['2027年4月3日~5日', '2026年12月28日~2027年1月2日', '12月28日']);
   expect(flat[1][0]).toBe('April3~5,2027'); expect(flat[1][2]).toBe('December28');
+});
+
+test('도시마다 네 시간대 그림이 있고, 언제 봐도 되는 이야기가 시간대와 상관없이 섞여 나온다', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.evaluate(() => CITIES.map(c => c.id));
+  expect(new Set(ids).size).toBe(ids.length);
+  const fs = require('fs'), path = require('path'), at = p => path.join(__dirname, '..', 'sky', 'city', p);
+  expect(ids.flatMap(id => ['dawn', 'day', 'dusk', 'night'].map(p => id + '-' + p + '.webp')).filter(f => !fs.existsSync(at(f)))).toEqual([]);
+  const r = await page.evaluate(() => CITIES.filter(c => ['a', 'd'].some(th => { applyTheme(th); const now = new Date('2027-05-20T00:00:00Z'), any = storyBook(c.id).any.map(x => x[0]); return ![0, 1, 2, 3].some(n => any.includes(cityStory(c, now, n)[0])); })).map(c => c.id));
+  expect(r).toEqual([]);
 });

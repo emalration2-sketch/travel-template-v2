@@ -95,10 +95,10 @@ function placeOf(title) {
     if (i >= 0 && i < pos) { pos = i; best = hit; }
   });
   CITIES.forEach(c => look(c.name, { c }));
-  PLACE_PICS.forEach(([names, st]) => look(names, { st }));
+  PLACE_PICS.forEach(([names, to]) => look(names, typeof to === 'string' ? { c: CITIES.find(c => c.id === to) } : { st: to }));
   return best;
 }
-// 작은 그림. 도시 24곳은 테마의 하늘로, 그 밖은 풍경으로. 모르면 ''
+// 작은 그림. 도시 48곳은 테마의 하늘로, 그 밖은 풍경으로. 모르면 ''
 function placePic(title, theme = themeNow()) {
   const p = placeOf(title);
   return !p ? '' : p.c ? cityPic(p.c.id, theme) : 'sky/st/' + pad2(p.st) + '.webp';
