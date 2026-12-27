@@ -44,7 +44,7 @@ function renderSettle(){
   box.innerHTML = `<section class="settle"><h3>${t('settle.title')}</h3>
     ${rows.length ? `<ul class="settle-list">${rows.join('')}</ul>` : `<p>${t('settle.even')}</p>`}
     ${st.none ? `<p class="settle-left">${t('settle.left', { n: st.none })}</p>` : ''}
-    <details class="settle-how" data-noprint><summary>${t('settle.how')}</summary>${st.sums.map(s => `<table><tr><th></th><th>${t('settle.paid')}</th><th>${t('settle.share')}</th></tr>${s.each.map(([p, a, b]) => `<tr><td>${escapeHTML(personName(p))}</td><td>${escapeHTML(money(a, s.cur))}</td><td>${escapeHTML(money(b, s.cur))}</td></tr>`).join('')}</table>`).join('')}</details>
+    <details class="settle-how" data-noprint><summary>${t('settle.how')}${icon('down')}</summary>${st.sums.map(s => `<table><tr><th></th><th>${t('settle.paid')}</th><th>${t('settle.share')}</th></tr>${s.each.map(([p, a, b]) => `<tr><td>${escapeHTML(personName(p))}</td><td>${escapeHTML(money(a, s.cur))}</td><td>${escapeHTML(money(b, s.cur))}</td></tr>`).join('')}</table>`).join('')}</details>
     <div class="settle-go" data-noprint>${rows.length ? `<button class="line-btn" data-action="settle-send">${t('settle.send')}</button>` : ''}${st.none ? pick : ''}</div></section>`;
 }
 const paidBy = ex => ex.by ? `<small class="exp-by">${escapeHTML(t('settle.by', { p: personName(ex.by) }))}${ex.who && ex.who.length ? ` <span>${escapeHTML(t('settle.only', { p: ex.who.map(personName).join(', ') }))}</span>` : ''}</small>` : '';

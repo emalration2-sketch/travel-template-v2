@@ -33,7 +33,7 @@ Planning a trip shouldn't mean juggling a notes app, a group chat and a spreadsh
 Travel Template keeps your itinerary, expenses, notes and bookings in one trip, and everyone you travel with can edit it.
 
 ■ DAY-BY-DAY ITINERARY
-• Add days with a date and a title
+• Pick the day you leave and the day you return, and every date is filled in
 • Note the time, place and details of each stop; web addresses become tappable links
 • Move stops up or down with a tap
 
@@ -41,6 +41,7 @@ Travel Template keeps your itinerary, expenses, notes and bookings in one trip, 
 • Add costs to each stop and see them together in the Expenses tab, with date and place
 • Pick from 15 currencies (KRW, JPY, USD, EUR and more) or type your own
 • See the total for each currency at a glance
+• Choose who paid and see who owes whom
 
 ■ NOTES & CHECKLISTS
 • Turn any note into a checklist, perfect for packing
@@ -56,12 +57,14 @@ Travel Template keeps your itinerary, expenses, notes and bookings in one trip, 
 • Changes reach every member in real time
 • Trip owners can remove members or lock the trip to stop edits
 • A member activity log shows who joined
+• Q&A: everyone gets the same question each day, and answering opens the others’ answers
 
 ■ SAVE & SHARE
 • Save the whole plan as a PDF to keep or send
 • Share a guide file with the itinerary, notes, links and expense totals
 
 ■ ALSO
+• Trip windows: the daily squares you filled on a trip, gathered in one picture
 • Five color themes, including a dark one
 • English, Korean, Japanese and Simplified Chinese
 • Free. You see an ad only if you choose to watch one to open a window you missed

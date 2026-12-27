@@ -31,7 +31,7 @@
 | 개인 정보 › 사용자 ID (User IDs) | 예 | 필수 | 앱 기능, 계정 관리 | Firebase UID |
 | 사진 및 동영상 › 사진 (Photos) | 예 | 선택 | 앱 기능 | 자료모음 사진. 기기에서 줄여서 올리고 EXIF는 남지 않음 |
 | 앱 활동 › 앱 상호작용 (App interactions) | 예 | 필수 | 분석 | Firebase Analytics 자동 수집 이벤트 |
-| 앱 활동 › 기타 사용자 제작 콘텐츠 (Other user-generated content) | 예 | 필수 | 앱 기능 | 일정·메모·지출·링크·동행자 이름 |
+| 앱 활동 › 기타 사용자 제작 콘텐츠 (Other user-generated content) | 예 | 필수 | 앱 기능 | 일정·메모·지출(낸 사람·나눌 사람 이름 포함)·링크·동행자 이름·일행 질문에 적은 답 |
 | 기기 또는 기타 ID (Device or other IDs) | 예 | 필수 | 분석, 사기 예방·보안·규정 준수 | Analytics 임의 식별값, App Check |
 | 위치 › 대략적인 위치 (Approximate location) | 예 | 필수 | 분석 | 방침 1항 3번 "국가·도시 단위"와 일치. Analytics가 IP로 추정 |
 

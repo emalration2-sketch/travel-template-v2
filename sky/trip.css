@@ -250,7 +250,10 @@ input.chk-box::before{content:""; position:absolute; inset:-7px -12px;} /* ÏÜêÍ∞
 .settle-list .ic{width:18px; height:18px; color:var(--ink-faint);}
 .settle-list b{margin-left:auto; font:500 calc(20*var(--u))/1.4 var(--num); font-variant-numeric:lining-nums; white-space:nowrap;}
 .settle-how{margin-top:4px; font-size:calc(14*var(--u)); color:var(--ink-soft);}
-.settle-how summary{display:inline-flex; align-items:center; min-height:36px; cursor:pointer; list-style-position:inside;}
+.settle-how summary{display:inline-flex; align-items:center; gap:4px; min-height:40px; cursor:pointer; list-style:none;}
+.settle-how summary::-webkit-details-marker{display:none;}
+.settle-how summary .ic{width:16px; height:16px; transition:transform .2s;}
+.settle-how[open] summary .ic{transform:rotate(180deg);}
 .settle-how table{width:100%; margin:2px 0 8px; border-collapse:collapse;}
 .settle-how :is(th,td){padding:4px 0; text-align:right; font-weight:400; font-variant-numeric:tabular-nums;}
 .settle-how td{border-top:1px solid var(--line); color:var(--ink);}
