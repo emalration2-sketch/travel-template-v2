@@ -1,8 +1,8 @@
 /* 화면 글. [한국어, 영어, 일본어, 중국어] 순서. index.html 의 I18N 에 합쳐 t('열쇠') 로 쓴다.
    {n} 같은 자리는 t 의 둘째 인자로 채운다. */
 const WORDS = {
-  /* 풍경첩 */
-  'nav.sky': ['풍경첩', 'Album', '風景帖', '风景册'],
+  /* 수집품 */
+  'nav.sky': ['수집품', 'Collection', 'コレクション', '收藏'],
   'album.tip': ['하루 한 칸을 채운 날마다 창이 하나씩 열려요.', 'Each day you fill opens one window.', '一日ひとマス埋めるたびに、窓がひとつ開きます。', '每填好一天，就会打开一扇窗。'],
   'month.count': ['이 달에는 {n}번 열었어요.', 'You opened {n} this month.', '今月は{n}回開けました。', '这个月打开了{n}次。'],
   'month.miss': ['비어 있는 날이 {n}일 있어요.', '{n} days are empty.', '空いている日が{n}日あります。', '有{n}天还空着。'],
@@ -10,7 +10,7 @@ const WORDS = {
   'month.fill': ['광고 보고 채우기', 'Watch and fill', '広告を見て埋める', '看广告补上'],
   'month.can': ['광고를 보면 오늘 {n}번까지 채울 수 있어요.', 'Watch an ad to fill up to {n} today.', '広告を見ると、今日はあと{n}回埋められます。', '看广告的话，今天还能补{n}次。'],
   'month.later': ['아직 오지 않은 날이에요. 그날 한 칸을 채우면 열려요.', 'That day hasn’t come yet. Fill it when it does and the window opens.', 'まだ来ていない日です。その日にひとマス埋めると開きます。', '这一天还没到。到了那天填好一格，窗就会打开。'],
-  'month.before': ['풍경첩을 쓰기 전의 날이에요.', 'This was before you started your album.', '風景帖を始める前の日です。', '那是开始使用风景册之前的日子。'],
+  'month.before': ['수집을 시작하기 전의 날이에요.', 'This was before you started collecting.', '集め始める前の日です。', '那是开始收集之前的日子。'],
   'ask.today': ['오늘의 한 칸', 'Today’s square', '今日のひとマス', '今天的一格'],
   'ask.how': ['한 줄 적고 남기면 오늘 창이 열려요. 비워 두고 남겨도 괜찮아요.', 'Write a line and save to open today’s window. Leaving it blank is fine too.', '一行書いて残すと、今日の窓が開きます。空のままでも大丈夫です。', '写一行留下，今天的窗就会打开。空着也没关系。'],
   'got.title': ['모은 풍경', 'Collected views', '集めた風景', '收集的风景'],
@@ -29,8 +29,6 @@ const WORDS = {
   /* 꾸리가 건네는 말. 창가의 한 줄(line)과 눌렀을 때 하는 일(go) */
   'kuri.none.line': ['다음엔 어디로 가 볼까요?', 'Where shall we go next?', '次はどこへ行きましょう？', '下次去哪里好呢？'],
   'kuri.none.go': ['꾸리가 고른 세 곳 보기', 'See Kkuri’s three picks', 'クリが選んだ三か所を見る', '看看酷里挑的三个地方'],
-  'kuri.date.line': ['{p}, 언제 떠나요?', '{p}: when do we leave?', '{p}、いつ出発しますか？', '{p}，什么时候出发？'],
-  'kuri.date.go': ['첫날 날짜 정하기', 'Set the first day', '初日の日付を決める', '定下第一天'],
   'kuri.nap.line': ['{p}까지 {n}일', '{n} days until {p}', '{p}まであと{n}日', '距离{p}还有{n}天'],
   'kuri.nap.go': ['그날의 모습 미리 보기', 'Peek at what it’ll be like', 'その日の様子をのぞく', '先看看那天的样子'],
   'kuri.pack.go': ['꾸리랑 짐 싸기', 'Pack with Kkuri', 'クリと荷造りする', '和酷里一起收拾行李'],

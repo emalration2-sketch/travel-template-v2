@@ -9,7 +9,7 @@ function openSheet(html, actions){
 const minOf = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const closeBtn = () => `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>`;
 const openTripBtn = tr => `<button class="v2-btn-solid" data-action="open-trip" data-trip-id="${escapeAttr(tr.id)}">${t('peek.open')}</button>`;
-const nextTripNow = () => tripsByNear(orderedTrips())[0] || null;   // { tr, w }
+const nextTripNow = () => tripsByNear(orderedTrips()).find(x => x.w.state !== 'none') || null;   // { tr, w }. 날짜를 안 정한 여행은 재촉하지 않는다
 const tripPlace = tr => { const p = placeOf(tr.title); return p && p.c ? L4(p.c.name) : tr.title || t('mypage.trip.untitled'); };
 const packMask = id => (daily && daily.pack && daily.pack[id]) | 0;
 const packCount = id => [...Array(PACK.length).keys()].filter(i => packMask(id) >> i & 1).length;
@@ -17,7 +17,6 @@ const packCount = id => [...Array(PACK.length).keys()].filter(i => packMask(id) 
 function kuriLine(tr, w, mood){ // [한 줄, 누르면 하는 일]
   if(!tr) return [t('kuri.none.line'), t('kuri.none.go')];
   const v = { p: tripPlace(tr), n: w.n };
-  if(mood === 'none') return [t('kuri.date.line', v), t('kuri.date.go')];
   if(mood === 'sock' || mood === 'list'){ const k = packCount(tr.id); return [t('kuri.nap.line', v), t(k ? 'kuri.pack.some' : 'kuri.pack.go', { k })]; }
   return [t('kuri.' + mood + '.line', v), t('kuri.' + mood + '.go', v)];
 }
@@ -31,7 +30,6 @@ function renderNextTrip(cheer){
 function openKuri(){
   const { tr, w } = nextTripNow() || {}, mood = kuriMood(w);
   if(!tr) return openPicks();
-  if(mood === 'none') return withBusy(openTrip(tr.id).then(() => showToast(t('trip.first'))));
   ({ nap: openPeek, sock: openPack, list: openPack, door: openPlan, trip: openPlan, back: openLook })[mood](tr, w);
 }
 

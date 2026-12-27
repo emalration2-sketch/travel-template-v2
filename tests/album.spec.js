@@ -17,9 +17,9 @@ async function open(page, { seed = SEED, trips = {} } = {}) {
 }
 const many = n => ({ 'users/u1/daily/bag': { got: Array.from({ length: n }, (_, i) => i), start: '2026-12-23' } });
 
-test('탭 이름은 풍경첩이고, 무엇을 하는 곳인지 한 줄로 알려 준다', async ({ page }) => {
+test('탭 이름은 수집품이고, 무엇을 하는 곳인지 한 줄로 알려 준다', async ({ page }) => {
   await open(page);
-  await expect(page.locator('#homeNav [data-tab="sky"]')).toHaveText('풍경첩');
+  await expect(page.locator('#homeNav [data-tab="sky"]')).toHaveText('수집품');
   await expect(page.locator('#paneSky .pane-tip')).toContainText('하루 한 칸');
 });
 
@@ -49,7 +49,7 @@ test('앞으로 올 날과 쓰기 전 날을 누르면 왜 닫혀 있는지 말�
   await page.click('.port[data-day="2026-12-30"]');
   await expect(page.locator('#miniToast')).toContainText('아직 오지 않은 날');
   await page.click('.port[data-day="2026-12-02"]');
-  await expect(page.locator('#miniToast')).toContainText('풍경첩을 쓰기 전');
+  await expect(page.locator('#miniToast')).toContainText('수집을 시작하기 전');
   await expect(page.locator('#v2Modal')).toBeHidden();
 });
 

@@ -1,4 +1,4 @@
-/* 창가: 지금 거기는(도시 하늘), 하루 한 칸, 꾸리. 풍경첩은 album.js.
+/* 창가: 지금 거기는(도시 하늘), 하루 한 칸, 꾸리. 수집품은 album.js.
    index.html 의 t / escapeHTML / currentUser / fbDb / trips 등을 함께 쓴다(같은 페이지의 스크립트라 이름을 공유).
    여기서는 여행 문서를 바꾸지 않는다 — 하루 기록은 users/{uid}/daily 아래에만 둔다. */
 const L4 = a => (a && (a[Math.max(0, LANGS.indexOf(curLang))] || a[0])) || '';

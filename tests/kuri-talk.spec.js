@@ -40,12 +40,41 @@ test('고른 도시로 여행 만들기를 누르면 그 이름의 여행이 만
   await expect(page.locator('#miniToast')).toContainText('첫날');
 });
 
-test('날짜가 없는 여행만 있으면 날짜를 정하자고 말한다', async ({ page }) => {
-  await open(page, { trips: { t1: trip('교토 여행', '', '') } });
-  await expect(box(page)).toContainText('언제');
+test('날짜를 안 정한 여행은 꾸리가 재촉하지 않는다. 여행이 없을 때처럼 갈 만한 곳을 보여 준다', async ({ page }) => {
+  await open(page, { trips: { t1: trip('파리 여행', '', '') } });
+  await expect(box(page)).toContainText('다음엔 어디로 가 볼까요?');
+  await expect(box(page)).toContainText('세 곳');
+  await expect(box(page)).not.toContainText('파리');
   await box(page).locator('button').click();
-  await expect(page.locator('#inputTitle')).toHaveValue('교토 여행');
-  await expect(page.locator('#miniToast')).toContainText('첫날');
+  await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
+  await expect(body(page).locator('.pick-city')).toHaveCount(3);
+});
+
+test('날짜 있는 여행과 없는 여행이 같이 있으면 날짜 있는 여행을 말한다', async ({ page }) => {
+  await open(page, { trips: { t1: trip('파리 여행', '', ''), t2: trip('교토 여행', '2027-04-03', '2027-04-05') } });
+  await expect(box(page)).toContainText('교토까지 97일');
+});
+
+test('꾸리 옆의 물건이 반쯤 잘려 보이지 않는다. 움직이는 동안에도', async ({ page }) => {
+  await page.goto('/');
+  const cut = await page.evaluate(async () => {
+    const out = [], g = document.createElement('div'); document.body.appendChild(g);
+    for (const mood of Object.keys(KURI_CROP)) {
+      g.innerHTML = kuriScene({ mood, crop: true, n: 2, days: 3, all: 4, done: 1, pic: 'sky/st/88.webp' });
+      const svg = g.firstElementChild, { x, y, width: w, height: h } = svg.viewBox.baseVal; svg.style.cssText = 'width:' + w + 'px;height:' + h + 'px;max-width:none;overflow:visible';
+      const m = svg.getScreenCTM(), anim = svg.getAnimations({ subtree: true });
+      for (let k = 0; k < 20; k++) {
+        anim.forEach(a => { a.pause(); a.currentTime = k * 240; });
+        svg.querySelectorAll('path,rect,circle,ellipse,text').forEach(e => {
+          if (e.closest('defs') || /^M0 148/.test(e.getAttribute('d') || '')) return;   // 바닥 선은 끝까지 이어진다
+          const r = e.getBoundingClientRect(), l = (r.left - m.e) / m.a, q = (r.right - m.e) / m.a, top = (r.top - m.f) / m.d;
+          if (l < x - 1 || q > x + w + 1 || top < y - 1) out.push(mood + ' ' + e.tagName + ' ' + Math.round(l) + '~' + Math.round(q) + ' 위 ' + Math.round(top));
+        });
+      }
+    }
+    return [...new Set(out)];
+  });
+  expect(cut).toEqual([]);
 });
 
 test('한참 남은 여행: 며칠 남았는지 말하고, 누르면 그 계절 그곳 이야기와 지금 할 일이 나온다', async ({ page }) => {

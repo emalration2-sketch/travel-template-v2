@@ -1,4 +1,4 @@
-/* 창가: 첫 화면(창가·풍경첩·여행)과 하늘 일정표. 색과 글꼴 이름은 index.html 의 :root 에 있다. */
+/* 창가: 첫 화면(창가·수집품·여행)과 하늘 일정표. 색과 글꼴 이름은 index.html 의 :root 에 있다. */
 .stk{display:block; width:100%; height:100%; object-fit:cover;}
 .stk.pane{border-radius:44%/32.4%; aspect-ratio:200/272; height:auto;} /* 비행기 창문 모양. 풍경은 어디서나 이 모양이다 */
 .glow-btn{
@@ -147,7 +147,7 @@ body[data-screen="mypage"][data-pane="home"]{background:var(--night); padding-bo
   .kuri-say i{margin-top:2px;}
 }
 
-/* ---------- 풍경첩 ---------- */
+/* ---------- 수집품 ---------- */
 body[data-screen="mypage"][data-pane="sky"]{background:var(--night); padding-bottom:60px;}
 #paneSky{background:linear-gradient(168deg,var(--paper),var(--paper-2)); color:var(--ink);}
 .month.month{padding:calc(env(safe-area-inset-top,0px) + 24px) 18px 24px;}

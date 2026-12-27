@@ -22,7 +22,7 @@ test('첫 화면: 날짜, 도시 한 줄, 오늘의 칸, 아래 메뉴 세 개',
   await expect(page.locator('#paneHome')).not.toContainText(/일출|일몰|해 뜨기|해 지기/);
   await expect(page.locator('#winSay')).not.toBeEmpty();
   await expect(page.locator('#winBg')).toHaveAttribute('src', /^sky\/city\/[a-z]+-(dawn|day|dusk|night)\.webp$/);
-  await expect(page.locator('#homeNav button')).toHaveText(['창가', '풍경첩', '여행']);
+  await expect(page.locator('#homeNav button')).toHaveText(['창가', '수집품', '여행']);
   await expect(page.locator('#homeNav [aria-current]')).toHaveText('창가');
 });
 
@@ -60,7 +60,7 @@ test('꾸리는 남은 날에 따라 달라진다', async ({ page }) => {
   expect(mood).toEqual(['nap', 'sock', 'list', 'door', 'trip', 'back', 'none']);
 });
 
-test('풍경첩: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반쯤', async ({ page }) => {
+test('수집품: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반쯤', async ({ page }) => {
   await open(page, { seed: { 'users/u1/daily/2026': { days: { '12-03': { q: 1, s: 4, t: '첫눈' }, '12-10': { q: 2, s: 9, t: '' } } }, 'users/u1/daily/bag': { got: [4, 9], start: '2026-12-01' } } });
   await page.click('#homeNav [data-tab="sky"]');
   await expect(page.locator('#paneSky h1')).toHaveText('12월의 창');

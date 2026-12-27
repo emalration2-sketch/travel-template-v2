@@ -123,7 +123,8 @@ test('레일 노드 클릭 → 해당 일차가 sticky nav 바로 아래로 정�
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
 
   await page.locator('#dayRail #rail-d3').click();
-  await page.waitForTimeout(700); // smooth scroll settle
+  await page.waitForTimeout(300);
+  await page.evaluate(() => new Promise(ok => { let y = -1, same = 0; const id = setInterval(() => { same = scrollY === y ? same + 1 : 0; y = scrollY; if(same >= 5){ clearInterval(id); ok(); } }, 50); })); // 부드러운 스크롤이 정말 멈출 때까지
 
   // day-d3 카드 상단이 sticky nav 바로 아래(겹치지 않고 근접)에 온다 — "간혹 안 튀는" 버그 회귀 방지
   const top = await page.evaluate(() => document.getElementById('day-d3').getBoundingClientRect().top);
