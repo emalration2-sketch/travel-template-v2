@@ -104,10 +104,12 @@ body:not([data-etab="schedule"]) nav.tabs.stuck, nav.tabs.stuck ~ #editView-sche
 #editTabs::-webkit-scrollbar{display:none;}
 .tab{flex:none; min-height:42px; padding:0 8px; border:none; background:none; color:var(--ink-faint); font-size:calc(15.5*var(--u)); white-space:nowrap; cursor:pointer;}
 .tab.dot{position:relative;}
-.tab.dot::after{content:''; position:absolute; top:7px; right:2px; width:6px; height:6px; border-radius:50%; background:var(--teal);}
+.tab.dot::after{content:''; position:absolute; top:7px; right:0; width:6px; height:6px; border-radius:50%; background:var(--teal);}
 .tab.active{color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--teal); text-decoration-thickness:2px; text-underline-offset:7px;}
 @media (min-width:600px){#editTabs{justify-content:flex-start; gap:16px;}}
-@media (max-width:350px){#editTabs{padding:2px 6px 0;} .tab{padding:0 4px; font-size:min(15*var(--u),16px);}}
+@media (max-width:389px){#editTabs{padding:2px 6px 0;} .tab{padding:0 4px;}}
+@media (max-width:350px){.tab{font-size:min(15*var(--u),16px);}}
+@media (max-width:460px){:root:lang(en) #editTabs{padding:2px 6px 0;} :root:lang(en) .tab{padding:0 4px; font-size:min(15.5*var(--u),(100vw - 62px)/18.2);}} /* 영어는 여섯 칸 이름이 길다 */
 .day-rail{position:sticky; top:calc(var(--bar-h) + var(--nav-h,44px)); z-index:40; display:flex; gap:7px; overflow-x:auto; padding:4px max(20px,calc(50% - 300px)) 8px; background:var(--paper); scrollbar-width:none;}
 .day-rail[hidden]{display:none;}
 .day-rail::-webkit-scrollbar{display:none;}
@@ -394,7 +396,9 @@ body:is([data-etab="winging"],[data-etab="asks"]) footer{display:none;}
 .pdf-export .exp-amt{font-size:calc(17*var(--u));}
 .pdf-export .day-head{padding-top:22px;}
 .pdf-export .section-block{padding:0;}
-.pdf-export :is(.note-card, .member-log-section, .exp-summary, .exp-day, .link-card){margin:0; padding-left:26px; padding-right:26px;}
+.pdf-export :is(.note-card, .member-log-section, .exp-summary, .settle, .exp-day, .link-card){margin:0; padding-left:26px; padding-right:26px;}
+.pdf-export .exp-summary{padding-bottom:14px;}
+.pdf-export .settle{border:none; padding-top:6px; padding-bottom:12px;}
 .pdf-export :is(.section-title, .mat-group-title){display:block; margin:0; padding:34px 26px 8px; font-size:calc(24*var(--u)); line-height:1.3;}
 .pdf-export .exp-day{padding-top:20px;}
 .pdf-export .note-done-head .ic{display:none;}

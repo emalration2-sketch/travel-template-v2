@@ -131,3 +131,9 @@ test('이름에 특수 글자가 있어도 글로만 나오고, 정산 글은 �
   await expect(page.locator('#mBy img')).toHaveCount(0);
   expect(await page.evaluate(() => Object.keys(WORDS).filter(k => k.startsWith('settle.') && (WORDS[k].length !== 4 || WORDS[k].some(x => !x))))).toEqual([]);
 });
+
+test('PDF에서도 정산이 다른 칸과 같은 자리에서 시작하고, 합계 숫자 아래가 잘리지 않는다', async ({ page }) => {
+  await open(page, TRIP([ex('e1', '저녁', 30000, '원', { by: '나' })]));
+  const r = await page.evaluate(() => { document.getElementById('printArea').classList.add('pdf-export'); showEditorTab('expense'); const p = (s, k) => parseFloat(getComputedStyle(document.querySelector(s))[k]); return { settle: [p('.settle', 'paddingLeft'), p('.settle', 'paddingRight'), p('.settle', 'marginBottom')], day: p('.exp-day', 'paddingLeft'), sum: p('.exp-summary', 'paddingBottom'), how: document.querySelector('.settle-how').offsetHeight }; });
+  expect(r.settle).toEqual([r.day, r.day, 0]); expect(r.sum).toBeGreaterThan(8); expect(r.how).toBe(0);
+});

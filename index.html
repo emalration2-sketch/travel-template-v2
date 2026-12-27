@@ -3562,7 +3562,7 @@ function exportPDF(){
       const pieces = (root, sel) => [...document.querySelectorAll(sel.split(',').map(x => root + ' ' + x.trim()).join(','))].filter(el => el.offsetHeight);
       document.querySelectorAll('#daysContainer .day-card').forEach(card => sectionGroups.push(pieces('#' + CSS.escape(card.id), '.day-head, .tl-item')));
       if(state.notes.length) sectionGroups.push(pieces('#editView-notes', '.section-title, .note-card, .member-log-section'));
-      if(document.querySelector('.exp-day')) sectionGroups.push(pieces('#editView-expense', '.section-title, .exp-summary, .exp-day'));
+      if(document.querySelector('.exp-day')) sectionGroups.push(pieces('#editView-expense', '.section-title, .exp-summary, .settle, .exp-day'));
       if(state.links.length) sectionGroups.push([document.querySelector('#editView-materials .mat-group-title'), ...pieces('#linksContainer', '.link-card')]);
       // 찍을 것과 그 이웃만 베끼게 해서 빨라지게 한다(이웃은 :first-child 같은 모양 규칙 때문에 남긴다)
       const unrelated = sec => el => document.body.contains(el) && !sec.contains(el) && !el.contains(sec) && el.parentElement !== sec.parentElement;

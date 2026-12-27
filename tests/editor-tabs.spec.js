@@ -17,14 +17,14 @@ async function openEditor(page){
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
 }
 
-test('편집기에 다섯 칸과 탭 줄, 날짜 칩 자리', async ({ page }) => {
+test('편집기에 여섯 칸과 탭 줄, 날짜 칩 자리', async ({ page }) => {
   await openEditor(page);
-  for (const v of ['schedule','notes','expense','materials','winging']) {
+  for (const v of ['schedule','notes','expense','materials','winging','asks']) {
     expect(await page.locator(`#editView-${v}`).count()).toBe(1);
   }
   await expect(page.locator('#editTabs .tab[data-tab="schedule"]')).toHaveText('일정');
   await expect(page.locator('#editTabs .tab[data-tab="materials"]')).toHaveText('자료모음');
-  expect(await page.locator('#editTabs .tab').count()).toBe(5);
+  expect(await page.locator('#editTabs .tab').count()).toBe(6);
   expect(await page.locator('#editView-schedule #dayRail').count()).toBe(1);
   expect(await page.locator('#dayChips').count()).toBe(0);
   // 자료모음 안에 링크 컨테이너 + 이미지 리스트

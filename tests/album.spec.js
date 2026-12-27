@@ -20,7 +20,7 @@ const many = n => ({ 'users/u1/daily/bag': { got: Array.from({ length: n }, (_, 
 test('탭 이름은 수집품이고, 무엇을 하는 곳인지 한 줄로 알려 준다', async ({ page }) => {
   await open(page);
   await expect(page.locator('#homeNav [data-tab="sky"]')).toHaveText('수집품');
-  await expect(page.locator('#paneSky .pane-tip')).toContainText('하루 한 칸');
+  await expect(page.locator('#paneSky .month-sub')).toContainText('하루 한 칸');
 });
 
 test('아직 안 채운 오늘을 누르면 창가로 튀지 않고, 오늘의 질문과 적는 칸이 그 자리에 뜬다', async ({ page }) => {

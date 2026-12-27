@@ -102,7 +102,7 @@ for (const lang of ['ko', 'en', 'ja', 'zh']) test(`가장 큰 글자에서도 �
   await page.addInitScript(l => { localStorage.setItem('ttv2-size', 'xl'); localStorage.setItem('ttv2-lang', l); }, lang);
   await open(page, { width: 320, height: 640 });
   const over = where => page.evaluate(where => [...document.querySelectorAll('body *')].filter(e => { if (!e.offsetParent || e.closest('.day-rail, svg, .trip-sky, .win-bg, .win-arc, .wing-note')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1) && getComputedStyle(e).position !== 'fixed' && !!e.textContent.trim(); }).map(e => where + ' ' + e.tagName + '.' + e.className + ' ' + e.textContent.trim().slice(0, 20)), where);
-  for (const m of ['view', 'edit']) for (const v of ['schedule', 'notes', 'expense', 'materials', 'winging']) { await page.evaluate(([m, v]) => { setMode(m); showEditorTab(v); }, [m, v]); expect(await over(m + ' ' + v)).toEqual([]); }
+  for (const m of ['view', 'edit']) for (const v of ['schedule', 'notes', 'expense', 'materials', 'winging', 'asks']) { await page.evaluate(([m, v]) => { setMode(m); showEditorTab(v); }, [m, v]); expect(await over(m + ' ' + v)).toEqual([]); }
   await settings(page); expect(await over('설정')).toEqual([]);
   await page.evaluate(() => { showScreen('mypage'); });
   for (const v of ['home', 'sky', 'trips']) { await page.evaluate(v => showHomeTab(v), v); expect(await over(v)).toEqual([]); }

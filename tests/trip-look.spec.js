@@ -72,12 +72,12 @@ test('위: 그 도시의 하늘 위에 제목과 날짜가 있고, 제목을 바
   await expect.poll(pic).toContain('sky/city/paris-');
 });
 
-test('탭: 즉흥까지 다섯 개이고, 옮겨 다녀도 탭 줄이 제자리에 있다', async ({ page }) => {
+test('탭: 질문까지 여섯 개이고, 옮겨 다녀도 탭 줄이 제자리에 있다', async ({ page }) => {
   await open(page);
-  await expect(page.locator('#editTabs .tab')).toHaveText(['일정', '메모', '지출', '자료모음', '즉흥']);
+  await expect(page.locator('#editTabs .tab')).toHaveText(['일정', '메모', '지출', '자료모음', '즉흥', '질문']);
   const y = () => page.locator('#editTabs').evaluate(e => Math.round(e.getBoundingClientRect().top));
   const was = await y();
-  for (const v of ['notes', 'expense', 'materials', 'winging', 'schedule']) {
+  for (const v of ['notes', 'expense', 'materials', 'winging', 'asks', 'schedule']) {
     await page.click(`#editTabs [data-tab="${v}"]`);
     await expect(page.locator('#editView-' + v)).toBeVisible();
     expect(await y(), v).toBe(was);
@@ -86,7 +86,7 @@ test('탭: 즉흥까지 다섯 개이고, 옮겨 다녀도 탭 줄이 제자리�
 
 test('각 칸은 무엇을 하는 곳인지 한 줄로 알려 준다', async ({ page }) => {
   await open(page);
-  for (const v of ['notes', 'expense', 'materials', 'winging']) {
+  for (const v of ['notes', 'expense', 'materials', 'winging', 'asks']) {
     await page.click(`#editTabs [data-tab="${v}"]`);
     const tip = page.locator(`#editView-${v} .pane-tip`).first();
     await expect(tip).toBeVisible();
