@@ -309,7 +309,7 @@ body.mode-edit .day-stk, body.mode-edit .day-stk .stk{width:36px; height:49px;}
 .pick-city .pane{width:66px; flex:none; margin-left:4px;}
 .pick-city > div{flex:1; min-width:0;}
 .pick-city b{font-family:var(--display); font-weight:400; font-size:calc(19*var(--u)); margin-right:9px;}
-.pick-city small{font-size:calc(13.5*var(--u)); color:var(--ink-faint);}
+.pick-city small{display:inline-block; white-space:nowrap; font-size:calc(13.5*var(--u)); color:var(--ink-faint);}
 .pick-city p{margin:1px 0 0; font-size:calc(14.5*var(--u)); line-height:1.5; color:var(--ink-soft);}
 .pick-city .line-btn{display:inline-flex; align-items:center; margin:0; min-height:40px; padding:0; font-size:calc(14.5*var(--u));}
 .sheet .own{margin:2px auto 0; font-size:calc(14.5*var(--u)); color:var(--ink-soft);}

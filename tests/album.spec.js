@@ -20,7 +20,7 @@ const many = n => ({ 'users/u1/daily/bag': { got: Array.from({ length: n }, (_, 
 test('탭 이름은 수집품이고, 무엇을 하는 곳인지 한 줄로 알려 준다', async ({ page }) => {
   await open(page);
   await expect(page.locator('#homeNav [data-tab="sky"]')).toHaveText('수집품');
-  await expect(page.locator('#paneSky .month-sub')).toContainText('하루 한 칸');
+  await expect(page.locator('#paneSky .month-sub')).toContainText('미션을 완료하면 그림을 하나씩');
 });
 
 test('아직 안 채운 오늘을 누르면 창가로 튀지 않고, 오늘의 질문과 적는 칸이 그 자리에 뜬다', async ({ page }) => {
@@ -49,7 +49,7 @@ test('앞으로 올 날과 쓰기 전 날을 누르면 왜 닫혀 있는지 말�
   await page.click('.port[data-day="2026-12-30"]');
   await expect(page.locator('#miniToast')).toContainText('아직 오지 않은 날');
   await page.click('.port[data-day="2026-12-02"]');
-  await expect(page.locator('#miniToast')).toContainText('수집을 시작하기 전');
+  await expect(page.locator('#miniToast')).toContainText('그림 모으기를 시작하기 전');
   await expect(page.locator('#v2Modal')).toBeHidden();
 });
 
@@ -70,13 +70,13 @@ test('빈 날이 없으면 광고 이야기는 나오지 않는다', async ({ pa
 
 test('모은 풍경은 최근 것부터 앞에 오고, 못 받은 것은 한 줄로 줄여 보여 준다', async ({ page }) => {
   await open(page);
-  await expect(page.locator('.got h2')).toHaveText('모은 풍경');
+  await expect(page.locator('.got h2')).toHaveText('모은 풍경 그림');
   expect(await page.locator('#gotGrid button').evaluateAll(els => els.map(e => e.dataset.s))).toEqual(['9', '4']);
   await expect(page.locator('#shutRow i')).toHaveCount(4);
   await expect(page.locator('#shutRow')).toContainText('98');
   await expect(page.locator('.got [data-action^="ad-"]')).toHaveCount(0);
   await page.click('#shutRow');
-  await expect(page.locator('#miniToast')).toContainText('하루 한 칸');
+  await expect(page.locator('#miniToast')).toContainText('일상 미션이 나온 날');
   await expect(page.locator('#v2Modal')).toBeHidden();
 });
 

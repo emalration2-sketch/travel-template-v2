@@ -85,7 +85,7 @@ test('지출 칸에 누가 누구에게 얼마인지 나오고, 셈한 까닭을
 test('낸 사람을 한꺼번에 고를 수 있고, 보던 중에 골라도 보기 모드에 머문다', async ({ page }) => {
   await open(page, TRIP([ex('e1', '저녁', 30000, '원'), ex('e2', '간식', 3000, '원'), ex('e3', '선물', 500, '원', { by: '민수' })]), { mode: 'view' });
   await page.evaluate(() => { state.days[0].items[0].expenses.pop(); renderExpenseTab(); });
-  await expect(page.locator('#settleBox')).toContainText('누가 냈는지 고르면');
+  await expect(page.locator('#settleBox')).toContainText('돈을 낸 사람을 고르면');
   await page.locator('[data-action="open-payers"]').click();
   await expect(page.locator('.payer-row')).toHaveCount(2);
   await page.locator('.payer-row').first().locator('button', { hasText: '지우' }).click();

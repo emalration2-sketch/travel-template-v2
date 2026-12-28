@@ -63,8 +63,8 @@ test('꾸리는 남은 날에 따라 달라진다', async ({ page }) => {
 test('수집품: 채운 날은 열린 창, 쉰 날은 덮개, 오늘은 반쯤', async ({ page }) => {
   await open(page, { seed: { 'users/u1/daily/2026': { days: { '12-03': { q: 1, s: 4, t: '첫눈' }, '12-10': { q: 2, s: 9, t: '' } } }, 'users/u1/daily/bag': { got: [4, 9], start: '2026-12-01' } } });
   await page.click('#homeNav [data-tab="sky"]');
-  await expect(page.locator('#paneSky h1')).toHaveText('12월의 창');
-  await expect(page.locator('.month-sub')).toContainText('2번 열었어요');
+  await expect(page.locator('#paneSky h1')).toHaveText('12월 달력');
+  await expect(page.locator('.month-sub')).toContainText('그림을 2개 받았어요');
   await expect(page.locator('.port')).toHaveCount(31);
   await expect(page.locator('.port.open')).toHaveCount(2);
   await expect(page.locator('.port.today')).toHaveCount(1);
@@ -85,7 +85,7 @@ test('지난달로 넘기면 그해 기록을 읽어 온다. 다음 달로는 �
   await page.click('#homeNav [data-tab="sky"]');
   await expect(page.locator('[data-action="month-go"][data-by="1"]')).toBeDisabled();
   await page.click('[data-action="month-go"][data-by="-1"]');
-  await expect(page.locator('#paneSky h1')).toHaveText('12월의 창');
+  await expect(page.locator('#paneSky h1')).toHaveText('12월 달력');
   await expect(page.locator('.port.open')).toHaveCount(1);
 });
 

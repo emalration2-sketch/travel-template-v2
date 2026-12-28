@@ -312,14 +312,14 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div class="landing-brand">
       <h1 class="landing-title">Travel Template</h1>
       <p class="landing-sub" data-i18n="landing.tagline">여행의 모든 순간을 한 곳에</p>
-      <p class="land-invite" id="landInvite" data-i18n="landing.invite" hidden>함께 떠날 여행에 초대받았어요. 로그인하면 그 여행이 바로 열려요.</p>
+      <p class="land-invite" id="landInvite" data-i18n="landing.invite" hidden>함께 갈 여행에 초대받았어요. 로그인하면 그 여행이 바로 열려요.</p>
     </div>
     <div class="landing-cta">
       <ul class="landing-feats">
         <li data-i18n="landing.feat.schedule">날짜별 일정·장소·메모 정리</li>
         <li data-i18n="landing.feat.expense">여러 화폐로 항목별 지출 기록</li>
         <li data-i18n="landing.feat.share">완성한 계획을 PDF·파일로 공유</li>
-        <li data-i18n="landing.feat.daily">하루 한 칸씩 채우며 모으는 하늘</li>
+        <li data-i18n="landing.feat.daily">매일 작은 미션을 하고 세계 도시의 그림 모으기</li>
       </ul>
       <button id="landingLoginBtn" class="landing-login" data-action="login" data-i18n="landing.login">Google로 계속하기</button>
       <a class="landing-guide-link" href="guide/" target="_blank" rel="noopener" data-i18n="landing.guideLink">사용 가이드 보기</a>
@@ -336,7 +336,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <img id="winBg" class="win-bg" alt=""><div class="win-veil"></div>
     <div class="win-in">
       <div class="win-top"><div class="win-when"><span id="winDate"></span><small class="win-by" translate="no">by. pixel room</small></div><button class="win-store" id="storeBtn" data-action="open-store" data-i18n="store.btn">스토어</button><button class="win-me" id="mpSettingsRow" data-action="go-settings" aria-label="내 정보 및 옵션" data-i18n-aria="nav.opts.aria"><span class="mp-avatar" id="mpAvatar"></span></button></div>
-      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><button id="winSay" class="win-say" data-action="win-say"></button><p id="winMark" class="win-mark" hidden></p><div class="win-links"><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button><button data-action="win-city" data-i18n="city.more">이 도시 더 보기</button></div></div>
+      <div class="win-now"><div id="winArc" class="win-arc"></div><h1 id="winHead"></h1><button id="winSay" class="win-say" data-action="win-say"></button><p id="winMark" class="win-mark" hidden></p><div class="win-links"><button data-action="win-next" data-i18n="sky.other">다른 도시 보기</button><button data-action="win-city" data-i18n="city.more">이 도시 소개 보기</button></div></div>
       <div class="win-low"><div id="dailyBox"></div><div id="nextTrip"></div></div>
     </div>
   </div>
@@ -431,7 +431,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <div id="daysContainer"></div>
     <div class="sched-end">
       <button class="add-day edit-only" data-action="add-day" data-i18n="sched.addDay">새로운 일차 추가</button>
-      <button class="line-btn view-only" id="twinBtn" data-action="twin-open" data-i18n="twin.open" data-noprint hidden>여행 창 모음 보기</button>
+      <button class="line-btn view-only" id="twinBtn" data-action="twin-open" data-i18n="twin.open" data-noprint hidden>여행 기념 그림 보기</button>
       <button class="reset-link edit-only" data-action="reset" data-i18n="sched.reset">초기화</button>
     </div>
   </div>
@@ -440,7 +440,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-notes" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="note.section">메모</div>
-    <p class="pane-tip" data-i18n="note.tip" data-noprint>잊으면 안 되는 것과 챙길 것을 적어 두는 곳이에요.</p>
+    <p class="pane-tip" data-i18n="note.tip" data-noprint>여행에서 기억할 내용과 준비물을 적는 곳이에요.</p>
     <div id="notesContainer"></div>
     <div class="add-row edit-only"><button class="add-block" data-action="add-note" data-i18n="note.add">+ 메모 추가</button><button class="add-block" data-action="note-pack" data-i18n="note.pack">준비물 목록 만들기</button></div>
     <div class="member-log-section" id="memberLogSection" hidden>
@@ -453,7 +453,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-expense" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="expense.section">지출</div>
-    <p class="pane-tip" data-i18n="exp.tip" data-noprint>일정마다 쓴 돈을 적으면 날짜별로 모아 더해 드려요.</p>
+    <p class="pane-tip" data-i18n="exp.tip" data-noprint>일정마다 쓴 돈을 적으면 날짜별 합계와 전체 합계를 계산해 드려요.</p>
     <div id="expenseSummary" class="exp-summary"></div>
     <div id="settleBox"></div>
     <div id="expenseList"></div>
@@ -464,7 +464,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-materials" hidden>
   <section class="wrap section-block">
     <div class="section-title" data-i18n="mat.section">자료모음</div>
-    <p class="pane-tip" data-i18n="mat.tip" data-noprint>예약 확인서, 지도 링크, 캡처한 사진을 한곳에 모아 두세요.</p>
+    <p class="pane-tip" data-i18n="mat.tip" data-noprint>예약 확인서, 지도 링크, 캡처한 사진을 한곳에 모아 두는 곳이에요.</p>
     <div class="mat-group-title" data-i18n="mat.group.links">링크</div>
     <div id="linksContainer" class="links-grid"></div>
     <button class="add-block edit-only" data-action="add-link" data-i18n="mat.link.add">+ 링크 추가</button>
@@ -478,11 +478,11 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 <div id="editView-winging" hidden>
   <section class="wrap wing-body">
     <h2 class="wing-title" data-i18n="winging.title">정해진 길을 잠시 벗어나 볼 시간</h2>
-    <p class="pane-tip" data-i18n="wing.tip">계획에 없던 작은 일을 날마다 두 가지 골라 드려요. 하나라도 해 보면 수집품을 하나 받아요.</p>
+    <p class="pane-tip" data-i18n="wing.tip">여행 중에 해 볼 만한 즉흥 미션을 매일 두 가지 골라 드려요. 하나를 하고 ‘미션 완료’를 누르면 수집품을 하나 받아요.</p>
     <div class="wing-note wing-a"><p id="wingText1"></p></div>
     <div class="wing-note wing-b"><p id="wingText2"></p></div>
     <div class="wing-acts">
-      <button class="glow-btn" id="wingDone" data-action="wing-done">미션 하나 해냈어요</button>
+      <button class="glow-btn" id="wingDone" data-action="wing-done">미션 완료</button>
       <button class="wing-reroll" data-action="reroll-winging" data-i18n="winging.reroll">다시 뽑기</button>
     </div>
   </section>
@@ -490,7 +490,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
 
 <div id="editView-asks" hidden>
   <section class="wrap ask-body">
-    <p class="pane-tip" data-i18n="asks.tip">날마다 질문이 하나씩 와요. 내 답을 적어야 다른 사람의 답이 열려요.</p>
+    <p class="pane-tip" data-i18n="asks.tip">함께 여행하는 사람들에게 매일 같은 질문이 하나씩 나와요. 내 답을 적으면 다른 사람의 답도 볼 수 있어요.</p>
     <div id="askList"></div>
     <div id="askMore"></div>
     <div id="askEnd"></div>
@@ -502,7 +502,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <button data-action="print-pdf" data-i18n="view.savePdf">PDF로 저장</button>
     <button data-action="share" data-i18n="view.share">공유하기</button>
   </div>
-  <div class="foot-note" data-i18n="view.autosave">로그인한 계정에 자동 저장됩니다</div>
+  <div class="foot-note" data-i18n="view.autosave">적은 내용은 로그인한 계정에 자동으로 저장돼요</div>
 </footer>
 <div class="sched-tail" aria-hidden="true"></div>
 </div>
@@ -520,7 +520,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   <div class="modal-sheet">
     <h3 class="pop-h" data-i18n="exp.write">지출 적기</h3>
     <p class="modal-context" id="modalContext"></p>
-    <label class="modal-where" id="mWhereRow" hidden><span data-i18n="exp.where">어느 일정에서 썼나요?</span><select id="mWhere"></select></label>
+    <label class="modal-where" id="mWhereRow" hidden><span data-i18n="exp.where">어느 일정에서 쓴 돈인가요?</span><select id="mWhere"></select></label>
     <div class="modal-entries" id="modalEntries"></div>
     <div class="modal-form edit-only">
       <input id="mName" type="text" placeholder="항목명 (예: 점심)" data-i18n-ph="expense.modal.name.ph">
@@ -530,7 +530,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
       </div>
       <input id="mCurrencyCustom" type="text" placeholder="화폐 단위 직접 입력 (예: 바트)" style="display:none;" data-i18n-ph="expense.modal.currency.ph">
       <input id="mNote" type="text" placeholder="메모 (선택)" data-i18n-ph="expense.modal.memo.ph">
-      <div id="mPeople" hidden><p id="mByName" data-i18n="settle.who">낸 사람</p><div class="who-row" id="mBy" role="group" aria-labelledby="mByName"></div><p id="mWhoName" data-i18n="settle.for">나눌 사람</p><div class="who-row" id="mWho" role="group" aria-labelledby="mWhoName"></div></div>
+      <div id="mPeople" hidden><p id="mByName" data-i18n="settle.who">낸 사람</p><div class="who-row" id="mBy" role="group" aria-labelledby="mByName"></div><p id="mWhoName" data-i18n="settle.for">나눠 낼 사람</p><div class="who-row" id="mWho" role="group" aria-labelledby="mWhoName"></div></div>
     </div>
     <div class="modal-actions edit-only">
       <button class="btn-ghost" data-action="close-modal" data-i18n="common.close">닫기</button>
@@ -1018,58 +1018,58 @@ const I18N = {
     'nav.home':'창가',
     'nav.trips':'여행',
     'nav.main.aria':'주 메뉴',
-    'landing.feat.daily':'하루 한 칸씩 채우며 모으는 하늘',
+    'landing.feat.daily':'매일 작은 미션을 하고 세계 도시의 그림 모으기',
     'settings.back.home':'← 창가',
-    'account.delete.itemDaily':'하루 한 칸에 적은 글과 수집품',
+    'account.delete.itemDaily':'매일 미션에 적은 글과 모은 수집품',
     'sky.other':'다른 도시 보기',
     'sky.am':'오전', 'sky.pm':'오후',
-    'daily.line':'오늘의 한 줄',
-    'daily.ph':'한 줄로 남겨 보세요',
-    'daily.fill':'남기기',
-    'daily.gift':'남기면 ‘{name}’ 풍경을 받아요',
-    'daily.swap':'다른 할 일',
-    'daily.got':'‘{name}’ 풍경을 받았어요',
-    'daily.edit':'고쳐 쓰기',
-    'daily.write':'한 줄 적기',
-    'daily.wait':'인터넷에 연결되면 저장할게요. 지금은 이 기기에만 있어요.',
+    'daily.line':'오늘의 미션에 적을 글',
+    'daily.ph':'한 줄로 적어 보세요',
+    'daily.fill':'완료',
+    'daily.gift':'완료하면 ‘{name}’ 그림을 받아요',
+    'daily.swap':'다른 미션으로 바꾸기',
+    'daily.got':'‘{name}’ 그림을 받았어요',
+    'daily.edit':'수정',
+    'daily.write':'글 적기',
+    'daily.wait':'지금은 이 기기에만 저장되어 있어요. 인터넷에 연결되면 계정에도 저장할게요.',
     'next.make':'여행 만들기',
-    'month.title':'{m}의 창',
-    'month.short':'{n}번 열었어요',
-    'month.none':'오늘 한 칸을 채우면 첫 창이 열려요.',
-    'month.nonePast':'이 달에는 열린 창이 없어요.',
+    'month.title':'{m} 달력',
+    'month.short':'그림 {n}개를 받았어요',
+    'month.none':'오늘의 미션을 완료하면 이 달의 첫 그림을 받아요.',
+    'month.nonePast':'이 달에는 받은 그림이 없어요.',
     'month.today':'오늘',
     'month.prev':'이전 달',
     'month.next':'다음 달',
-    'month.save':'이 달을 그림으로 저장',
-    'month.saved':'그림을 저장했어요',
-    'month.saveFail':'그림을 저장하지 못했어요. 잠시 뒤에 다시 해 주세요.',
+    'month.save':'이 달의 달력을 사진으로 저장',
+    'month.saved':'사진으로 저장했어요',
+    'month.saveFail':'사진으로 저장하지 못했어요. 잠시 뒤에 다시 해 주세요.',
     'got.count':'{all}장 중 {n}장',
-    'got.attach':'여행에 붙이기',
+    'got.attach':'여행 일정에 붙이기',
     'got.on':'{d}에 받았어요',
-    'ad.day':'{d} 채우기',
-    'ad.why':'광고를 끝까지 보면 이 날의 창이 열리고, 안에 있는 풍경을 받아요.',
-    'ad.left':'오늘 {n}번 남았어요',
-    'ad.over':'오늘은 세 번 다 채웠어요. 내일 또 채울 수 있어요.',
-    'ad.wait':'불러오는 중',
+    'ad.day':'{d}의 그림 받기',
+    'ad.why':'광고를 끝까지 보면, 미션을 하지 못한 이 날의 풍경 그림을 받아요.',
+    'ad.left':'오늘 {n}번 더 볼 수 있어요',
+    'ad.over':'오늘 볼 수 있는 광고 세 번을 모두 봤어요. 내일 다시 볼 수 있어요.',
+    'ad.wait':'광고를 불러오는 중',
     'ad.tag':'광고',
-    'ad.house':'픽셀룸이 만드는 다른 것들',
-    'ad.houseSub':'작은 방에서 앱과 게임을 만들고 있어요.',
-    'ad.visit':'구경하러 가기',
-    'ad.sec':'{n}초 뒤에 채울 수 있어요',
-    'ad.open':'빈 날 채우기',
-    'ad.quit':'그만 보기',
-    'ad.mine':'광고를 보고 채운 날이에요',
-    'stk.title':'이날에 붙일 수집품',
-    'stk.mine':'붙인 수집품은 나에게만 보여요. PDF나 파일로 공유하면 함께 나가요.',
-    'stk.change':'붙인 수집품 {name}, 바꾸기',
+    'ad.house':'픽셀룸이 만든 다른 앱과 게임',
+    'ad.houseSub':'픽셀룸 홈페이지에서 모두 볼 수 있어요.',
+    'ad.visit':'픽셀룸 홈페이지 보기',
+    'ad.sec':'{n}초 뒤에 그림을 받을 수 있어요',
+    'ad.open':'그림 받기',
+    'ad.quit':'광고 그만 보기',
+    'ad.mine':'광고를 보고 받은 그림이에요',
+    'stk.title':'이 날짜에 붙일 수집품을 골라 주세요',
+    'stk.mine':'일정에 붙인 수집품은 나에게만 보여요. 일정을 PDF나 파일로 공유하면 받는 사람에게도 보여요.',
+    'stk.change':'붙인 수집품 {name}, 다른 것으로 바꾸기',
     'stk.remove':'떼기',
     'set.stickers':'일정에 붙인 수집품',
     'set.on':'보이기',
     'set.off':'숨기기',
-    'wing.done':'미션 하나 해냈어요',
-    'wing.doneToday':'오늘 하나 받았어요',
-    'wing.got':'‘{name}’ 풍경을 받았어요',
-    'wing.nice':'잘했어요. 오늘도 길에서 살짝 벗어났네요.',
+    'wing.done':'미션 완료',
+    'wing.doneToday':'오늘의 수집품을 받았어요',
+    'wing.got':'‘{name}’ 그림을 받았어요',
+    'wing.nice':'잘했어요! 계획에 없던 일을 하나 해 봤네요.',
     'sched.dayN':'{n}일째',
     'common.close':'닫기','common.cancel':'취소','common.save':'저장','common.delete':'삭제',
     'common.edit':'수정','common.confirm':'확인','common.retry':'다시 시도','common.traveler.me':'나','common.back':'← 뒤로',
@@ -1093,25 +1093,25 @@ const I18N = {
 
     'settings.back.mytrips':'← 내 여행','settings.back.editor':'← 편집으로','settings.account':'내 계정',
     'settings.avatarRow':'아바타 변경','settings.language':'언어','settings.theme':'컬러 테마','settings.logout':'로그아웃',
-    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요. 사고에 대비한 백업에는 최대 14일 남아 있다가 지워져요.','account.delete.itemOwned':'내가 만든 여행 {n}개 — 일정·메모·지출·자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버에게서도 사라져요','account.delete.itemJoined':'참여 중인 여행 {n}개 — 여행에서 나가고 내가 올린 자료, 활동 기록, 질문에 적은 답을 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
+    'settings.deleteAccount':'계정 삭제','account.delete.title':'계정을 삭제할까요?','account.delete.lead':'삭제하면 아래 정보가 바로 지워지고 되살릴 수 없어요. 사고에 대비한 백업에는 최대 14일 남아 있다가 지워져요.','account.delete.itemOwned':'내가 만든 여행 {n}개의 일정, 메모, 지출, 자료 전부','account.delete.itemShared':'그중 {n}개는 함께 쓰는 멤버의 화면에서도 사라져요','account.delete.itemJoined':'초대받아 참여 중인 여행 {n}개에서 나가고, 내가 올린 자료와 활동 기록, 질문에 적은 답도 지워요','account.delete.itemProfile':'아바타·테마·언어 설정과 로그인 계정','account.delete.tip':'필요한 여행은 미리 PDF로 저장해 두세요. 다음 단계에서 Google 로그인을 한 번 더 확인해요.','account.delete.agree':'위 내용을 확인했고 계정을 삭제할게요','account.delete.go':'계정 삭제','account.delete.reauthFail':'본인 확인이 완료되지 않아 삭제하지 않았어요.','account.delete.dataFail':'일부 정보를 지우지 못했어요. 잠시 뒤 다시 시도하거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.authFail':'여행 정보는 지웠지만 로그인 계정 삭제에 실패했어요. 다시 로그인해 삭제를 한 번 더 눌러 주시거나 hello@pixelroom.co.kr 로 요청해 주세요.','account.delete.done':'계정을 삭제했어요','account.delete.resume':'지난번 계정 삭제가 끝나지 않았어요. 이어서 삭제할까요?','account.delete.resumeGo':'이어서 삭제','account.delete.resumeLater':'삭제 안 함',
     'settings.legal.terms':'이용약관','settings.legal.privacy':'개인정보처리방침',
 
-    'avatar.title':'창가에 누가 앉을까요?',
+    'avatar.title':'아바타로 쓸 그림을 골라 주세요',
 
     'theme.title':'컬러 테마','theme.a':'새벽','theme.b':'안개','theme.c':'한낮',
     'theme.d':'밤 (어두운 화면)','theme.e':'노을',
     'theme.badge.membership':'멤버십','theme.locked.overlay':'멤버십 전용',
-    'theme.locked.alert':'“{name}” 은(는) 멤버십 전용 테마입니다.\n멤버십은 준비 중이에요.',
+    'theme.locked.alert':'“{name}” 테마는 멤버십 회원만 쓸 수 있어요.\n멤버십은 준비 중이에요.',
 
     'sched.header.ph':'여행 제목을 입력하세요','sched.travelers.add.ph':'이름 추가',
     'sched.dayRail.aria':'일차 이동','sched.addDay':'＋ 새로운 일차 추가','sched.reset':'초기화',
     'sched.dayLabel.ph':'일정 제목','sched.addItem':'+ 일정 추가','sched.place.ph':'장소 / 할 일',
    'sched.memo.ph':'메모',
-    'sched.day.deleteLastWarn':'최소 하루는 남아있어야 해요.',
+    'sched.day.deleteLastWarn':'여행에는 날짜가 하루 이상 있어야 해요.',
     'sched.day.deleteConfirm':'이 날짜와 모든 일정을 삭제할까요?',
 
     'note.section':'메모','note.add':'+ 메모 추가',
-    'note.title.ph':'제목 (예: 준비물, 참고 할 것)','note.content.ph':'내용을 입력하세요',
+    'note.title.ph':'제목 (예: 준비물, 참고할 것)','note.content.ph':'내용을 입력하세요',
     'note.toChecklist':'체크리스트로 전환','note.toMemo':'메모로 되돌리기','note.addItem':'＋ 항목 추가',
     'note.item.ph':'항목 내용','note.item.check.aria':'완료','note.item.delete.aria':'항목 삭제',
     'note.doneHead':'완료된 항목 {n}개','note.doneTag':' (완료)',
@@ -1126,48 +1126,48 @@ const I18N = {
 
     'mat.section':'자료모음','mat.group.links':'링크','mat.link.add':'+ 링크 추가',
     'mat.group.images':'이미지','mat.image.add':'+ 이미지 추가',
-    'mat.link.label.ph':'버튼 텍스트 (예: 입장권, 지도, 호텔정보 등)','mat.link.url.ph':'링크 주소 (https://...)',
+    'mat.link.label.ph':'링크 이름 (예: 입장권, 지도, 호텔 정보)','mat.link.url.ph':'링크 주소 (https://...)',
     'mat.link.fallback':'링크','mat.image.name.ph':'＋ 이름 입력','mat.image.alt':'이미지',
     'mat.image.limitAlert':'이미지는 여행당 20장까지 추가할 수 있어요.',
     'mat.image.tooBig':'이미지가 너무 커요. 더 작은 파일을 사용해주세요.',
     'mat.image.addFail':'이미지를 추가하지 못했어요. 연결 상태를 확인해주세요.',
-    'mat.image.deleteConfirm':'이 이미지를 삭제할까요?\n되돌릴 수 없습니다.',
+    'mat.image.deleteConfirm':'이 이미지를 삭제할까요?\n삭제하면 되돌릴 수 없어요.',
     'mat.image.deleteFail':'삭제하지 못했어요. 연결을 확인해주세요.',
-    'mat.image.makePrivate':'나만보기로 전환','mat.image.makePublic':'나만보기 해제','mat.image.privateHidden':'비공개 사진입니다','mat.image.privateToggleFail':'설정을 바꾸지 못했어요. 연결을 확인해주세요.',
+    'mat.image.makePrivate':'나만 보기로 바꾸기','mat.image.makePublic':'나만 보기 해제','mat.image.privateHidden':'올린 사람만 볼 수 있는 사진이에요','mat.image.privateToggleFail':'설정을 바꾸지 못했어요. 연결을 확인해주세요.',
 
-    'view.savePdf':'PDF로 저장','view.share':'공유하기','view.autosave':'로그인한 계정에 자동 저장됩니다',
+    'view.savePdf':'PDF로 저장','view.share':'공유하기','view.autosave':'적은 내용은 로그인한 계정에 자동으로 저장돼요',
 
 
 
     'sync.notSaved':'클라우드 저장 안됨','sync.offline':'인터넷 연결 확인','sync.checking':'최신 내용 확인 중…',
 
-    'alert.tripLimit':'여행계획은 최대 5개까지 저장할 수 있어요.\n새 여행을 만들려면 쓰지 않는 여행을 지워 주세요.',
-    'alert.tripDeleteConfirm':'이 여행을 삭제할까요?\n되돌릴 수 없습니다.',
-    'alert.tripDeleteFail':'여행 삭제에 실패했어요. 잠시 후 다시 시도해주세요.',
-    'alert.tripOpenFail':'여행을 여는 데 실패했어요. 잠시 후 다시 시도해주세요.',
-    'alert.tripCreateFail':'여행을 만드는 데 실패했어요. 잠시 후 다시 시도해주세요.',
-    'alert.tripGone':'이 여행을 더 이상 열 수 없어요. 삭제됐거나 멤버에서 빠졌을 수 있어요.',
+    'alert.tripLimit':'여행은 최대 5개까지 만들 수 있어요.\n새 여행을 만들려면 필요 없는 여행을 삭제해 주세요.',
+    'alert.tripDeleteConfirm':'이 여행을 삭제할까요?\n삭제하면 되돌릴 수 없어요.',
+    'alert.tripDeleteFail':'여행을 삭제하지 못했어요. 잠시 뒤에 다시 해 주세요.',
+    'alert.tripOpenFail':'여행을 열지 못했어요. 잠시 뒤에 다시 해 주세요.',
+    'alert.tripCreateFail':'여행을 만들지 못했어요. 잠시 뒤에 다시 해 주세요.',
+    'alert.tripGone':'이 여행은 이제 열 수 없어요. 여행이 삭제됐거나 내가 멤버에서 빠졌을 수 있어요.',
     'common.busy':'잠시만 기다려 주세요',
-    'alert.pdfFail':'PDF 생성에 실패했어요. 다시 시도해주세요.',
-    'alert.resetConfirm':'정말 초기화할까요? 모든 내용이 삭제됩니다.',
-    'collab.join.notFound':'여행을 찾을 수 없습니다.','collab.join.fail':'여행 참여에 실패했습니다.',
+    'alert.pdfFail':'PDF를 만들지 못했어요. 다시 해 주세요.',
+    'alert.resetConfirm':'이 여행에 적은 내용을 모두 지울까요?',
+    'collab.join.notFound':'여행을 찾을 수 없어요. 초대 링크를 다시 확인해 주세요.','collab.join.fail':'여행에 참여하지 못했어요. 잠시 뒤에 다시 해 주세요.',
     'collab.join.noteText':'{name}님이 참여했습니다',
     'collab.members.title':'멤버','collab.members.you':'나','collab.members.kick':'내보내기',
-    'collab.members.leave':'여행 나가기','collab.members.leaveConfirm':'이 여행에서 나가시겠어요? 일행 질문에 적은 내 답은 지워져요.',
-    'collab.members.kickConfirm':'이 멤버를 내보낼까요? 내보낸 사람은 초대 링크로 다시 들어올 수 없고, 방장만 다시 부를 수 있어요. 지금까지 보낸 초대 링크도 못 쓰게 돼요.','collab.invite.copy':'초대 링크 복사','collab.invite.copied':'복사되었습니다','collab.invite.caveat':'이 링크를 아는 사람은 참여할 수 있어요. 누군가를 내보내면 링크가 바뀌니 새로 복사해 보내 주세요.',
-    'collab.members.kickConfirm2':'정말로 내보내시겠어요?',
-    'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'방장이 이 여행을 잠갔어요. 보기만 가능해요.','collab.lock.toggleFail':'잠금 상태 변경에 실패했습니다.','collab.lock.forcedView':'방장이 여행을 잠갔어요 — 보기 모드로 전환됩니다.',
-    'collab.members.leaveFail':'여행 나가기에 실패했습니다.','collab.members.kickFail':'멤버 내보내기에 실패했습니다.',
+    'collab.members.leave':'여행 나가기','collab.members.leaveConfirm':'이 여행에서 나갈까요? 일행 질문에 적은 내 답도 함께 지워져요.',
+    'collab.members.kickConfirm':'이 멤버를 내보낼까요? 내보낸 사람은 초대 링크가 있어도 다시 들어올 수 없고, 방장이 다시 불러야 들어올 수 있어요. 지금까지 보낸 초대 링크는 모두 쓸 수 없게 돼요.','collab.invite.copy':'초대 링크 복사','collab.invite.copied':'초대 링크를 복사했어요','collab.invite.caveat':'이 링크를 받은 사람은 누구나 여행에 들어올 수 있어요. 멤버를 내보내면 링크가 바뀌니, 그때는 새 링크를 복사해서 보내 주세요.',
+    'collab.members.kickConfirm2':'정말 내보낼까요?',
+    'collab.lock.label':'여행 잠금','collab.lock.lock':'잠그기','collab.lock.unlock':'잠금 해제','collab.lock.lockedNotice':'방장이 이 여행을 잠갔어요. 지금은 보기만 할 수 있어요.','collab.lock.toggleFail':'여행을 잠그거나 풀지 못했어요. 잠시 뒤에 다시 해 주세요.','collab.lock.forcedView':'방장이 여행을 잠가서 보기 화면으로 바꿨어요.',
+    'collab.members.leaveFail':'여행에서 나가지 못했어요. 잠시 뒤에 다시 해 주세요.','collab.members.kickFail':'멤버를 내보내지 못했어요. 잠시 뒤에 다시 해 주세요.',
     'collab.members.kickNoteText':'{name}님을 내보냈습니다',
     'collab.memberLog.title':'멤버 활동 기록',
-    'collab.join.denied':'이 초대 링크로는 들어갈 수 없어요. 링크가 바뀌었거나 방장이 내보낸 여행이에요. 방장에게 물어봐 주세요.',
-    'collab.blocked.title':'내보낸 사람','collab.blocked.recall':'다시 부르기','collab.blocked.recallConfirm':'{name}님을 다시 부를까요? 바로 이 여행의 멤버로 돌아와요.','collab.blocked.recallFail':'다시 부르지 못했어요. 잠시 뒤 다시 시도해 주세요.','collab.blocked.recallNoteText':'{name}님을 다시 불렀습니다',
+    'collab.join.denied':'이 초대 링크로는 들어갈 수 없어요. 링크가 바뀌었거나, 방장이 이 여행에서 나를 내보냈을 수 있어요. 방장에게 물어봐 주세요.',
+    'collab.blocked.title':'내보낸 사람','collab.blocked.recall':'다시 부르기','collab.blocked.recallConfirm':'{name}님을 다시 부를까요? 부르면 바로 이 여행의 멤버가 돼요.','collab.blocked.recallFail':'다시 부르지 못했어요. 잠시 뒤에 다시 해 주세요.','collab.blocked.recallNoteText':'{name}님을 다시 불렀습니다',
     'account.suspended':'이용이 정지된 계정이에요. 여행을 보거나 나가고 계정을 삭제할 수는 있지만, 새로 만들거나 고칠 수는 없어요. 궁금한 점은 hello@pixelroom.co.kr 로 알려 주세요.','account.suspended.reason':'이유: {reason}',
 
     'share.defaultTitle':'나의 여행','share.notes':'메모','share.links':'참고 링크',
     'share.expense':'지출기록','pdf.filename':'여행 일정','pdf.filenameFallback':'나의여행',
     'share.guideTitle':'여행 가이드',
-    'share.browserFallback':'이 브라우저는 바로 공유가 어려워 파일을 다운로드했어요. 다운로드된 파일을 메신저에 첨부해서 보내주세요.',
+    'share.browserFallback':'이 브라우저에서는 바로 공유할 수 없어서 파일로 내려받았어요. 내려받은 파일을 메신저에 첨부해서 보내 주세요.',
     'toast.shareDone':'공유했어요 ✓','toast.pdfSaved':'저장했어요 ✓',
   },
   en: {

@@ -27,7 +27,7 @@ test('떠나는 날과 돌아오는 날을 고르면 날짜별 칸이 한 번에
   await openDates(page);
   await expect(page.locator('#v2ModalBody')).toContainText('떠나는 날');
   await pick(page, '2027-04-29', '2027-05-02');
-  await expect(page.locator('#datesSay')).toContainText('4일간');
+  await expect(page.locator('#datesSay')).toContainText('4일 동안');
   await apply(page);
   const want = [['2027-04-29', '금각사'], ['2027-04-30', ''], ['2027-05-01', ''], ['2027-05-02', '']];
   expect(await days(page)).toEqual(want);
@@ -46,7 +46,7 @@ test('같은 길이로 미루면 적어 둔 일정은 그대로 두고 날짜만
   await expect(page.locator('#datesFrom')).toHaveValue('2027-04-30');
   await expect(page.locator('#datesTo')).toHaveValue('2027-05-02');
   await pick(page, '2027-05-01', '2027-05-03');
-  await expect(page.locator('#datesSay')).toContainText('날짜만 옮겨요');
+  await expect(page.locator('#datesSay')).toContainText('날짜만 바꿔요');
   await apply(page);
   expect(await days(page)).toEqual([['2027-05-01', 'A'], ['2027-05-02', 'B'], ['2027-05-03', 'C']]);
 });
@@ -54,7 +54,7 @@ test('같은 길이로 미루면 적어 둔 일정은 그대로 두고 날짜만
 test('하루 먼저 떠나기로 하면 앞에 빈 날이 생기고 원래 일정의 날짜는 그대로다', async ({ page }) => {
   await open(page, [day('d1', '2027-04-30', ['A']), day('d2', '2027-05-01', ['B'])]);
   await openDates(page); await pick(page, '2027-04-29', '2027-05-01');
-  await expect(page.locator('#datesSay')).toContainText('빈 날 1일');
+  await expect(page.locator('#datesSay')).toContainText('아직 일정이 없는 날짜 1일');
   await apply(page);
   expect(await days(page)).toEqual([['2027-04-29', ''], ['2027-04-30', 'A'], ['2027-05-01', 'B']]);
 });
@@ -62,8 +62,8 @@ test('하루 먼저 떠나기로 하면 앞에 빈 날이 생기고 원래 일�
 test('줄이면 빈 날은 없어지고, 적어 둔 것이 있는 날은 날짜를 비워 맨 뒤에 남긴다', async ({ page }) => {
   await open(page, [day('d1', '2027-04-30', ['A']), day('d2', '2027-05-01'), day('d3', '2027-05-02', ['C'])]);
   await openDates(page); await pick(page, '2027-04-30', '2027-04-30');
-  await expect(page.locator('#datesSay')).toContainText('적어 둔 것이 있는 1일');
-  await expect(page.locator('#datesSay')).toContainText('비어 있는 날 1일');
+  await expect(page.locator('#datesSay')).toContainText('일정을 적어 둔 1일');
+  await expect(page.locator('#datesSay')).toContainText('일정이 없는 날짜 1일은 삭제');
   await apply(page);
   expect(await days(page)).toEqual([['2027-04-30', 'A'], ['', 'C']]);
   expect(await server(page)).toEqual([['2027-04-30', 'A'], ['', 'C']]);

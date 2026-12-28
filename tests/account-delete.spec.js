@@ -34,7 +34,7 @@ test('설정 → 계정 삭제 모달: 요약 표시, 동의 전엔 버튼 비�
   const body = page.locator('#v2ModalBody');
   await expect(body).toContainText('계정을 삭제할까요?');
   await expect(body).toContainText('내가 만든 여행 2개')   // MINE + 로그인 때 옛 경로에서 옮겨진 OLD;
-  await expect(body).toContainText('그중 1개는 함께 쓰는 멤버에게서도');
+  await expect(body).toContainText('그중 1개는 함께 쓰는 멤버의 화면에서도');
   await expect(body).toContainText('참여 중인 여행 1개');
   await expect(page.locator('#acctDelGo')).toBeDisabled();
   await page.locator('#acctDelAgree').check();

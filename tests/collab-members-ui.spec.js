@@ -39,7 +39,7 @@ test('초대 링크 복사 버튼을 누르면 클립보드에 복사되고 토�
     return new Promise(resolve => setTimeout(() => resolve(written), 20));
   });
   expect(copied).toContain('/?join=' + tripId);
-  await expect(page.locator('#miniToast')).toHaveText('복사되었습니다');
+  await expect(page.locator('#miniToast')).toHaveText('초대 링크를 복사했어요');
 });
 
 test('멤버 행의 내보내기 버튼은 배경색이 명시되어 있다(테마 대비 회귀 방지 — 아쿠아마린 다크 테마에서 흰 글자가 브라우저 기본 버튼 배경에 묻히던 버그)', async ({ page }) => {
@@ -123,7 +123,7 @@ test('leaveTrip 이 실패하면(오프라인) 알림을 띄우고 모달/화면
   expect(result.members).toContain('u2');
   expect(result.currentTripId).toBe(tripId);
   expect(result.screen).toBe('editor');
-  expect(dialogMessages.some(m => m.includes('실패'))).toBe(true);
+  expect(dialogMessages.some(m => m.includes('여행에서 나가지 못했어요'))).toBe(true);
 });
 
 test('kickMember 가 실패하면(오프라인) 알림을 띄우고 멤버 목록은 변경되지 않는다', async ({ page }) => {
@@ -146,7 +146,7 @@ test('kickMember 가 실패하면(오프라인) 알림을 띄우고 멤버 목�
   const meta = await page.evaluate((tid) => tripMetaRef(tid).get().then(s => s.data()), tripId);
   expect(meta.members).toContain('u2');
   expect('u2' in meta.memberNames).toBe(true);
-  expect(dialogMessages.some(m => m.includes('실패'))).toBe(true);
+  expect(dialogMessages.some(m => m.includes('멤버를 내보내지 못했어요'))).toBe(true);
 });
 
 test('owner 는 다른 멤버를 내보낼(kick) 수 있다 — 확인 대화상자 2번 모두 수락해야 진행된다', async ({ page }) => {

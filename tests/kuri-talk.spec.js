@@ -37,7 +37,7 @@ test('고른 도시로 여행 만들기를 누르면 그 이름의 여행이 만
   const name = await body(page).locator('.pick-city b').first().textContent();
   await body(page).locator('.pick-city [data-action="new-trip"]').first().click();
   await expect(page.locator('#inputTitle')).toHaveValue(name + ' 여행');
-  await expect(page.locator('#miniToast')).toContainText('첫날');
+  await expect(page.locator('#miniToast')).toContainText('떠나는 날짜');
 });
 
 test('날짜를 안 정한 여행은 꾸리가 재촉하지 않는다. 여행이 없을 때처럼 갈 만한 곳을 보여 준다', async ({ page }) => {
@@ -111,9 +111,9 @@ test('한 달 안: 꾸리와 짐 싸기. 누른 짐은 가방에 들어가고, �
   await expect(body(page).locator('.pack-now')).toContainText('2');
   await expect.poll(() => page.evaluate(() => (window.__test.dump()['users/u1/daily/bag'] || {}).pack)).toEqual({ t1: 9 });
   await page.click('[data-action="v2modal-close"]');
-  await expect(box(page)).toContainText('2/12');
+  await expect(box(page)).toContainText('12개 중 2개');
   await page.reload();
-  await expect(box(page)).toContainText('2/12');
+  await expect(box(page)).toContainText('12개 중 2개');
 });
 
 test('짐을 다 싸면 꾸리가 기뻐한다', async ({ page }) => {

@@ -26,7 +26,7 @@ const hint = page => page.locator('.daily-hint .stk').getAttribute('data-s').the
 test('창가의 도시가 할 일을 주고, 남기면 무엇을 받는지 먼저 알려 준다', async ({ page }) => {
   await open(page);
   await expect(page.locator('#dailyTask')).toContainText('교토');
-  await expect(page.locator('.daily-hint')).toContainText('남기면 교토의');
+  await expect(page.locator('.daily-hint')).toContainText('완료하면 교토 수집품');
   const s = await hint(page), name = await page.evaluate(s => L4(thing(s).name), s);
   expect(Math.floor((s - 100) / 5)).toBe(KYOTO);
   await expect(page.locator('.daily-hint')).toContainText(name);
@@ -85,9 +85,9 @@ test('남기면 알려 준 바로 그 물건을 받고, 다섯 가지 가운데 
   await page.fill('#dailyText', '보리차 한 잔');
   await page.click('[data-action="daily-fill"]');
   const sheet = page.locator('#v2ModalBody .gift');
-  await expect(sheet).toContainText('교토의'); await expect(sheet).toContainText('받았어요');
+  await expect(sheet).toContainText('교토 수집품'); await expect(sheet).toContainText('받았어요');
   await expect(sheet.locator('.five i.on')).toHaveCount(1); await expect(sheet.locator('.five i')).toHaveCount(5);
-  await expect(sheet).toContainText('다섯 가지 중 한 가지');
+  await expect(sheet).toContainText('다섯 개 중 한 개');
   await expect.poll(async () => (await bag(page)).got).toEqual([s]);
   const e = await day(page); expect([e.s, e.t]).toEqual([s, '보리차 한 잔']); expect(Object.keys(e).sort()).toEqual(['q', 's', 't']);
   await page.click('#v2Modal [data-action="v2modal-close"]');
@@ -114,7 +114,7 @@ test('받은 뒤 고쳐 써도 물건은 하나뿐이다', async ({ page }) => {
 test('다섯 가지를 다 모으면 다음 도시를 셋 권하고, 누르면 창가가 그 도시로 바뀐다', async ({ page }) => {
   await open(page, { seed: { bag: { got: [0, 1, 3, 4].map(k => item(KYOTO, k)), start: '2026-12-27' } } });
   await page.click('[data-action="daily-fill"]');
-  await expect(page.locator('#v2ModalBody')).toContainText('교토를 다 모았어요');
+  await expect(page.locator('#v2ModalBody')).toContainText('교토 수집품을 모두 모았어요');
   await page.click('#v2Modal [data-action="v2modal-close"]');
   const next = page.locator('#dailyDone ~ .next-city [data-action="city-go"]');
   await expect(next).toHaveCount(3);
@@ -170,7 +170,7 @@ test('특별한 날에는 그날의 것을 받는다', async ({ page }) => {
   await expect(page.locator('#dailyTask')).not.toContainText('크리스마스');
   await expect(page.locator('.daily-hint')).toContainText('작은 트리');
   await page.click('[data-action="daily-fill"]');
-  await expect(page.locator('#v2ModalBody .gift')).toContainText('작은 트리를 받았어요');
+  await expect(page.locator('#v2ModalBody .gift')).toContainText('‘작은 트리’를 받았어요');
   await expect.poll(async () => (await bag(page)).got).toEqual([923]);
 });
 
@@ -197,7 +197,7 @@ test('모아 둔 그 도시의 물건을 여행 일정에 넣을 수 있다', as
   await page.evaluate(() => openTrip('t1'));
   await page.click('#haveRow');
   const sheet = page.locator('#v2ModalBody');
-  await expect(sheet).toContainText('모아 둔 교토에서 고르기');
+  await expect(sheet).toContainText('모은 교토 수집품으로 일정 만들기');
   await expect(sheet.locator('.have li')).toHaveCount(2);            // 풍경은 아직, 한마디는 일정이 아니다. 서울 것도 아니다
   await expect(sheet.locator('.have li').first()).toContainText('말차');
   await sheet.locator('.have-days [data-day-id="d2"]').click();
@@ -221,7 +221,7 @@ test('그 도시의 일정을 적으면 오늘의 한 칸으로 치고, 그 도�
   await page.evaluate(() => setMode('edit'));
   await page.click('[data-action="add-item"][data-day-id="d2"]');
   await page.fill('#day-d2 .tl-place', '기요미즈데라'); await page.press('#day-d2 .tl-place', 'Tab');
-  await expect(page.locator('#miniToast')).toContainText('교토의');
+  await expect(page.locator('#miniToast')).toContainText('교토 수집품');
   await expect.poll(async () => ((await bag(page)).got || []).length).toBe(1);
   expect(Math.floor(((await bag(page)).got[0] - 100) / 5)).toBe(KYOTO);
   await page.fill('#day-d1 .tl-place', '니시키 시장'); await page.press('#day-d1 .tl-place', 'Tab');

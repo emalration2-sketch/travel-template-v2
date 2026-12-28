@@ -26,7 +26,7 @@ const other = (page, q, t, day = '2026-12-27') => page.evaluate(async ({ q, t, d
 test('오늘의 질문에 답하면 내 답이 저장되고, 다른 사람이 답하면 그 답이 열린다', async ({ page }) => {
   await open(page);
   await tab(page).click();
-  await expect(page.locator('#editView-asks')).toContainText('내 답을 적어야');
+  await expect(page.locator('#editView-asks')).toContainText('내 답을 적으면 다른 사람의 답도');
   await expect(cards(page)).toHaveCount(1);
   const q = await cards(page).getAttribute('data-q');
   expect(q).toMatch(/^b\d\d$/);
@@ -82,7 +82,7 @@ test('여행 중과 다녀온 뒤에는 그때에 맞는 질문이 나온다', a
 test('혼자인 여행이면 무엇인지 알려 주고 초대하게 한다', async ({ page }) => {
   await open(page, { members: ['u1'] });
   await tab(page).click();
-  await expect(page.locator('#askList')).toContainText('함께 가는 사람이 들어오면');
+  await expect(page.locator('#askList')).toContainText('초대한 사람이 들어오면');
   await expect(page.locator('#askList input')).toHaveCount(0);
   await page.locator('#askList [data-action="open-members"]').click();
   await expect(page.locator('.invite-copy-btn')).toBeVisible();

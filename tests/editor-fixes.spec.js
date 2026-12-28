@@ -65,7 +65,7 @@ test('초기화 버튼: 일정 뷰 안, 링크형, 푸터엔 없음', async ({ p
 
 test('아래쪽에는 저장된다는 말만 있고, 대괄호로 적은 사용법은 없다', async ({ page }) => {
   await openTrip1(page);
-  await expect(page.locator('footer .foot-note')).toHaveText('로그인한 계정에 자동 저장됩니다');
+  await expect(page.locator('footer .foot-note')).toHaveText('적은 내용은 로그인한 계정에 자동으로 저장돼요');
 });
 
 test('동행자 칩: 보기모드 좌우 여백 대칭', async ({ page }) => {

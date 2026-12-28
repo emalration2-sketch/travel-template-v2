@@ -75,7 +75,7 @@ test('서버가 거절하면(강퇴됐거나 링크가 바뀜) 이유를 알려 
   const msgs = [];
   page.on('dialog', (d) => { msgs.push(d.message()); d.accept(); });
   await page.evaluate(() => { history.replaceState(null, '', '/?join=other&code=zzz'); return handleJoinRedirect(); });
-  expect(msgs).toEqual(['이 초대 링크로는 들어갈 수 없어요. 링크가 바뀌었거나 방장이 내보낸 여행이에요. 방장에게 물어봐 주세요.']);
+  expect(msgs).toEqual(['이 초대 링크로는 들어갈 수 없어요. 링크가 바뀌었거나, 방장이 이 여행에서 나를 내보냈을 수 있어요. 방장에게 물어봐 주세요.']);
   expect(await page.evaluate(() => currentScreen)).toBe('mypage');
 });
 
@@ -97,7 +97,7 @@ test('강퇴 확인 창은 "방장만 다시 부를 수 있다"고 알려 준다
   const msgs = [];
   page.on('dialog', (d) => { msgs.push(d.message()); d.dismiss(); });
   await page.click('[data-action="kick-member"][data-uid="u2"]');
-  expect(msgs[0]).toBe('이 멤버를 내보낼까요? 내보낸 사람은 초대 링크로 다시 들어올 수 없고, 방장만 다시 부를 수 있어요. 지금까지 보낸 초대 링크도 못 쓰게 돼요.');
+  expect(msgs[0]).toBe('이 멤버를 내보낼까요? 내보낸 사람은 초대 링크가 있어도 다시 들어올 수 없고, 방장이 다시 불러야 들어올 수 있어요. 지금까지 보낸 초대 링크는 모두 쓸 수 없게 돼요.');
 });
 
 test('방장 화면에는 내보낸 사람과 "다시 부르기"가 보이고, 누르면 다시 멤버가 된다', async ({ page }) => {

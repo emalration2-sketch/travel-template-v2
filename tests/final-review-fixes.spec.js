@@ -281,7 +281,7 @@ test('I8: 내 여행 5개 + 초대로 참여한 1개 → 카운터는 5 / 5, 새
   await page.locator('#homeNav [data-tab="trips"]').click();
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('#v2Modal')).toBeVisible();
-  await expect(page.locator('#v2ModalBody')).toContainText('여행계획은 최대 5개까지 저장할 수 있어요.');
+  await expect(page.locator('#v2ModalBody')).toContainText('여행은 최대 5개까지 만들 수 있어요.');
   await expect(page.locator('section[data-screen="editor"]')).toBeHidden();
 });
 

@@ -48,7 +48,7 @@ test('5개면 모달, 생성 안 됨', async ({ page }) => {
   await page.evaluate(async () => { await loadProfile(); await refreshTripList(); renderMypage(); });
   await page.locator('#mpNewBtn').click();
   await expect(page.locator('#v2Modal')).toBeVisible();
-  await expect(page.locator('#v2ModalBody')).toContainText('여행계획은 최대 5개까지 저장할 수 있어요.');
+  await expect(page.locator('#v2ModalBody')).toContainText('여행은 최대 5개까지 만들 수 있어요.');
   // 멤버십·결제는 없으므로 업그레이드를 안내하지 않는다(스토어 심사: 없는 유료 상품 안내 금지)
   await expect(page.locator('#v2ModalBody')).not.toContainText('멤버십');
   await expect(page.locator('section[data-screen="editor"]')).toBeHidden();

@@ -16,7 +16,7 @@ test('✕ → 확인 모달 → 삭제 시 목록/순서에서 제거', async ({
   await signedInWith(page, ['a', 'b']);
   await page.locator('.mp-card[data-trip-id="a"] .mp-del').click();
   await expect(page.locator('#v2ModalBody')).toContainText('이 여행을 삭제할까요?');
-  await expect(page.locator('#v2ModalBody')).toContainText('되돌릴 수 없습니다.');
+  await expect(page.locator('#v2ModalBody')).toContainText('되돌릴 수 없어요.');
   await page.locator('#v2Modal').getByText('삭제', { exact: true }).click();
   await expect(page.locator('.mp-card')).toHaveCount(1);
   await expect(page.locator('.mp-card').first()).toHaveAttribute('data-trip-id', 'b');
@@ -41,5 +41,5 @@ test('삭제 실패(오프라인) 시 목록 원복 + 경고', async ({ page }) 
   // 낙관적으로 사라졌다가 백그라운드 삭제 실패 → 되돌아온다
   await expect(page.locator('.mp-card')).toHaveCount(2);
   await expect(page.locator('.mp-card[data-trip-id="a"]')).toBeVisible();
-  expect(dialogs.join(' ')).toContain('삭제에 실패');
+  expect(dialogs.join(' ')).toContain('삭제하지 못했어요');
 });

@@ -133,5 +133,5 @@ test('저장하는 그림에도 by. pixel room 이 들어가고, 수집품에는
   });
   expect(drawn).toContain('Travel Template by. pixel room');
   await page.click('#homeNav [data-tab="sky"]');
-  await expect(page.locator('#paneSky')).toContainText('여행이 없는 날에도');
+  await expect(page.locator('#paneSky')).toContainText('매일 창가에 나오는 미션을 완료하면');
 });

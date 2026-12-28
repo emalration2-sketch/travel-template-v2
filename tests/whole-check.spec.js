@@ -47,7 +47,7 @@ test('초기화 전에 함께하는 사람 화면에서도 지워진다고 알�
   expect(said[0]).not.toMatch(/함께/);
   await page.evaluate(async () => { await tripMetaRef('t1').update({ members: ['u1', 'u2'] }); await new Promise(r => setTimeout(r, 30)); }); // 여행을 열어 둔 사이 누가 들어왔다
   await page.locator('[data-action="reset"]:visible').click();
-  expect(said[1]).toMatch(/함께하는 사람/);
+  expect(said[1]).toMatch(/함께 쓰는 사람들의 화면/);
   expect(await page.evaluate(() => state.title)).toBe('교토 여행');
 });
 
@@ -107,7 +107,7 @@ test('보고 있던 여행을 방장이 지우면 말해 주고 목록으로 돌
   const said = []; page.on('dialog', d => { said.push(d.message()); d.accept(); });
   await page.evaluate(async () => { await tripContentRef('t1').delete(); await new Promise(r => setTimeout(r, 30)); });
   expect(await page.evaluate(() => currentScreen)).toBe('mypage');
-  expect(said.join()).toMatch(/더 이상 열 수 없어요/);
+  expect(said.join()).toMatch(/이제 열 수 없어요/);
 });
 
 test('시만 골라도 시각이 저장되고, 시를 지우면 시각이 지워진다. 빈 칸은 시와 분이라고 적혀 있다', async ({ page }) => {
@@ -182,7 +182,7 @@ test('사진이 아닌 파일을 고르면 크기가 아니라 파일 종류를 
 
 test('일정·메모·링크·지출을 지우면 되돌릴 수 있다', async ({ page }) => {
   await open(page);
-  const undo = async () => { await expect(toast(page)).toContainText('지웠어요'); await page.locator('#miniToast button').click(); await flush(page); };
+  const undo = async () => { await expect(toast(page)).toContainText('삭제했어요'); await page.locator('#miniToast button').click(); await flush(page); };
   await page.locator('.item-del').first().click(); await undo();
   expect(await page.evaluate(() => state.days[0].items.map(i => i.place))).toEqual(['공항', '시장']);
   expect((await server(page)).days.d1.items.a1.memo).toBe('하루카');

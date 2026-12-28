@@ -39,13 +39,13 @@ test('목록 끝에는 빈 창이 하나 있어서, 눌러도 새 여행이 만�
   await expect(page.locator('section[data-screen="editor"]')).toBeVisible();
   await open(page, 5);
   await expect(page.locator('#mpAdd')).toHaveCount(0);
-  await expect(page.locator('#paneTrips .pane-tip')).toContainText('다 찼어요');
+  await expect(page.locator('#paneTrips .pane-tip')).toContainText('여행 다섯 개를 모두 만들었어요');
 });
 
 test('다섯 개가 다 찼을 때 새 여행을 누르면 까닭을 알려 주고, 정리하기로 바로 이어진다', async ({ page }) => {
   await open(page, 5);
   await page.click('#mpNewBtn');
-  await expect(page.locator('#v2Modal')).toContainText('다섯');
+  await expect(page.locator('#v2Modal')).toContainText('최대 5개');
   await page.click('#v2Modal [data-action="tidy-go"]');
   await expect(page.locator('#v2Modal')).toBeHidden();
   await expect(page.locator('.mp-del').first()).toBeVisible();
