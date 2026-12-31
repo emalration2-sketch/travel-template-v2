@@ -114,7 +114,7 @@ test('로고 움직임이 멈춰 버려도 카드가 앱을 계속 막지 않는
 });
 
 test('로고 파일을 못 받으면 동그라미로 기다린다', async ({ page }) => {
-  await page.route('**/pixelroom-logo.js', r => r.abort());
+  await page.route('**/pixelroom-logo.js*', r => r.abort());
   await openSignedIn(page, 1200);
   await expect(page.locator(`${CARD} .busy-spinner`)).toBeVisible();
   await expect(page.locator('section[data-screen="mypage"]')).toBeVisible();
@@ -126,5 +126,5 @@ test('로고 파일은 앱과 같은 곳에서 받고, 오프라인용 캐시에
   const sw = await (await request.get('/sw.js')).text();
   expect(sw).toMatch(/SHELL\s*=\s*\[[^\]]*'pixelroom-logo\.js'/);
   await page.goto('/');
-  await expect(page.locator('script[src="pixelroom-logo.js"]')).toHaveCount(1);
+  await expect(page.locator('script[src^="pixelroom-logo.js?v="]')).toHaveCount(1);
 });

@@ -112,7 +112,7 @@ test('[회귀] 서버 확인 전에는 편집이 잠기고, 저장본 기반 편
   const leaked = await page.evaluate(() => {
     state.title = '낡은 기반 편집'; queuePatch({ x: 1 }); save();
     const c = cacheRead();
-    return { patchKeys: Object.keys(pendingContentPatch).length, dirty: !!(c && c.dirty), timer: !!flushTimer };
+    return { patchKeys: Object.keys(todos).length, dirty: !!(c && c.dirty), timer: !!flushTimer };
   });
   expect(leaked).toEqual({ patchKeys: 0, dirty: false, timer: false });
 

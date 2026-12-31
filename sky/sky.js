@@ -239,7 +239,7 @@ async function dailyLoadYear(year){
   }catch(e){ console.error('지난해 기록 읽기 실패', e); if(daily) daily.years = daily.years.filter(y => y !== year); }
 }
 async function dailySend(){
-  if(!daily || dailySending || !currentUser || currentUser.uid !== daily.uid) return;
+  if(!daily || dailySending || !currentUser || currentUser.uid !== daily.uid || isOff('daily')) return;   // 멈춘 동안에는 기기에 두었다가 다시 켜면 보낸다
   dailySending = true; const d = daily, FV = firebase.firestore.FieldValue;
   try{
     while(d === daily && dailyPending()){
@@ -312,7 +312,7 @@ function placedSticker(dayId){
 function setStickersHidden(v){ if(!daily) return; daily.hide = !!v; daily.pend.bag.hide = !!v; dailyKeep(); dailySend(); }
 // 즉흥 모드에서 미션을 했으면 하루 한 번. 그 여행의 도시 물건이 남았으면 그것부터
 function wingingDone(){
-  if(!daily || daily.wing === todayLocalStr()) return;
+  if(!daily || daily.wing === todayLocalStr() || isOff('daily')) return;
   const c = tripCity(state), s = (c && cityLeft(c)[0]) ?? nextSticker(), isNew = !has(s);
   giveSticker(s); daily.wing = daily.pend.bag.wing = todayLocalStr(); dailyKeep(); dailySend(); renderWingReward();
   paintHaveRow(); showToast(isNew ? giftLine(s) : t('wing.nice'));

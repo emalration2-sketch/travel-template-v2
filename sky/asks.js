@@ -93,9 +93,9 @@ async function askLoad(q){ // 내가 답한 질문의 답들. 답한 사람이 �
 }
 const askWait = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 9000))]);
 async function sendAsk(q){
+  if(stopped('asks')) return;
   const card = document.querySelector(`#askList .ask-card[data-q="${q}"]`), box = card && card.querySelector('input'); if(!box) return;
   const text = box.value.trim(), uid = currentUser.uid, me = ask, was = askMine(q);
-  if(suspension){ showSuspendedModal(); return; }
   if(!text){ showToast(t('asks.empty')); box.focus(); return; }
   const at = askCol(me.tid), day = was || todayLocalStr(), b = fbDb.batch();
   b.set(at.doc(q).collection('by').doc(uid), { t: text });

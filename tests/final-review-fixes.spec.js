@@ -90,7 +90,7 @@ test('C1: 마이페이지에서 남의 여행 카드에는 ✕ 버튼이 렌더�
 
 /* ========== C2: 패치 큐가 여행 간 누수 ========== */
 
-test('C2: 트립 A 용으로 쌓인 패치는 트립 B 를 연 뒤 flush 해도 B 에 적용되지 않는다', async ({ page }) => {
+test('C2: 트립 A 용으로 쌓인 패치는 트립 B 를 연 뒤 flush 해도 B 가 아니라 A 에 저장된다', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.__test.signIn());
   await page.waitForTimeout(50);
@@ -111,9 +111,9 @@ test('C2: 트립 A 용으로 쌓인 패치는 트립 B 를 연 뒤 flush 해도 
   // B 에 A 의 값이 새지 않았다
   expect(r.bContent.travelers).not.toContain('A전용값');
   expect(r.bContent.days[r.aDayId]).toBeUndefined();
-  // A 도 부분적으로 덮어써지지 않았다(원래대로)
-  expect(r.aContent.travelers).not.toContain('A전용값');
-  expect(r.aContent.days[r.aDayId].label).not.toBe('A라벨');
+  // 여행마다 따로 모으므로 버리지 않고 A 에 저장한다(예전에는 섞이지 않게 하려고 버렸다)
+  expect(r.aContent.travelers).toContain('A전용값');
+  expect(r.aContent.days[r.aDayId].label).toBe('A라벨');
 });
 
 test('C2: 같은 여행에 쌓인 패치는 정상적으로 그대로 반영된다(폐기 로직 과잉 적용 방지)', async ({ page }) => {

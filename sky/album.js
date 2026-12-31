@@ -67,7 +67,7 @@ function openToday(){
     <p>${t('ask.how')}</p><div class="ask-gift">${stickerImg(s, 'pane', '')}<span>${escapeHTML(thingSay(s, 'loop.gift', 'loop.giftDay', 'daily.gift'))}</span></div>${swapped ? '' : `<button class="line-btn" data-action="ask-swap">${t('daily.swap')}</button>`}</div>`;
 }
 function askFill(){
-  const box = document.getElementById('askText'); if(!box || !daily) return;
+  const box = document.getElementById('askText'); if(!box || !daily || stopped('daily')) return;
   const s = dailyFill(box.value); if(s !== null && s >= CITY_FROM){ openGift(s, box.value.trim()); return; }
   openMonthDay(todayLocalStr());
   document.querySelector('#v2ModalBody .day-pop').classList.add('just');

@@ -294,8 +294,8 @@
   #attViewerClose{position:absolute; top:14px; right:16px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.25); color:#fff; font-size:calc(15*var(--u)); cursor:pointer;}
   .reset-link{display:block; margin:0 auto; min-height:44px; padding:0 10px; background:none; border:none; font-size:calc(14*var(--u)); color:inherit; opacity:.85; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
 </style>
-<link href="sky/sky.css" rel="stylesheet">
-<link href="sky/trip.css" rel="stylesheet">
+<link href="sky/sky.css?v=1.1.0" rel="stylesheet">
+<link href="sky/trip.css?v=1.1.0" rel="stylesheet">
 </head>
 <body>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ttv2-theme')||'a';}catch(e){document.documentElement.dataset.theme='a';}
@@ -306,6 +306,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   document.documentElement.lang=_l;
 }catch(e){document.documentElement.lang='en';}</script>
 
+<div id="stopBar" role="status" hidden></div>
 <section data-screen="landing" hidden>
   <img class="land-bg" src="sky/city/lisbon-dusk.webp" alt="" loading="lazy"><div class="land-veil"></div>
   <div class="v2-wrap landing">
@@ -325,7 +326,7 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
       <a class="landing-guide-link" href="guide/" target="_blank" rel="noopener" data-i18n="landing.guideLink">사용 가이드 보기</a>
       <p class="landing-consent"><span data-i18n="landing.consent.pre">계속하면 </span><a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a><span data-i18n="landing.consent.mid"> 및 </span><a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a><span data-i18n="landing.consent.post">에 동의하게 됩니다.</span></p>
       <div class="landing-foot">
-        <div class="landing-copy">v1.0.0 · © 2027 Pixelroom</div>
+        <div class="landing-copy">v1.1.0 · © 2027 Pixelroom</div>
       </div>
     </div>
   </div>
@@ -381,13 +382,14 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
     <a class="set-row" id="setGuide" href="guide/" target="_blank" rel="noopener">
       <span data-i18n="settings.guide">사용 가이드</span><span class="set-chev">›</span>
     </a>
+    <button class="set-row" id="setHelp" data-action="help"><span data-i18n="help.title">문의하기</span><span class="set-chev">›</span></button>
     <button class="set-logout" id="setLogout" data-action="logout" data-i18n="settings.logout">로그아웃</button>
     <button class="set-delete" id="setDeleteAccount" data-action="open-delete-account" data-i18n="settings.deleteAccount">계정 삭제</button>
     <div class="set-legal">
       <a href="https://pixelroom.co.kr/#legal/travel-template/terms" target="_blank" rel="noopener" data-legal="terms" data-i18n="settings.legal.terms">이용약관</a>
       <span aria-hidden="true">·</span>
       <a href="https://pixelroom.co.kr/#legal/travel-template/privacy" target="_blank" rel="noopener" data-legal="privacy" data-i18n="settings.legal.privacy">개인정보처리방침</a>
-      <div class="set-legal-copy">v1.0.0 · © 2027 Pixelroom</div>
+      <div class="set-legal-copy">v1.1.0 · © 2027 Pixelroom</div>
     </div>
   </div>
 </section>
@@ -556,28 +558,29 @@ try{const z=localStorage.getItem('ttv2-size');document.documentElement.dataset.s
   <div class="busy-card"><div class="busy-logo"></div><span class="busy-spinner" aria-hidden="true"></span><span data-i18n="common.busy">잠시만 기다려 주세요</span></div>
 </div>
 
-<script src="pixelroom-logo.js"></script>
-<script src="sky/words.js"></script>
-<script src="sky/cities.js"></script>
-<script src="sky/stories.js"></script>
-<script src="sky/daily.js"></script>
-<script src="sky/items.js"></script>
-<script src="sky/winging.js"></script>
-<script src="sky/kuri.js"></script>
-<script src="sky/faces.js"></script>
-<script src="sky/ad.js"></script>
-<script src="sky/sky.js"></script>
-<script src="sky/loop.js"></script>
-<script src="sky/album.js"></script>
-<script src="sky/trip.js"></script>
-<script src="sky/trip-tabs.js"></script>
-<script src="sky/dates.js"></script>
-<script src="sky/settle.js"></script>
-<script src="sky/trip-windows.js"></script>
-<script src="sky/asks.js"></script>
-<script src="sky/kuri-talk.js"></script>
-<script src="sky/city.js"></script>
-<script src="sky/store.js"></script>
+<script src="sky/guard.js?v=1.1.0"></script>
+<script src="pixelroom-logo.js?v=1.1.0"></script>
+<script src="sky/words.js?v=1.1.0"></script>
+<script src="sky/cities.js?v=1.1.0"></script>
+<script src="sky/stories.js?v=1.1.0"></script>
+<script src="sky/daily.js?v=1.1.0"></script>
+<script src="sky/items.js?v=1.1.0"></script>
+<script src="sky/winging.js?v=1.1.0"></script>
+<script src="sky/kuri.js?v=1.1.0"></script>
+<script src="sky/faces.js?v=1.1.0"></script>
+<script src="sky/ad.js?v=1.1.0"></script>
+<script src="sky/sky.js?v=1.1.0"></script>
+<script src="sky/loop.js?v=1.1.0"></script>
+<script src="sky/album.js?v=1.1.0"></script>
+<script src="sky/trip.js?v=1.1.0"></script>
+<script src="sky/trip-tabs.js?v=1.1.0"></script>
+<script src="sky/dates.js?v=1.1.0"></script>
+<script src="sky/settle.js?v=1.1.0"></script>
+<script src="sky/trip-windows.js?v=1.1.0"></script>
+<script src="sky/asks.js?v=1.1.0"></script>
+<script src="sky/kuri-talk.js?v=1.1.0"></script>
+<script src="sky/city.js?v=1.1.0"></script>
+<script src="sky/store.js?v=1.1.0"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -589,8 +592,7 @@ let currentTripId = null;
 
 /* 앱 버전과 저작권 줄. 꼴은 코스믹 오브와 같게 `v{버전} · © 2027 Pixelroom`(사용자 12-24).
    연도는 스토어에 처음 공개하는 해로 적어 둔다. 기기 날짜로 계산하지 않는다(사용자 2026-12-25).
-   버전을 올릴 땐 여기만 고치면 표지·설정 화면 맨 아래 줄이 같이 바뀐다. */
-const APP_VERSION = '1.0.0';
+   버전은 sky/guard.js 의 APP_VERSION. 배포할 때마다 올린다. */
 document.querySelectorAll('.landing-copy, .set-legal-copy').forEach(el => { el.textContent = `v${APP_VERSION} · © 2027 Pixelroom`; });
 
 /* ===== V2: SCREEN SHELL ===== */
@@ -722,23 +724,25 @@ function defaultState(){
 
 function clone(v){ return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
 
+// 새 버전이 더한 값은 모르더라도 지우지 않고 그대로 되돌려 보낸다. 아는 칸(known)은 늘 우리가 적는다.
+function keepRest(from, known){ const out = Object.assign({}, from); delete out.id; delete out.items; delete out.itemOrder; return Object.assign(clone(out), known); }
 function tripStateToContentDoc(state){
   const dayOrder = state.days.map(d => d.id);
   const days = {};
   state.days.forEach(d => {
-    days[d.id] = {
+    days[d.id] = keepRest(d, {
       label: d.label || '', date: d.date || '',
       itemOrder: d.items.map(i => i.id),
-      items: Object.fromEntries(d.items.map(i => [i.id, {
+      items: Object.fromEntries(d.items.map(i => [i.id, keepRest(i, {
         time: i.time || '', place: i.place || '', memo: i.memo || '',
         expenses: i.expenses || [],
-      }])),
-    };
+      })])),
+    });
   });
   const noteOrder = state.notes.map(n => n.id);
   const notes = Object.fromEntries(state.notes.map(n => [n.id, clone(n)]));
   const linkOrder = state.links.map(l => l.id);
-  const links = Object.fromEntries(state.links.map(l => [l.id, { label: l.label || '', url: l.url || '' }]));
+  const links = Object.fromEntries(state.links.map(l => [l.id, keepRest(l, { label: l.label || '', url: l.url || '' })]));
   return {
     dayOrder, days, noteOrder, notes, linkOrder, links,
     travelers: state.travelers.slice(),
@@ -759,7 +763,7 @@ function contentDocToTripState(doc){
   const days = inOrder(doc.dayOrder, doc.days, ['label', 'date', 'itemOrder']).map(id => {
     const d = doc.days[id];
     const items = inOrder(d.itemOrder, d.items, ['time', 'place', 'memo', 'expenses']).map(iid => Object.assign({ id: iid, time: '', place: '', memo: '', expenses: [] }, d.items[iid]));
-    return { id, label: d.label || '', date: d.date || '', items };
+    return keepRest(d, { id, label: d.label || '', date: d.date || '', items });
   });
   const notes = inOrder(doc.noteOrder, doc.notes, ['title', 'content']).map(id => Object.assign({ id }, doc.notes[id]));
   const links = inOrder(doc.linkOrder, doc.links, ['label', 'url']).map(id => Object.assign({ id }, doc.links[id]));
@@ -773,6 +777,8 @@ function contentDocToTripState(doc){
 }
 
 let tripContentUnsub = null;
+let lastContent = '', lastDoc = null;
+let restored = null;   // 저장하지 못한 채 다시 연 여행. 서버의 최신 내용을 받은 다음에 보낸다 { tid, done }
 let pendingRemoteSnapshot = null;
 
 function isEditingField(){
@@ -782,20 +788,16 @@ function isEditingField(){
 // 아직 보내지 않은(1초 모으는 중이거나 보내지 못한) 내 변경을 방금 받은 내용 위에 다시 얹는다. 얹지 않으면 내가
 // 막 적은 것이 화면에서 사라지고, 사라진 상태로 메모나 지출을 통째로 다시 저장할 때 서버에서도 지워진다.
 function withMyEdits(doc){
-  const out = Object.assign({}, doc), del = firebase.firestore.FieldValue.delete();
-  if(pendingContentPatchTripId === currentTripId) Object.entries(pendingContentPatch).forEach(([path, v]) => {
-    const keys = path.split('.'), last = keys.pop();
-    let at = out;
-    keys.forEach(k => { at[k] = Object.assign({}, at[k]); at = at[k]; });   // 받은 문서는 건드리지 않게 지나가는 길만 베낀다
-    if(v === del || (v && v.isEqual && v.isEqual(del))) delete at[last]; else at[last] = clone(v);
+  const out = Object.assign({}, doc), q = todos[currentTripId];   // 보내는 중인 것은 Firestore 가 얹어 준다
+  if(!q) return out;
+  const walk = keys => { let at = out; keys.forEach(k => { at[k] = Object.assign({}, at[k]); at = at[k]; }); return at; };   // 받은 문서는 건드리지 않게 지나가는 길만 베낀다
+  Object.entries(q.set).forEach(([path, v]) => { const keys = path.split('.'), last = keys.pop(), at = walk(keys); if(isDel(v)) delete at[last]; else at[last] = clone(v); });
+  Object.entries(q.adds).forEach(([path, list]) => {
+    const [, dayId, , itemId] = path.split('.'), d = (out.days || {})[dayId]; if(!d || !d.items || !d.items[itemId]) return;
+    const it = walk(['days', dayId, 'items', itemId]), had = it.expenses || [];
+    it.expenses = had.concat(list.filter(x => !had.some(h => h.id === x.id)));
   });
-  Object.entries(pendingExpenseAdds).forEach(([key, list]) => {
-    const [, dayId, , itemId] = key.split('.'), d = (out.days || {})[dayId], it = d && d.items && d.items[itemId];
-    if(!it) return;
-    const had = it.expenses || [];
-    out.days = Object.assign({}, out.days, { [dayId]: Object.assign({}, d, { items: Object.assign({}, d.items, { [itemId]: Object.assign({}, it, { expenses: had.concat(list.filter(x => !had.some(h => h.id === x.id))) }) }) }) });
-  });
-  if(pendingTravelerAdds.size || pendingTravelerRemoves.size) out.travelers = [...new Set((out.travelers || []).concat(...pendingTravelerAdds))].filter(n => !pendingTravelerRemoves.has(n));
+  if(q.tAdd.length || q.tDel.length) out.travelers = [...new Set((out.travelers || []).concat(q.tAdd))].filter(n => !q.tDel.includes(n));
   return out;
 }
 function applyRemoteContentSnapshot(doc){
@@ -835,8 +837,11 @@ function subscribeTripContent(tripId){
       const fromCache = isFromCache(snap);
       if(snap.exists){
         if(warmOpenTripId === tripId && !fromCache) warmOpenTripId = null;
-        applyRemoteContentSnapshot(snap.data());
+        // 저장할 때 같이 보내는 시각(app.at)은 서버가 답한 뒤 한 번 더 바뀐다. 그것만 바뀌었으면 다시 그리지 않는다.
+        const doc = snap.data(), same = JSON.stringify(Object.assign({}, doc, { app: 0 }));
+        if(same !== lastContent){ lastContent = same; lastDoc = doc; applyRemoteContentSnapshot(doc); }
         refreshWarmSyncUI();
+        if(restored && restored.tid === tripId && !fromCache){ const r = restored; restored = null; flushCloud().then(r.done); }
       }else if(currentTripId === tripId && !fromCache){
         abandonWarmOpen(tripId);   // 방장이 지웠다(저장본으로 연 여행이 그새 없어진 경우도)
       }
@@ -854,10 +859,12 @@ function subscribeTripContent(tripId){
 }
 function unsubscribeTripContent(){
   if(tripContentUnsub){ tripContentUnsub(); tripContentUnsub = null; }
-  pendingRemoteSnapshot = null;
+  pendingRemoteSnapshot = null; lastContent = ''; lastDoc = null; restored = null;
 }
 
 let tripMetaUnsub = null;
+let tripLocked = false;   // 방장이 잠가서 나는 고칠 수 없는 여행
+function paintEditLock(){ document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = editStop() || tripLocked; }); }
 function applyRemoteMetaSnapshot(meta, fromCache){
   if(!meta) return;
   // 저장본으로 연 직후 첫 "서버" 메타 스냅샷에서만 제목/오너를 서버 값으로 맞춘다. 그 이후엔
@@ -872,6 +879,7 @@ function applyRemoteMetaSnapshot(meta, fromCache){
       state.title = meta.title || '';
       renderHeader();
     }
+    serverTitle = (meta.title || '').trim();
   }
   const mine = trips.find(x => x.id === currentTripId);
   if(mine && Array.isArray(meta.members)){   // 열어 둔 사이 누가 들어오거나 나갔을 수 있다
@@ -881,7 +889,7 @@ function applyRemoteMetaSnapshot(meta, fromCache){
   }
   const locked = !!meta.locked;
   const isOwner = meta.ownerUid === currentUser.uid;
-  document.querySelectorAll('.mode-seg-opt[data-mode="edit"]').forEach(btn => { btn.disabled = !!suspension || (locked && !isOwner); });
+  tripLocked = locked && !isOwner; paintEditLock();
   if(locked && !isOwner && currentMode === 'edit'){
     setMode('view');
     showToast(t('collab.lock.forcedView'));
@@ -942,21 +950,36 @@ function cacheRead(){
 /* 위 자리는 하나뿐이라, 저장이 덜 된 채로 다른 여행을 열면 앞 여행의 내용이 덮여 사라진다.
    그때 여기로 옮겨 두었다가 그 여행을 다시 열 때 되살린다. { [tripId]: data(JSON 글자) } */
 const UNSAVED_KEY = 'ttv2-unsaved-trips';
-function unsavedLoad(){ try{ return JSON.parse(localStorage.getItem(UNSAVED_KEY)) || {}; }catch(e){ return {}; } }
-function unsavedKeep(tripId, data){ const u = unsavedLoad(); u[tripId] = data; try{ localStorage.setItem(UNSAVED_KEY, JSON.stringify(u)); }catch(e){} }
-function unsavedDrop(tripId){
-  const u = unsavedLoad();
-  if(!(tripId in u)) return;
-  delete u[tripId];
-  try{ localStorage.setItem(UNSAVED_KEY, JSON.stringify(u)); }catch(e){}
+const UNSAVED_TODO = 'ttv2-unsaved-todo';   // 위 여행에서 아직 보내지 않은 칸들 { [tripId]: todoPack }. 따로 두어 옛 버전도 위 사본을 읽을 수 있다
+function unsavedTodos(){ try{ const v = JSON.parse(localStorage.getItem(UNSAVED_TODO)); return isMap(v) ? v : {}; }catch(e){ return {}; } }
+function unsavedTodo(tripId, q){ // 따로 둔 사본이 있는 여행의 보낼 것을 바꾼다
+  const all = unsavedTodos(); if(!(tripId in unsavedLoad())) return;
+  all[tripId] = todoPack(q); try{ localStorage.setItem(UNSAVED_TODO, JSON.stringify(all)); }catch(e){}
 }
-function unsavedClearAll(){ try{ localStorage.removeItem(UNSAVED_KEY); }catch(e){} }
+function unsavedLoad(){ try{ return JSON.parse(localStorage.getItem(UNSAVED_KEY)) || {}; }catch(e){ return {}; } }
+function unsavedKeep(tripId, data, todo){
+  const u = unsavedLoad(), all = unsavedTodos(); u[tripId] = data;
+  if(todo) all[tripId] = todo; else delete all[tripId];
+  try{ localStorage.setItem(UNSAVED_KEY, JSON.stringify(u)); localStorage.setItem(UNSAVED_TODO, JSON.stringify(all)); }catch(e){}
+}
+function unsavedDrop(tripId){
+  [[UNSAVED_KEY, unsavedLoad()], [UNSAVED_TODO, unsavedTodos()]].forEach(([key, all]) => {
+    if(!(tripId in all)) return;
+    delete all[tripId];
+    try{ if(Object.keys(all).length) localStorage.setItem(key, JSON.stringify(all)); else localStorage.removeItem(key); }catch(e){}
+  });
+}
+function unsavedClearAll(){
+  try{ localStorage.removeItem(UNSAVED_KEY); localStorage.removeItem(UNSAVED_TODO); }catch(e){}
+  Object.keys(todos).forEach(todoDrop); if(sending) sending.gone = true;
+  sending = flushing = flushNext = null;   // 로그아웃하면 보내던 것은 그 사람이 다시 로그인할 때까지 끝나지 않는다. 다음 사람의 저장이 그것을 기다리지 않게 한다
+}
 function cacheWrite(tripId, tripState, dirty){
   const prev = cacheRead();
-  if(prev && prev.dirty && prev.tripId && prev.tripId !== tripId) unsavedKeep(prev.tripId, prev.data);
+  if(prev && prev.dirty && prev.tripId && prev.tripId !== tripId) unsavedKeep(prev.tripId, prev.data, prev.todo);
   try{
     localStorage.setItem(LOCAL_KEY, JSON.stringify({
-      tripId, data: JSON.stringify(tripState), dirty: !!dirty, localUpdatedAt: Date.now(),
+      tripId, data: JSON.stringify(tripState), dirty: !!dirty, todo: dirty ? todoPack(todoNow(tripId)) : undefined, localUpdatedAt: Date.now(),
     }));
   }catch(e){}
 }
@@ -1657,6 +1680,7 @@ function applyI18n(root){
 function rerenderCurrentScreen(){
   applyI18n(document);
   langFonts();
+  paintStopBar();
   if(currentScreen === 'editor'){ rebuildAll(); renderTravelers(); if(currentEditorTab === 'winging') displayWingingPicks(); askDot(); if(currentEditorTab === 'asks') renderAsks(true); }
   else if(currentScreen === 'mypage') renderMypage();
   else if(currentScreen === 'settings') renderSettings();
@@ -1708,16 +1732,7 @@ function pickLang(l){
 let state = defaultState();
 let currentMode = localStorage.getItem('travel-template-mode') || 'edit';
 
-/* ---------- FIREBASE SYNC ---------- */
-const firebaseConfig = {
-  apiKey: "AIzaSyAVmA5gf2m3HdeUOodgVwP0LnApfRKvu-I",
-  authDomain: "travel-template-9ccfc.firebaseapp.com",
-  projectId: "travel-template-9ccfc",
-  storageBucket: "travel-template-9ccfc.firebasestorage.app",
-  messagingSenderId: "767720403435",
-  appId: "1:767720403435:web:84877d0b03f4cea39b69ae",
-  measurementId: "G-6DKS04J40Y"
-};
+/* ---------- FIREBASE SYNC ---------- (firebaseConfig 는 sky/guard.js) */
 const APP_CHECK_SITE_KEY = '6LezKr4tAAAAAH38ppgW9RJQf_IJTytqOGjjstDI';
 let fbAuth = null, fbDb = null, currentUser = null;
 function initFirebase(){
@@ -1727,8 +1742,9 @@ function initFirebase(){
     fbAuth = firebase.auth();
     fbDb = firebase.firestore();
     fbAuth.onAuthStateChanged(handleAuthChange);
-  }catch(e){ console.error('Firebase 초기화 실패', e); }
+  }catch(e){ console.error('Firebase 초기화 실패', e); logErr('시작', e); bootFail(); }   // 로그인 도구가 없으면 어떤 화면도 열 수 없다
   try{ if(firebase.analytics) firebase.analytics(); }catch(e){ console.error('Analytics 초기화 실패', e); }
+  errSend();
   // App Check: 아직 모니터링 단계(콘솔에서 각 API 의 "강제" 를 켜기 전까지는 아무 요청도 막지 않고
   // 로그만 쌓인다). Firebase 가 reCAPTCHA 클래식 등록을 막고 Fraud Defense(reCAPTCHA Enterprise)
   // 로 전환했기 때문에 ReCaptchaEnterpriseProvider 로 감싼다. APP_CHECK_SITE_KEY 는
@@ -1768,11 +1784,8 @@ async function saveProfile(patch){
   if(!profileLoaded){ console.error('프로필 미로드 상태 — 저장 취소'); return; }
   Object.assign(profile, patch);
   if(patch.theme) applyTheme(profile.theme);
-  await profileDoc().set(
-    { avatarId: profile.avatarId, tripOrder: profile.tripOrder, theme: profile.theme, lang: profile.lang,
-      wingingDate: profile.wingingDate, wingingPicks: profile.wingingPicks },
-    { merge: true }
-  );
+  // 바꾼 것만 보낸다. 모두 보내면 새 버전이 저장한 테마나 아바타를 옛 앱이 기본값으로 되돌려 놓는다.
+  await profileDoc().set(patch, { merge: true });
 }
 /* ===== 정지된 계정 =====
    운영자가 콘솔에서 suspended/{uid} 문서({ reason })를 만들면 보안 규칙이 새로 만들기·참여·수정을 바로 막는다.
@@ -1821,7 +1834,7 @@ async function joinTrip(tripId, code){
   // 멤버가 아니면 여행 정보를 읽을 수도 없다. 그래서 먼저 읽지 않고, 링크의 코드를 적어 바로 참여를 요청한다.
   // 코드가 맞는지, 강퇴된 사람인지는 보안 규칙이 정한다(firestore.rules 의 joins).
   if(!trips.some(tr => tr.id === tripId)){
-    if(suspension){ showSuspendedModal(); return; }
+    if(stopped('join')) return;
     if(!code){ alert(t('collab.join.denied')); return; }
     const patch = { members: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) };
     patch['memberNames.' + currentUser.uid] = currentUser.displayName || '';
@@ -1853,6 +1866,8 @@ async function handleJoinRedirect(){
   const tripId = params.get('join'), code = params.get('code');
   if(!tripId) return;
   if(tripId.includes('/')){ history.replaceState(null, '', location.pathname); return; }
+  // 지금 들어갈 수 없으면 주소를 남겨 둔다. 새로고침하거나 다시 켜진 뒤에 이어서 들어갈 수 있다.
+  if(!suspension && !trips.some(x => x.id === tripId) && (tooOld() || isOff('join'))){ stopped('join'); return; }
   history.replaceState(null, '', location.pathname);
   try{ await joinTrip(tripId, code); }
   catch(e){ console.error('여행 참여 실패', e); alert(t('collab.join.fail')); }
@@ -1898,7 +1913,7 @@ async function migrateLegacyTrips(){
         if(!Array.isArray(st.links)) st.links = [];
         if(!Array.isArray(st.notes)) st.notes = [];
         if(!Array.isArray(st.attachments)) st.attachments = [];
-        await tripContentRef(tripId).set(tripStateToContentDoc(st));
+        await tripContentRef(tripId).set(Object.assign(tripStateToContentDoc(st), { app: appStamp() }));
       }
       // 첨부 복사는 메타/콘텐츠 존재 여부와 무관하게 매번 시도한다 — 이전 시도에서
       // 메타+콘텐츠는 성공했지만 첨부 복사 도중 실패했을 경우, 재시도 시에도 항상 시도해야
@@ -1983,7 +1998,7 @@ async function createTrip(st){
   await batch.commit();
   ownedTrips = ownedTrips.concat(tripId);
   try{
-    await tripContentRef(tripId).set(tripStateToContentDoc(st));
+    await tripContentRef(tripId).set(Object.assign(tripStateToContentDoc(st), { app: appStamp() }));
     await saveProfile({ tripOrder: profile.tripOrder.concat(tripId) });
   }catch(e){
     // 콘텐츠 삭제 규칙이 메타를 보므로 콘텐츠 → 메타 → 목록 순서로 되돌린다.
@@ -2191,6 +2206,7 @@ async function deleteAccount(){
     cacheClear();
     unsavedClearAll();
     warmCacheClearAll();
+    dailyClear();
     try{ await user.delete(); }
     catch(e){
       console.error('인증 계정 삭제 실패', e);
@@ -2324,7 +2340,7 @@ async function leaveTrip(){
   warmCacheEvict(currentTripId); // 나간 여행의 전문을 기기에 남기지 않는다
   const c = cacheRead();
   if(c && c.tripId === currentTripId) cacheClear();
-  unsavedDrop(currentTripId);
+  unsavedDrop(currentTripId); todoDrop(currentTripId);
   currentTripId = null;
   await refreshTripList();
   renderMypage();
@@ -2454,7 +2470,7 @@ function showLimitModal(){
 }
 async function handleNewTrip(cityId){ // cityId: 꾸리가 고른 도시로 만들 때
   v2ModalClose();
-  if(suspension){ showSuspendedModal(); return; }
+  if(stopped('create')) return;
   if(trips.filter(tr => tr.ownerUid === currentUser.uid).length >= 5){ showLimitModal(); return; }
   document.getElementById('mpNewBtn').disabled = true;
   await withBusy((async () => {
@@ -2490,7 +2506,7 @@ async function confirmDeleteTrip(tripId){
   profile.tripOrder = profile.tripOrder.filter(id => id !== tripId);
   const c = cacheRead();
   if(c && c.tripId === tripId) cacheClear();
-  unsavedDrop(tripId);
+  unsavedDrop(tripId); todoDrop(tripId);
   warmCacheEvict(tripId);
   renderMypage();
   try{
@@ -2505,48 +2521,92 @@ async function confirmDeleteTrip(tripId){
 }
 
 /* ===== V2: SYNC ===== */
+/* 아직 보내지 않은 내 변경(todo)은 여행마다 따로 모으고, 한 번에 하나씩 보낸다. 섞이면 다른 여행에 적히고,
+   겹쳐 보내면 늦게 실패한 옛 글이 새 글을 덮는다. 기기 사본에도 같이 적어 두었다가, 다시 열 때 고친 칸만 보낸다.
+   여행을 통째로 보내면 저장이 막힌 사이에 일행이 고친 것이 지워진다.
+     set  { 경로: 값 }        그 칸을 바꾼다(값이 FieldValue.delete() 면 지운다). 서로 겹치는 경로는 없다
+     adds { 경로: [새 지출] } 더하기로 보낸다. 통째로 보내면 같은 일정에 남이 막 적은 지출을 덮는다
+     tAdd, tDel [이름]        같이 가는 사람
+     meta                     여행 목록에 보이는 제목, 날짜. 제목은 내가 바꿨을 때만 들어 있다 */
 let flushTimer = null;
-let pendingContentPatch = {};
-let pendingContentPatchTripId = null;
-let pendingExpenseAdds = {};   // { 'days.날.items.일정.expenses': [새 지출…] } 더하기로 보내야 같은 일정에 남이 막 적은 지출을 덮지 않는다
-let pendingTravelerAdds = new Set();
-let pendingTravelerRemoves = new Set();
+const todos = {};            // { [tripId]: todo }
+let sending = null;          // 지금 보내는 중인 { tid, q, gone }
+let flushing = null, flushNext = null;
+let serverTitle = '';        // 열어 둔 여행의 제목 가운데 서버에 있는 것으로 아는 값
+const newTodo = () => ({ set: {}, adds: {}, tAdd: [], tDel: [], meta: null });
+const todoFor = tid => todos[tid] || (todos[tid] = newTodo());
+const isDel = v => { const del = firebase.firestore.FieldValue.delete(); return v === del || !!(v && v.isEqual && v.isEqual(del)); };
+function todoSet(q, path, v){
+  const up = Object.keys(q.set).find(k => path.startsWith(k + '.'));
+  if(up){   // 통째로 보낼 것 안의 칸이면 그 안에 적는다. 지울 것 안의 칸이면 버린다(지운 뒤에 글 조각만 다시 생기지 않게)
+    if(isDel(q.set[up])) return;
+    const keys = path.slice(up.length + 1).split('.'), last = keys.pop();
+    let at = q.set[up] = clone(q.set[up]);
+    keys.forEach(k => { at = at[k] = isMap(at[k]) ? at[k] : {}; });
+    if(isDel(v)) delete at[last]; else at[last] = clone(v);
+    return;
+  }
+  Object.keys(q.set).forEach(k => { if(k.startsWith(path + '.')) delete q.set[k]; });
+  Object.keys(q.adds).forEach(k => { if(k === path || k.startsWith(path + '.')) delete q.adds[k]; });
+  q.set[path] = v;
+}
+function todoAdd(q, path, list){
+  const up = Object.keys(q.set).find(k => k === path || path.startsWith(k + '.')), more = had => had.concat(list.filter(x => !had.some(h => h.id === x.id)));
+  if(!up){ q.adds[path] = more(q.adds[path] || []); return; }
+  if(isDel(q.set[up])) return;
+  const had = path === up ? q.set[up] : path.slice(up.length + 1).split('.').reduce((o, k) => (o || {})[k], q.set[up]);
+  todoSet(q, path, more(Array.isArray(had) ? had : []));
+}
+function todoName(q, name, on){ // 반대로 바꾼 것은 서로 지운다
+  const [to, from] = on ? ['tAdd', 'tDel'] : ['tDel', 'tAdd'];
+  q[from] = q[from].filter(n => n !== name);
+  if(!q[to].includes(name)) q[to] = q[to].concat(name);
+}
+function todoMerge(a, b){ // a 다음에 b 를 한 것과 같은 하나
+  const q = { set: Object.assign({}, a.set), adds: Object.assign({}, a.adds), tAdd: a.tAdd, tDel: a.tDel, meta: b.meta || a.meta };
+  Object.entries(b.set).forEach(([k, v]) => todoSet(q, k, v));
+  Object.entries(b.adds).forEach(([k, v]) => todoAdd(q, k, v));
+  b.tAdd.forEach(n => todoName(q, n, true)); b.tDel.forEach(n => todoName(q, n, false));
+  return q;
+}
+function todoNow(tid){ // 보내는 중인 것까지 합친, 아직 서버에 닿았다고 할 수 없는 것
+  const s = sending && sending.tid === tid && !sending.gone ? sending.q : null, w = todos[tid];
+  return s && w ? todoMerge(s, w) : w || s || null;
+}
+function todoDrop(tid){ delete todos[tid]; if(sending && sending.tid === tid) sending.gone = true; }
+function todoPack(q){ // 기기에 글자로 적을 모양
+  if(!q) return undefined;
+  const set = Object.entries(q.set);
+  return Object.assign({}, q, { set: Object.fromEntries(set.filter(([, v]) => !isDel(v))), del: set.filter(([, v]) => isDel(v)).map(([k]) => k) });
+}
+function todoUnpack(p){
+  if(!isMap(p) || !isMap(p.set) || !isMap(p.adds) || ![p.tAdd, p.tDel, p.del].every(Array.isArray)) return null;
+  const q = { set: p.set, adds: p.adds, tAdd: p.tAdd, tDel: p.tDel, meta: isMap(p.meta) ? p.meta : null };
+  p.del.forEach(k => { q.set[k] = firebase.firestore.FieldValue.delete(); });
+  return q;
+}
+function metaNow(was){ // 제목은 실시간으로 맞추지 않는다. 내가 바꾸지 않은 제목을 보내면 일행이 바꾼 제목을 옛것으로 되돌린다
+  const m = deriveTripMeta(state);
+  if(m.title === serverTitle && !(was && was.meta && 'title' in was.meta)) delete m.title;
+  return m;
+}
 
-// 아래 세 큐와 save() 는 저장본 확인 전(warmSyncing)에는 아무것도 남기지 않는다 — UI 에서 편집을
+// 아래와 save() 는 저장본 확인 전(warmSyncing)에는 아무것도 남기지 않는다 — UI 에서 편집을
 // 잠그지만, 혹시 새는 경로가 있어도 낡은 저장본 기반 편집이 서버/dirty 캐시로 가지 않게 하는 이중 안전장치.
 // (해당 화면 변경은 곧 도착하는 서버 스냅샷이 덮어쓴다.)
 function queuePatch(patch){
-  if(warmSyncing()) return;
-  if(pendingContentPatchTripId && pendingContentPatchTripId !== currentTripId){
-    pendingContentPatch = {}; pendingExpenseAdds = {}; // 다른 여행용으로 남아있던 패치는 폐기(교차 오염 방지)
-  }
-  pendingContentPatchTripId = currentTripId;
-  // 통째로 바꾸거나 지우는 것이 있으면, 그 안의 칸 하나를 고치려고 모아 둔 것은 뺀다(지운 뒤에 글 조각만 다시 생기지 않게).
-  Object.keys(patch).forEach(k => [pendingContentPatch, pendingExpenseAdds].forEach(q => Object.keys(q).forEach(old => { if(old.startsWith(k + '.')) delete q[old]; })));
-  Object.assign(pendingContentPatch, patch);
+  if(!currentTripId || warmSyncing()) return;
+  const q = todoFor(currentTripId);
+  Object.entries(patch).forEach(([path, v]) => todoSet(q, path, v));
 }
-// 새 지출 하나. 같은 일정의 지출 목록을 통째로 보낼 참이면(방금 고치거나 지웠으면) 거기에 얹는다.
-function queueExpenseAdd(key, list, ex){
-  if(warmSyncing()) return;
-  const mine = pendingContentPatchTripId === currentTripId;
-  if(mine && Array.isArray(pendingContentPatch[key])) return queuePatch({ [key]: list });
-  queuePatch({});
-  (pendingExpenseAdds[key] || (pendingExpenseAdds[key] = [])).push(ex);
-}
-function queueExpenseList(key, list){ delete pendingExpenseAdds[key]; queuePatch({ [key]: list }); }
-function queueTravelerAdd(name){
-  if(warmSyncing()) return;
-  pendingTravelerRemoves.delete(name); // 같은 디바운스 창 안의 반대 연산은 서로 상쇄
-  pendingTravelerAdds.add(name);
-}
-function queueTravelerRemove(name){
-  if(warmSyncing()) return;
-  pendingTravelerAdds.delete(name);
-  pendingTravelerRemoves.add(name);
-}
-
+function queueExpenseAdd(key, list, ex){ if(currentTripId && !warmSyncing()) todoAdd(todoFor(currentTripId), key, [ex]); }
+function queueExpenseList(key, list){ queuePatch({ [key]: list }); }
+function queueTravelerAdd(name){ if(currentTripId && !warmSyncing()) todoName(todoFor(currentTripId), name, true); }
+function queueTravelerRemove(name){ if(currentTripId && !warmSyncing()) todoName(todoFor(currentTripId), name, false); }
 function save(){                 // 편집기 전역에서 호출하던 이름 유지
   if(!currentTripId || warmSyncing()) return;
+  const meta = metaNow(todoNow(currentTripId));
+  todoFor(currentTripId).meta = meta;
   cacheWrite(currentTripId, state, true);
   scheduleFlush();
 }
@@ -2556,55 +2616,55 @@ function scheduleFlush(){
   clearTimeout(flushTimer);
   flushTimer = setTimeout(flushCloud, 1000);
 }
-async function flushCloud(){
+function flushCloud(){ // 모아 둔 것을 보낸다. 이미 보내는 중이면 그것이 끝난 뒤에 이어서 보낸다
   clearTimeout(flushTimer); flushTimer = null;
-  if(!currentTripId) return;
-  const tid = currentTripId;
-  if(pendingContentPatchTripId && pendingContentPatchTripId !== tid){
-    // 다른 여행을 열어둔 사이 쌓인 패치 — 지금 여행에 잘못 적용하면 데이터가 뒤섞이므로 폐기.
-    // (실제로는 queuePatch 자체가 태그 변경 시점에 먼저 폐기하므로 이 분기는 거의 도달하지
-    // 않는 이중 안전장치다.) 이전 여행의 내용 전체는 새 여행을 열 때 UNSAVED_KEY 로 옮겨져 있어
-    // 그 여행을 다시 열면 되살아난다.
-    pendingContentPatch = {}; pendingExpenseAdds = {};
-    pendingContentPatchTripId = null;
+  if(flushing){
+    if(!flushNext){
+      flushNext = flushing.then(() => { flushNext = null; return flushCloud(); });
+      const wait = flushing; setTimeout(() => { if(flushing === wait && todos[currentTripId]) startUnsyncedTicker(); }, 4000);   // 앞의 것이 밀려 있다
+    }
+    return flushNext;
   }
-  const patch = pendingContentPatch, expenseAdds = pendingExpenseAdds;
-  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingContentPatchTripId = null;
-  const adds = Object.entries(expenseAdds).map(([key, list]) => [key, firebase.firestore.FieldValue.arrayUnion(...clone(list))]);
-  const travelerAdds = Array.from(pendingTravelerAdds); pendingTravelerAdds.clear();
-  const travelerRemoves = Array.from(pendingTravelerRemoves); pendingTravelerRemoves.clear();
-  const meta = deriveTripMeta(state);
+  const run = flushing = sendAll().finally(() => { if(flushing === run) flushing = null; });
+  return run;
+}
+async function sendAll(){
+  if(editStop()){ if(currentTripId && todos[currentTripId]) startUnsyncedTicker(); return; }   // 보내도 서버가 받지 않는다. 풀릴 때까지 기기에 둔다
+  for(const tid of Object.keys(todos)) await sendTrip(tid);
+}
+async function sendTrip(tid){
+  if(!todos[tid]) return;
+  const q = todos[tid], job = sending = { tid, q };
+  delete todos[tid];
+  const meta = tid === currentTripId ? metaNow(q) : q.meta || {};   // 날짜는 보내는 때의 일정에서 구한다
   // 인터넷이 끊기면 저장은 실패하지 않고 다시 이어질 때까지 끝나지 않는다. 오래 걸리면 아직 저장되지 않았다고 알린다.
   const slow = setTimeout(() => { if(currentTripId === tid) startUnsyncedTicker(); }, 4000);
   try{
-    const writes = [
-      tripMetaRef(tid).set({
-        title: meta.title, startDate: meta.startDate, endDate: meta.endDate, dayCount: meta.dayCount,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-      }, { merge: true }),
-    ];
-    if(Object.keys(patch).length || adds.length) writes.push(tripContentRef(tid).update(Object.assign({}, patch, Object.fromEntries(adds))));
-    if(travelerAdds.length) writes.push(tripContentRef(tid).update({ travelers: firebase.firestore.FieldValue.arrayUnion(...travelerAdds) }));
-    if(travelerRemoves.length) writes.push(tripContentRef(tid).update({ travelers: firebase.firestore.FieldValue.arrayRemove(...travelerRemoves) }));
-    await Promise.all(writes);
-    const c = cacheRead();
-    if(c && c.tripId === tid) cacheWrite(tid, state, false);
-    unsavedDrop(tid);           // 다른 여행으로 넘어간 뒤 뒤늦게 저장이 끝난 경우
-    if(currentTripId === tid) warmCacheWrite(tid, state);
-    stopUnsyncedTicker();       // Task 16(기존)
+    const FV = firebase.firestore.FieldValue, adds = Object.entries(q.adds).map(([key, list]) => [key, FV.arrayUnion(...clone(list))]);
+    const writes = [tripMetaRef(tid).set(Object.assign({}, meta, { updatedAt: FV.serverTimestamp() }), { merge: true })];
+    if(Object.keys(q.set).length || adds.length) writes.push(tripContentRef(tid).update(Object.assign({ app: appStamp() }, q.set, Object.fromEntries(adds))));
+    if(q.tAdd.length) writes.push(tripContentRef(tid).update({ app: appStamp(), travelers: FV.arrayUnion(...q.tAdd) }));
+    if(q.tDel.length) writes.push(tripContentRef(tid).update({ app: appStamp(), travelers: FV.arrayRemove(...q.tDel) }));
+    const bad = (await Promise.allSettled(writes)).find(r => r.status === 'rejected');   // 모두 끝나야 다음 것을 보낸다
+    if(bad) throw bad.reason;
+    if(sending === job) sending = null;
+    if(job.gone) return;
+    const more = !!todos[tid], c = cacheRead();   // 보내는 사이 더 적은 것이 있으면 아직 저장이 끝난 것이 아니다
+    if(tid === currentTripId && 'title' in meta) serverTitle = meta.title;
+    if(c && c.tripId === tid) cacheWrite(tid, state, more);
+    if(more) unsavedTodo(tid, todos[tid]); else unsavedDrop(tid);   // 다른 여행으로 넘어간 뒤 뒤늦게 저장이 끝난 경우
+    if(currentTripId === tid){ if(!more) warmCacheWrite(tid, state); stopUnsyncedTicker(); }
   }catch(e){
-    pendingContentPatch = Object.assign({}, patch, pendingContentPatch); // 실패한 패치를 그 사이 새로 쌓인 패치 아래로 병합(최신이 우선)
-    Object.entries(expenseAdds).forEach(([key, list]) => { if(!Array.isArray(pendingContentPatch[key])) pendingExpenseAdds[key] = list.concat(pendingExpenseAdds[key] || []); });
-    pendingContentPatchTripId = tid;
-    travelerAdds.forEach(v => { if(!pendingTravelerRemoves.has(v)) pendingTravelerAdds.add(v); });
-    travelerRemoves.forEach(v => { if(!pendingTravelerAdds.has(v)) pendingTravelerRemoves.add(v); });
+    if(sending === job) sending = null;
+    if(!editStop()) logErr('저장', e);
+    if(job.gone) return;
+    if(currentTripId !== tid){ delete todos[tid]; return; }   // 떠난 여행의 것은 기기에 적어 두었다. 다시 열 때 보낸다
+    todos[tid] = todos[tid] ? todoMerge(q, todos[tid]) : q;
     startUnsyncedTicker();      // Task 16(기존)
+    if(lastDoc) applyRemoteContentSnapshot(lastDoc);   // 실패한 변경은 받은 내용에서 빠진다. 내가 적은 것을 다시 얹는다
   }finally{ clearTimeout(slow); }
 }
-async function forceFlush(){
-  const c = cacheRead();
-  if(flushTimer || (c && c.dirty) || Object.keys(pendingContentPatch).length || Object.keys(pendingExpenseAdds).length || pendingTravelerAdds.size || pendingTravelerRemoves.size) await flushCloud();
-}
+async function forceFlush(){ if(flushTimer || flushing || Object.keys(todos).length) await flushCloud(); }
 let unsyncedTimer = null;
 function startUnsyncedTicker(){
   const el = document.getElementById('syncStatus');
@@ -2641,7 +2701,8 @@ function openTripWithState(tripId, st, needsPush){
 async function openTrip(tripId){
   const cached = cacheRead();
   let st, needsPush = false, fromWarm = false;
-  const unsaved = (cached && cached.tripId === tripId && cached.dirty) ? cached.data : unsavedLoad()[tripId];
+  const mine = cached && cached.tripId === tripId && cached.dirty, unsaved = mine ? cached.data : unsavedLoad()[tripId];
+  const left = todoNow(tripId) || todoUnpack(mine ? cached.todo : unsavedTodos()[tripId]);
   if(unsaved){
     try{ st = JSON.parse(unsaved); needsPush = true; }
     catch(e){ st = null; }
@@ -2652,23 +2713,33 @@ async function openTrip(tripId){
   }
   if(!st){
     try{ st = await loadTrip(tripId); }
-    catch(e){ console.error('여행 열기 실패', e); alert(t('alert.tripOpenFail')); return; }
+    catch(e){ console.error('여행 열기 실패', e); logErr('여행 열기', e); alert(t('alert.tripOpenFail')); return; }
   }
+  if(needsPush && left){
+    if(!todos[tripId] && !(sending && sending.tid === tripId)) todos[tripId] = left;
+    const known = trips.find(x => x.id === tripId);
+    if(known && !(left.meta && 'title' in left.meta)) st.title = known.title || '';   // 내가 바꾼 제목이 아니면 서버의 제목
+  }
+  serverTitle = needsPush && !left ? '' : (st.title || '').trim();
   openTripWithState(tripId, st, needsPush);
   unsavedDrop(tripId); // 되살린 내용은 이제 현재 자리(LOCAL_KEY)에 저장 안 됨 표시로 들어 있다
   warmOpenTripId = fromWarm ? tripId : null;
   warmMetaPendingTripId = fromWarm ? tripId : null;
   refreshWarmSyncUI();
-  if(needsPush){
-    // 복구된 로컬 상태 전체를 콘텐츠 문서에 반영해야 한다 — dot-path 패치 큐는 비어있으므로
-    // (필드별 패치가 아니라 캐시 전체 복구이기 때문) 통째로 큐잉해서 보낸다. subscribeTripContent
-    // 의 초기 스냅샷이 이 반영 이전에 도착하면 방금 복구한 로컬 편집을 옛 원격 값으로
-    // 덮어써버리므로, 반드시 flush 가 끝난 뒤에 구독을 시작해야 한다.
+  const soon = ms => new Promise(r => setTimeout(r, ms));
+  if(needsPush && !left){
+    // 무엇을 고쳤는지 적어 두지 않던 옛 버전의 사본. 고친 칸만 골라낼 수 없어서 통째로 보내고, 그다음에 구독한다
+    // (먼저 구독하면 방금 되살린 내용이 옛 서버 내용으로 덮인다). 인터넷이 없으면 끝나지 않으므로 오래 기다리지 않는다.
     queuePatch(tripStateToContentDoc(state));
-    await flushCloud();
+    todoFor(tripId).meta = deriveTripMeta(state);
+    cacheWrite(tripId, state, true);
+    await Promise.race([flushCloud(), soon(4000)]);
   }
+  const sent = needsPush && left ? new Promise(done => { restored = { tid: tripId, done }; }) : null, mark = restored;
   subscribeTripContent(tripId);
+  if(sent) restored = mark;   // 구독을 새로 시작하면서 지워진 것을 다시 둔다
   subscribeTripMeta(tripId);
+  if(sent) await Promise.race([sent, soon(1500)]);
 }
 function goBackToMypage(){
   unsubscribeTripContent();
@@ -2696,8 +2767,7 @@ function abandonWarmOpen(tripId){
   unsubscribeTripContent();
   unsubscribeTripMeta();
   clearTimeout(flushTimer); flushTimer = null;
-  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingContentPatchTripId = null; pendingRemoteSnapshot = null;
-  pendingTravelerAdds.clear(); pendingTravelerRemoves.clear();
+  pendingRemoteSnapshot = null; todoDrop(tripId);
   stopUnsyncedTicker();
   warmCacheEvict(tripId);
   const c = cacheRead();
@@ -2719,14 +2789,15 @@ async function handleAuthChange(user){
   if(user){
     showBusy(opening);
     try{
+      const status = watchStatus();
       try{
-        await Promise.all([loadProfile(), loadSuspension(), dailyLoad()]);
+        await Promise.all([loadProfile(), loadSuspension(), dailyLoad(), status]);
         await migrateLegacyTrips().catch(e => console.error('마이그레이션 전체 실패(무시)', e));
         await refreshTripList();
         await syncOwnedTrips().catch(e => console.error('내 여행 목록 맞추기 실패(무시, 다음 로그인에 재시도)', e));
         await backfillMemberLogOnce().catch(e => console.error('멤버 로그 소급 적용 전체 실패(무시)', e));
       }catch(e){
-        console.error('프로필/여행 로드 실패', e);
+        console.error('프로필/여행 로드 실패', e); logErr('불러오기', e);
         document.getElementById('mpCount').textContent = '– / 5';
         document.getElementById('mpList').innerHTML =
           '<div class="mp-load-error">' + t('mypage.loadError') + '<br>' +
@@ -2742,6 +2813,7 @@ async function handleAuthChange(user){
   } else {
     unsubscribeTripContent(); // 설정 메뉴 로그아웃/세션 만료 등 모든 경로가 여기로 모이는 choke point — 열려 있던 여행의 콘텐츠 리스너 leak 방지
     unsubscribeTripMeta();
+    unwatchStatus(); paintStopBar();
     warmCacheClearAll(); // 동기화 끝난 사본뿐이라 잃을 게 없고, 로그아웃 상태 기기에 남길 이유도 없다
     dailyLeave();
     showScreen('landing');
@@ -2754,7 +2826,7 @@ function loginWithGoogle(){
   return fbAuth.signInWithPopup(provider).catch(e => {
     const code = (e && e.code) || '';
     if(/popup-closed-by-user|cancelled-popup-request/.test(code)) return;   // 스스로 닫았다
-    console.error('로그인 실패', e);
+    console.error('로그인 실패', e); logErr('로그인', e);
     alert(t(code === 'auth/user-disabled' ? 'account.suspended' : code === 'auth/popup-blocked' ? 'login.blocked' : code === 'auth/network-request-failed' ? 'login.offline' : 'login.fail'));
   });
 }
@@ -2917,6 +2989,7 @@ function noteCheckItem(noteId, itemId, done){
   if(!n) return;
   const it = noteItemsOf(n).find(i => i.id === itemId);
   if(!it) return;
+  if(!mayEdit()){ renderNotes(); return; }   // 보기 화면에서도 누를 수 있는 자리라 여기서 한 번 더 본다
   it.done = !!done;
   queuePatch({ ['notes.' + n.id]: clone(n) });
   renderNotes(); save();
@@ -2979,6 +3052,7 @@ function compressImage(file){
   });
 }
 async function addAttachment(file){
+  if(stopped('attach')) return;
   const atts = state.attachments || (state.attachments = []);
   if(atts.length >= 20){
     v2ModalOpen(t('mat.image.limitAlert'),
@@ -3132,7 +3206,7 @@ function deleteItem(dayId, itemId){
     now.items.splice(at, 0, gone);
     queuePatch({
       ['days.' + dayId + '.itemOrder']: now.items.map(i => i.id),
-      ['days.' + dayId + '.items.' + itemId]: { time: gone.time || '', place: gone.place || '', memo: gone.memo || '', expenses: clone(gone.expenses || []) },
+      ['days.' + dayId + '.items.' + itemId]: keepRest(gone, { time: gone.time || '', place: gone.place || '', memo: gone.memo || '', expenses: clone(gone.expenses || []) }),
     });
     renderDays(); save();
   });
@@ -3192,7 +3266,7 @@ function deleteLink(id){
   if((gone.label || '').trim() || (gone.url || '').trim()) offerUndo(() => {
     if(state.links.some(l => l.id === id)) return;
     state.links.splice(at, 0, gone);
-    queuePatch({ linkOrder: state.links.map(l => l.id), ['links.' + id]: { label: gone.label || '', url: gone.url || '' } });
+    queuePatch({ linkOrder: state.links.map(l => l.id), ['links.' + id]: keepRest(gone, { label: gone.label || '', url: gone.url || '' }) });
     renderMaterials(); save();
   });
 }
@@ -3393,7 +3467,7 @@ function applyModeLock(){
   document.querySelectorAll('[data-scope]').forEach(el => { el.disabled = locked; });
 }
 function setMode(mode){
-  if(suspension && mode === 'edit') mode = 'view'; // 정지된 계정은 보기만
+  if(mode === 'edit' && editStop()) mode = 'view'; // 정지된 계정, 수정을 멈춘 동안, 오래된 버전은 보기만
   currentMode = mode;
   document.body.classList.remove('mode-edit','mode-view');
   document.body.classList.add('mode-' + mode);
@@ -3676,8 +3750,7 @@ function resetAll(){
   if(!confirm(t('alert.resetConfirm') + (together ? '\n' + t('reset.together') : ''))) return;
   const tid = currentTripId, photos = state.attachments || [];
   state = Object.assign(defaultState(), { ownerUid: state.ownerUid, memberLog: state.memberLog || [] });
-  pendingContentPatch = {}; pendingExpenseAdds = {}; pendingRemoteSnapshot = null;
-  pendingTravelerAdds.clear(); pendingTravelerRemoves.clear();
+  pendingRemoteSnapshot = null; delete todos[tid];
   queuePatch(tripStateToContentDoc(state));   // 서버의 내용도 통째로 바꾼다. 화면만 비우면 다시 열 때 되살아난다
   rebuildAll(); setMode('edit'); save(); flushCloud();
   photos.forEach(a => { delete attachmentsCache[a.id]; attRemove(tid, a.id).catch(e => console.error('초기화한 사진 지우기 실패(무시)', a.id, e)); });
@@ -3818,7 +3891,6 @@ document.addEventListener('click', e => {
   else if(a === 'pick-size') pickSize(btn.dataset.size);
   else if(a === 'avatar-save') saveAvatar();
   else if(a === 'v2modal-close') v2ModalClose();
-  else if(a === 'logout') logoutUser();
   else if(a === 'open-delete-account') openDeleteAccountModal();
   else if(a === 'cancel-resume-delete'){ acctDelClear(); v2ModalClose(); }
   else if(a === 'confirm-delete-account') deleteAccount();
@@ -3948,10 +4020,11 @@ rebuildAll();
 setMode(currentMode);
 showEditorTab('schedule');
 initFirebase();
+booted = true;   // 여기까지 오지 못하면 sky/guard.js 가 안내를 띄운다
 // 설치형 앱(PWA·안드로이드 TWA) 요건 — https 배포에서만 등록(로컬 테스트 서버는 제외).
 if('serviceWorker' in navigator && location.protocol === 'https:'){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(e => console.error('서비스 워커 등록 실패(무시)', e));
+    navigator.serviceWorker.register('sw.js').then(watchVersion).catch(e => console.error('서비스 워커 등록 실패(무시)', e));
   });
 }
 </script>

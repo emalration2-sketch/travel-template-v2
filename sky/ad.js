@@ -8,13 +8,14 @@ const adLeft = () => { const a = daily && daily.ad; return a && a.d === todayLoc
 const adDayOk = k => !!daily && !daily.days[k] && k < todayLocalStr() && k >= (daily.start || todayLocalStr());
 
 function openAd(day){ // '2026-12-25'
-  if(!adDayOk(day)) return;
+  if(stopped('ad') || !adDayOk(day)) return;
   adTarget = day; const left = adLeft();
   v2ModalOpen('', `<button class="v2-btn-ghost" data-action="v2modal-close">${t('common.close')}</button>${left ? `<button class="v2-btn-solid" data-action="ad-go">${t('month.fill')}</button>` : ''}`);
   document.getElementById('v2ModalBody').innerHTML = `<div class="day-pop"><div class="ad-ask"><span class="daily-port big"><i class="shade"></i></span>${kuriMini(left ? 'open' : 'sleep')}</div><h3>${escapeHTML(t('ad.day', { d: dateText(day) }))}</h3><p>${left ? escapeHTML(thingSay(dayGift(day), 'ad.whyCity', 'ad.whyDay', 'ad.why')) : t('ad.over')}</p>${left ? `<small>${t('ad.left', { n: left })}</small>` : ''}</div>`;
 }
 async function goAd(){
   const target = adTarget, btn = document.querySelector('[data-action="ad-go"]'); if(!target || !btn || btn.disabled || !adLeft()) return;
+  if(stopped('ad')) return;
   btn.disabled = true; btn.textContent = t('ad.wait');
   let seen = AD.unit ? await googleAd() : null;
   if(document.getElementById('v2Modal').hidden && seen === null) return;   // 기다리다 닫았으면 그만둔다

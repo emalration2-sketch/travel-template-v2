@@ -187,7 +187,7 @@ function writeDay(dayId){
 function focusField(sel){ const el = document.querySelector(sel); if(!el) return; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); }
 // 보던 중에 '적기'를 누르면 수정으로 바꾼다. 못 고치는 여행이면 까닭을 알려 준다
 function mayEdit(){
-  if(suspension){ showSuspendedModal(); return false; }
+  if(stopped('edit')) return false;
   if(document.querySelector('.mode-seg-opt[data-mode="edit"]').disabled){ showToast(t('collab.lock.lockedNotice')); return false; }
   if(warmSyncing()){ showToast(t('sync.checking')); return false; }
   return true;

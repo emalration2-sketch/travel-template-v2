@@ -71,7 +71,7 @@ function putDay(k, e){ // 한 칸을 채우고 물건을 받는다
 }
 // 여행 준비도 오늘의 한 칸으로 친다. 하루 하나뿐이라 이미 채웠거나 적던 글이 있으면 그대로 둔다
 function tripTreat(c, q){
-  const today = todayLocalStr(); if(!daily || !c || daily.days[today] || dailyTyping()) return;
+  const today = todayLocalStr(); if(!daily || !c || daily.days[today] || dailyTyping() || isOff('daily')) return;
   const s = specialOf(today) ?? cityLeft(c)[0]; if(s === undefined) return;
   putDay(today, { q, s, t: '' }); daily.pend.bag.start = daily.start;
   dailyKeep(); renderSky(); dailySend();   // 일정 위의 한 줄은 여기서 그리지 않는다. 적자마자 누르던 단추가 밀려 헛누르게 된다
@@ -99,7 +99,7 @@ function openGift(s, said){
     ${!c ? '' : cityLeft(c).length ? `${fiveRow(c)}<p class="gift-n">${escapeHTML(countLine(c))}</p><button class="line-btn" data-action="city-page" data-city="${c.id}">${t('loop.page', { p: escapeHTML(L4(c.name)) })}</button>` : fiveRow(c) + nextCity(c)}</div>`,
     closeBtn() + (tr ? `<button class="v2-btn-solid" data-action="have-trip" data-trip-id="${escapeAttr(tr.id)}">${t('loop.put', { p: escapeHTML(L4(c.name)) })}</button>` : ''));
 }
-function fillHome(text){ const s = dailyFill(text); if(s !== null && s >= CITY_FROM) openGift(s); }
+function fillHome(text){ if(stopped('daily')) return; const s = dailyFill(text); if(s !== null && s >= CITY_FROM) openGift(s); }
 
 /* ---------- 창가 ---------- */
 const winAsked = new Set();   // 직접 고른 도시. 테마의 때와 달라도 그곳의 지금 하늘로 보여 준다

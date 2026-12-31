@@ -8,6 +8,35 @@ service cloud.firestore {
     // 보기·나가기·지우기는 그대로 된다 — 정지된 사람도 앱에서 자기 계정을 지울 수 있어야 하므로.
     function notSuspended() { return !exists(/databases/$(database)/documents/suspended/$(request.auth.uid)); }
 
+    // 급한 버그 대응. 운영자가 콘솔에서 app/status 문서로 기능을 끄거나 최소 버전을 정한다. 앱도 같은 문서를 보고 안내한다(sky/guard.js).
+    //   switches.{이름}.on = false  그 기능의 새로 쓰기를 막는다. 이름: edit create join attach asks daily
+    //   versions.{web|android|ios}.min = '1.2.0'  이보다 낮은 앱은 여행 내용을 저장하지 못한다
+    // 문서가 없거나 모양이 틀리면 아무것도 막지 않는다. 보기, 나가기, 지우기는 언제나 된다.
+    function status(key) {
+      let p = /databases/$(database)/documents/app/status;
+      let v = exists(p) ? get(p).data.get(key, {}) : {};
+      return v is map ? v : {};
+    }
+    function entry(key, id) {
+      let one = status(key).get(id, {});
+      return one is map ? one : {};
+    }
+    function on(name) { return entry('switches', name).get('on', true) != false; }
+    function verNo(v) { return int(v.split('[.]')[0]) * 1000000 + int(v.split('[.]')[1]) * 1000 + int(v.split('[.]')[2]); }
+    function isVer(v) { return v is string && v.matches('^[0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3}$'); }
+    // 앱은 여행 내용을 저장할 때 app: { os, v, at: 서버 시각 } 을 같이 적는다.
+    // at 이 이번 요청의 시각이 아니면 앞사람이 남긴 것이므로, 버전을 보내지 않는 옛 웹 앱으로 본다.
+    function newEnough() {
+      let a = request.resource.data.get('app', {});
+      let sent = a is map && a.get('at', null) == request.time;
+      let need = entry('versions', sent ? a.get('os', 'web') : 'web').get('min', '');
+      return !isVer(need) || (sent && isVer(a.get('v', '')) && verNo(a.v) >= verNo(need));
+    }
+
+    match /app/status {
+      allow get: if signedIn();   // 쓰기는 콘솔(소유자)만
+    }
+
     match /suspended/{userId} {
       allow get: if signedIn() && me() == userId;   // 쓰기는 콘솔(소유자)만
     }
@@ -62,7 +91,7 @@ service cloud.firestore {
             && d.get('start', '') is string && d.get('start', '').size() <= 10;
         }
         allow read, delete: if mine();
-        allow create, update: if mine() && (yearOk() || bagOk()) && notSuspended();
+        allow create, update: if mine() && (yearOk() || bagOk()) && notSuspended() && on('daily');
       }
 
       // 옛 저장 위치 — 새 구조(trips/)로 옮기고 지우는 것만 남겨 둔다. 새로 만들 수는 없다.
@@ -97,7 +126,7 @@ service cloud.firestore {
         && request.resource.data.ownerUid == me()
         && request.resource.data.members == [me()]
         && request.resource.data.keys().hasOnly(['ownerUid', 'members', 'memberNames', 'title', 'startDate', 'endDate', 'dayCount', 'updatedAt', 'inviteCode'])
-        && notSuspended() && hasSlot();
+        && notSuspended() && hasSlot() && on('create') && on('edit');
 
       function tripInfoKeys() { return ['title', 'startDate', 'endDate', 'dayCount', 'updatedAt']; }
       function hostEdits() {
@@ -144,21 +173,26 @@ service cloud.firestore {
           && resource.data.get('inviteCode', '') != ''
           && request.resource.data.get('joinCodes', {}).get(me(), '') == resource.data.inviteCode;
       }
-      allow update: if signedIn() && (leaves() || ((hostEdits() || memberEdits() || kicks() || recalls() || joins()) && notSuspended()));
+      allow update: if signedIn() && (leaves() || ((((hostEdits() || memberEdits()) && on('edit')) || kicks() || recalls() || (joins() && on('join'))) && notSuspended()));
 
       allow delete: if signedIn() && isHost();
 
       match /content/main {
+        // 참여 기록과 첨부 목록만 고치는 것은 나가기와 계정 삭제에 필요해서, 수정을 꺼도 된다.
+        function open() {
+          return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberLog', 'memberLogOrder', 'attachments'])
+            || (on('edit') && newEnough());
+        }
         allow read: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members;
         allow create: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
-          && notSuspended();
+          && notSuspended() && on('edit') && newEnough();
         allow update: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
           && (request.auth.uid == get(/databases/$(database)/documents/trips/$(tripId)).data.ownerUid
               || get(/databases/$(database)/documents/trips/$(tripId)).data.get('locked', false) != true)
-          && notSuspended();
+          && notSuspended() && open();
         allow delete: if request.auth != null
           && request.auth.uid == get(/databases/$(database)/documents/trips/$(tripId)).data.ownerUid;
       }
@@ -177,7 +211,7 @@ service cloud.firestore {
             && d.diff(before).affectedKeys().hasOnly([q, 'last'])
             && ((m.affectedKeys().hasOnly([me()])
                   && (me() in d.get(q, {})
-                      ? (notSuspended() && d[q][me()] is string && d[q][me()].matches('^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$') && existsAfter(mine))
+                      ? (notSuspended() && on('asks') && d[q][me()] is string && d[q][me()].matches('^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$') && existsAfter(mine))
                       : !existsAfter(mine)))
                 // 방장은 내보낸 사람의 답을 치울 수 있다. 더하거나 바꾸지는 못한다.
                 || (me() == askTrip().ownerUid && m.addedKeys().size() == 0 && m.changedKeys().size() == 0));
@@ -189,7 +223,7 @@ service cloud.firestore {
       match /asks/{q}/by/{uid} {
         function iAnswered() { return exists(/databases/$(database)/documents/trips/$(tripId)/asks/$(q)/by/$(request.auth.uid)); }
         allow read: if inTrip() && (iAnswered() || uid == me());
-        allow create, update: if inTrip() && uid == me() && notSuspended()
+        allow create, update: if inTrip() && uid == me() && notSuspended() && on('asks')
           && q.matches('^[boa][0-9][0-9]$')
           && request.resource.data.keys().hasOnly(['t'])
           && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 120;
@@ -214,7 +248,7 @@ service cloud.firestore {
         allow create: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/trips/$(tripId)).data.members
           && request.resource.data.uploaderUid == request.auth.uid
-          && canEditAtt() && notSuspended();
+          && canEditAtt() && notSuspended() && on('attach') && on('edit');
 
         // private 필드를 안 건드리는 수정(이름 변경 등)은 지금처럼 멤버 누구나 가능하고,
         // private 값 자체를 바꾸는 건 업로더만 — 두 조건은 OR 이지 AND 가 아니다.
@@ -229,7 +263,7 @@ service cloud.firestore {
             request.resource.data.get('private', false) == resource.data.get('private', false)
             || request.auth.uid == resource.data.uploaderUid
           )
-          && (canEditAtt() || request.auth.uid == resource.data.uploaderUid) && notSuspended();
+          && (canEditAtt() || request.auth.uid == resource.data.uploaderUid) && notSuspended() && on('edit');
 
         // 삭제는 private 여부와 무관하게 멤버 누구나 — 내용을 보지 않고도 지울 수 있으므로
         // 프라이버시 문제가 없고, 업로더가 영구 이탈해 아무도 못 보는 항목이 영원히
